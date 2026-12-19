@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import { dataset, withoutLive } from '../../testing/datasets'
 import { loginAs, renderApp, testEnvironment } from '../../testing/renderApp'
 
@@ -88,5 +88,181 @@ describe('Results', () => {
 
     expect(screen.getByLabelText('Posición de Turbo')).toBeInTheDocument()
     expect(screen.queryByLabelText('Posición de Rayo')).not.toBeInTheDocument()
+  })
+
+  describe('cards', () => {
+    it('shows the saved cards of the race checked', async () => {
+      await asPlayer('Bruno Pérez')
+
+      expect(await screen.findByRole('checkbox', { name: 'Motor reforzado de Rayo' })).toBeChecked()
+      expect(screen.getByRole('checkbox', { name: 'Neumáticos blandos de Rayo' })).not.toBeChecked()
+    })
+
+    it('saves the chosen cards together with the positions', async () => {
+      const { user, client } = await asPlayer('Bruno Pérez')
+      await user.selectOptions(await screen.findByLabelText('Carrera'), 'Carrera 3')
+
+      await user.click(screen.getByRole('checkbox', { name: 'Neumáticos blandos de Rayo' }))
+      await user.click(screen.getByRole('checkbox', { name: 'Patrocinador Lácteos de Rayo' }))
+      await user.selectOptions(screen.getByLabelText('Posición de Rayo'), '1')
+      await user.click(screen.getByRole('button', { name: 'Guardar resultados' }))
+
+      expect(await screen.findByText('Resultados guardados.')).toBeInTheDocument()
+      const home = await client().getHome()
+      const saved = home.ok ? home.data.live?.cards.find((c) => c.raceNumber === 3 && c.playerId === 'P0002') : undefined
+      expect(saved?.cardIds.slice().sort()).toEqual(['K01', 'K06'])
+    })
+
+    it('saves cards alone without touching the positions', async () => {
+      const { user, client } = await asPlayer('Bruno Pérez')
+      await user.selectOptions(await screen.findByLabelText('Carrera'), 'Carrera 3')
+
+      await user.click(screen.getByRole('checkbox', { name: 'Alerón trasero de Carla Gómez' }))
+      await user.click(screen.getByRole('button', { name: 'Guardar resultados' }))
+
+      expect(await screen.findByText('Resultados guardados.')).toBeInTheDocument()
+      const home = await client().getHome()
+      expect(home.ok && home.data.live?.results.some((r) => r.raceNumber === 3)).toBe(false)
+      expect(home.ok && home.data.live?.cards.some((c) => c.raceNumber === 3 && c.playerId === 'P0003')).toBe(true)
+    })
+
+    it('disables a fourth upgrade card but not the sponsors', async () => {
+      const { user } = await asPlayer('Bruno Pérez')
+      await user.selectOptions(await screen.findByLabelText('Carrera'), 'Carrera 3')
+
+      await user.click(screen.getByRole('checkbox', { name: 'Neumáticos blandos de Rayo' }))
+      await user.click(screen.getByRole('checkbox', { name: 'Alerón trasero de Rayo' }))
+      await user.click(screen.getByRole('checkbox', { name: 'Motor reforzado de Rayo' }))
+
+      expect(screen.getByRole('checkbox', { name: 'Frenos de carbono de Rayo' })).toBeDisabled()
+      expect(screen.getByRole('checkbox', { name: 'Patrocinador Aceros de Rayo' })).toBeEnabled()
+      expect(screen.getByRole('checkbox', { name: 'Motor reforzado de Rayo' })).toBeEnabled()
+    })
+  })
+
+  describe('validation', () => {
+    const group = (label: string) => screen.getByLabelText(label)
+
+    it('shows who validated and the validated badge', async () => {
+      const { user } = await asPlayer('Bruno Pérez')
+      await user.selectOptions(await screen.findByLabelText('Carrera'), 'Carrera 1')
+
+      const own = await screen.findByLabelText('Validación de posición de Rayo')
+
+      expect(within(own).getByText('validado')).toBeInTheDocument()
+      expect(own).toHaveTextContent('validado por Carla Gómez, Dieguito')
+    })
+
+    it('does not offer a player to validate their own data or what is validated already', async () => {
+      const { user } = await asPlayer('Bruno Pérez')
+      await user.selectOptions(await screen.findByLabelText('Carrera'), 'Carrera 1')
+      await screen.findByLabelText('Validación de posición de Rayo')
+
+      expect(screen.queryByRole('button', { name: 'Validar posición de Rayo' })).not.toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: 'Validar posición de Carla Gómez' })).not.toBeInTheDocument()
+    })
+
+    it('lets a table-mate validate a position and then lists them as validator', async () => {
+      const { user } = await asPlayer('Bruno Pérez')
+      await user.selectOptions(await screen.findByLabelText('Carrera'), 'Carrera 1')
+
+      await user.click(await screen.findByRole('button', { name: 'Validar posición de Dieguito' }))
+
+      await waitFor(() => expect(group('Validación de posición de Dieguito')).toHaveTextContent('validado por Rayo'))
+      expect(screen.queryByRole('button', { name: 'Validar posición de Dieguito' })).not.toBeInTheDocument()
+      expect(within(group('Validación de posición de Dieguito')).queryByText('validado')).not.toBeInTheDocument()
+    })
+
+    it('lets a table-mate validate cards', async () => {
+      const { user } = await asPlayer('Bruno Pérez')
+      await user.selectOptions(await screen.findByLabelText('Carrera'), 'Carrera 1')
+
+      await user.click(await screen.findByRole('button', { name: 'Validar cartas de Carla Gómez' }))
+
+      await waitFor(() => expect(group('Validación de cartas de Carla Gómez')).toHaveTextContent('validado por Rayo'))
+    })
+
+    it('shows the API error when the validator entered the data themselves', async () => {
+      const { user } = await asPlayer('Bruno Pérez')
+      await user.selectOptions(await screen.findByLabelText('Carrera'), 'Carrera 3')
+      await user.selectOptions(screen.getByLabelText('Posición de Rayo'), '2')
+      await user.selectOptions(screen.getByLabelText('Posición de Carla Gómez'), '1')
+      await user.click(screen.getByRole('button', { name: 'Guardar resultados' }))
+
+      await user.click(await screen.findByRole('button', { name: 'Validar posición de Carla Gómez' }))
+
+      expect(await screen.findByText('No puedes validar datos que has introducido tú')).toBeInTheDocument()
+    })
+
+    it('does not offer validation to an admin who is not seated at the table', async () => {
+      const { user } = await asPlayer('Ana Admin (admin)')
+      await user.selectOptions(await screen.findByLabelText('Carrera'), 'Carrera 1')
+      await screen.findByLabelText('Validación de posición de Rayo')
+
+      expect(screen.queryByRole('button', { name: /^Validar/ })).not.toBeInTheDocument()
+    })
+  })
+
+  describe('closing', () => {
+    const closable = () => {
+      const source = dataset()
+      return {
+        ...source,
+        championships: source.championships.map((c) => (c.championshipId === 'C0000' ? { ...c, raceCount: 1 } : c)),
+        validations: source.assignments.flatMap((seat) =>
+          ['V1', 'V2'].map((validatorId) => ({
+            championshipId: 'C0000',
+            raceNumber: 1,
+            playerId: seat.playerId,
+            kind: 'position' as const,
+            validatorId,
+            validatedAt: '2030-03-01T10:00:00.000Z',
+          })),
+        ),
+      }
+    }
+
+    it('lists what is missing and keeps the participant button disabled', async () => {
+      await asPlayer('Bruno Pérez')
+
+      const panel = await screen.findByRole('region', { name: 'Cierre del campeonato' })
+
+      expect(within(panel).getByRole('region', { name: 'Resultados pendientes' })).toHaveTextContent('Carrera 3 · Rayo')
+      expect(within(panel).getByRole('region', { name: 'Posiciones sin validar' })).toHaveTextContent('Carrera 1 · Dieguito')
+      expect(within(panel).getByRole('button', { name: 'Cerrar campeonato' })).toBeDisabled()
+      expect(within(panel).queryByRole('button', { name: 'Forzar cierre' })).not.toBeInTheDocument()
+    })
+
+    it('lets a participant close a championship that is complete and validated', async () => {
+      const { user } = await asPlayer('Bruno Pérez', testEnvironment({ dataset: closable() }))
+
+      await user.click(await screen.findByRole('button', { name: 'Cerrar campeonato' }))
+
+      expect(await screen.findByText('No hay ningún campeonato en curso.')).toBeInTheDocument()
+    })
+
+    it('asks an admin for confirmation before forcing the closing', async () => {
+      const { user } = await asPlayer('Ana Admin (admin)')
+      await user.click(await screen.findByRole('button', { name: 'Forzar cierre' }))
+
+      await user.click(await screen.findByRole('button', { name: 'Cancelar' }))
+
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+      expect(screen.getByRole('region', { name: 'Cierre del campeonato' })).toBeInTheDocument()
+    })
+
+    it('lets an admin force the closing and the home shows the final result', async () => {
+      const source = dataset()
+      const withoutNext = { ...source, championships: source.championships.filter((c) => c.championshipId !== 'C0001') }
+      const { user } = await asPlayer('Ana Admin (admin)', testEnvironment({ dataset: withoutNext }))
+      await user.click(await screen.findByRole('button', { name: 'Forzar cierre' }))
+      await user.click(await screen.findByRole('button', { name: 'Confirmar cierre forzado' }))
+      expect(await screen.findByText('No hay ningún campeonato en curso.')).toBeInTheDocument()
+
+      await user.click(screen.getByRole('link', { name: 'Inicio' }))
+
+      expect(await screen.findByRole('region', { name: 'Podio' })).toBeInTheDocument()
+      expect(screen.getByRole('region', { name: 'Clasificación final' })).toBeInTheDocument()
+    })
   })
 })

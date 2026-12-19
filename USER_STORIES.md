@@ -162,7 +162,7 @@ En `backend/src/` y `shared/domain/`. Cubre la parte de servidor de US-19 a US-2
 - `getTrophyRoom` (TRO-01…05, TEM-03): temporada pedida o la actual; `seasons` para el selector; entradas con `trophyRoom` sobre sus campeonatos cerrados. Público y cacheado.
 - Toda escritura invalida la caché pública.
 
-### T-09. Frontend R3 · Estado: en curso
+### T-09. Frontend R3 · Estado: hecha
 
 Tras T-07b y T-08. Dos partes en paralelo:
 
@@ -189,6 +189,10 @@ En `backend/src/`. Cubre la parte de servidor de US-26 a US-29. Contrato R4 ya e
 ### T-11. Frontend R4 · Estado: pendiente
 
 En `src/`, tras T-09b y T-10: métodos R4 en `ApiClient`; páginas `/historial` (lista y detalle de campeonato), selector de temporada en `/trofeos` ya hecho en T-09b, `/admin` con jugadores, inscripciones y pagos (marcar pagado, inscribir, borrar), y edición de resultados de un campeonato cerrado para admins desde el detalle del historial.
+
+### T-12. Test de integración de un campeonato completo · Estado: en curso
+
+En `backend/src/integration/`. Un test que recorre un campeonato entero a través del *router* (como lo haría la web) sobre `TableStore` en memoria, para detectar regresiones entre módulos: inscripción de 8 jugadores, inicio, mesas por categoría, resultados de todas las carreras por jugadores de cada mesa, cartas, validaciones cruzadas, cierre por un participante, podio, sala de trofeos, historial y corrección posterior por un admin con recálculo del podio. Otro escenario: cierre forzado por admin con datos incompletos.
 
 ---
 

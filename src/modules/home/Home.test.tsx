@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react'
+import { dataset } from '../../testing/datasets'
 import { loginAs, renderApp, testEnvironment } from '../../testing/renderApp'
 
 describe('Home', () => {
@@ -54,11 +55,52 @@ describe('Home', () => {
   it('shows a message when the API reports no championship', async () => {
     vi.stubGlobal(
       'fetch',
-      async () => new Response(JSON.stringify({ ok: true, data: { championship: null, registeredPlayers: [], live: null } })),
+      async () => new Response(JSON.stringify({ ok: true, data: { championship: null, registeredPlayers: [], live: null, lastFinished: null } })),
     )
     renderApp('/', testEnvironment({ config: { mode: 'http', apiUrl: 'https://api.test', apiUrlTest: '', googleClientId: 'cid' } }))
 
     expect(await screen.findByText('Todavía no hay un próximo campeonato.')).toBeInTheDocument()
     vi.unstubAllGlobals()
+  })
+
+  describe('when the championship has ended and there is no next one', () => {
+    const endedWithoutNext = () => {
+      const source = dataset()
+      return {
+        ...source,
+        championships: source.championships
+          .filter((c) => c.championshipId !== 'C0001')
+          .map((c) => (c.status === 'in_progress' ? { ...c, status: 'closed' as const, closedAt: '2030-03-01T09:00:00.000Z' } : c)),
+      }
+    }
+
+    it('shows the final standings of the last finished championship', async () => {
+      renderApp('/', testEnvironment({ dataset: endedWithoutNext() }))
+
+      const standings = await screen.findByRole('region', { name: 'Clasificación final' })
+
+      const rows = within(standings).getAllByRole('row').slice(1)
+      expect(within(rows[0]!).getAllByRole('cell').map((cell) => cell.textContent)).toEqual(['1', 'Elena Sanz', '12'])
+      expect(screen.getByRole('heading', { name: 'Campeonato de Invierno' })).toBeInTheDocument()
+    })
+
+    it('shows the podium with gold, silver and bronze', async () => {
+      renderApp('/', testEnvironment({ dataset: endedWithoutNext() }))
+
+      const podium = await screen.findByRole('region', { name: 'Podio' })
+
+      expect(podium).toHaveTextContent('Oro: Elena Sanz')
+      expect(podium).toHaveTextContent('Plata:')
+      expect(podium).toHaveTextContent('Bronce:')
+    })
+
+    it('does not show the last championship while another one is upcoming', async () => {
+      const source = dataset()
+      renderApp('/', testEnvironment({ dataset: { ...source, championships: source.championships.map((c) => (c.status === 'in_progress' ? { ...c, status: 'closed' as const } : c)) } }))
+
+      await screen.findByRole('heading', { name: 'Campeonato de Primavera' })
+
+      expect(screen.queryByRole('region', { name: 'Podio' })).not.toBeInTheDocument()
+    })
   })
 })

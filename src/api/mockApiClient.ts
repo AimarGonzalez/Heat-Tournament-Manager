@@ -45,5 +45,9 @@ export const createMockApiClient = ({
     setPlayerCategory: (request) => call('setPlayerCategory', request),
     saveRaceResults: (request) => call('saveRaceResults', request),
     generateDebugChampionship: (request) => call('generateDebugChampionship', request),
+    saveRaceCards: (request) => call('saveRaceCards', request),
+    validate: (request) => call('validate', request),
+    closeChampionship: (request) => call('closeChampionship', request),
+    getTrophyRoom: (request) => call('getTrophyRoom', request),
   }
 }

@@ -1,4 +1,5 @@
 import type { LiveChampionship } from '@shared/api/contract'
+import { CurrentCards } from './CurrentCards'
 import { LiveTables } from './LiveTables'
 import { NextRace } from './NextRace'
 import { RaceResults } from './RaceResults'
@@ -13,6 +14,7 @@ export const LiveChampionshipView = ({ live }: Props) => (
     <Standings standings={live.standings} />
     <NextRace nextRace={live.nextRace} />
     <LiveTables tables={live.tables} />
+    <CurrentCards live={live} />
     <RaceResults live={live} />
   </section>
 )

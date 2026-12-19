@@ -1,16 +1,19 @@
 import type { Environment } from '@shared/api/contract'
 import type {
   Admin,
+  Card,
   Category,
   Championship,
   ChampionshipDate,
   Location,
   Player,
+  PlayerCard,
   PointsRow,
   RaceResult,
   Registration,
   Season,
   TableAssignment,
+  Validation,
 } from '@shared/domain/types'
 
 export type MockDataset = {
@@ -26,6 +29,9 @@ export type MockDataset = {
   readonly points: readonly PointsRow[]
   readonly assignments: readonly TableAssignment[]
   readonly results: readonly RaceResult[]
+  readonly cards: readonly Card[]
+  readonly playerCards: readonly PlayerCard[]
+  readonly validations: readonly Validation[]
 }
 
 export type MockLoginUser = { readonly idToken: string; readonly label: string }
@@ -139,6 +145,38 @@ const points: readonly PointsRow[] = [
 ]
 
 const season: Season = { seasonId: 'S0001', name: 'Temporada 2030', isCurrent: true }
+const olderSeason: Season = { seasonId: 'S0000', name: 'Temporada 2029', isCurrent: false }
+
+const cards: readonly Card[] = [
+  { cardId: 'K01', type: 'upgrade', name: 'Neumáticos blandos', active: true },
+  { cardId: 'K02', type: 'upgrade', name: 'Alerón trasero', active: true },
+  { cardId: 'K03', type: 'upgrade', name: 'Motor reforzado', active: true },
+  { cardId: 'K04', type: 'upgrade', name: 'Frenos de carbono', active: true },
+  { cardId: 'K05', type: 'sponsor', name: 'Patrocinador Aceros', active: true },
+  { cardId: 'K06', type: 'sponsor', name: 'Patrocinador Lácteos', active: true },
+]
+
+const playerCard = (
+  raceNumber: number,
+  playerId: string,
+  cardId: string,
+  updatedBy: string,
+  updatedAt: string,
+): PlayerCard => ({ championshipId: 'C0000', raceNumber, playerId, cardId, updatedBy, updatedAt })
+
+const positionValidation = (
+  raceNumber: number,
+  playerId: string,
+  validatorId: string,
+  validatedAt: string,
+): Validation => ({
+  championshipId: 'C0000',
+  raceNumber,
+  playerId,
+  kind: 'position',
+  validatorId,
+  validatedAt,
+})
 
 const ADMIN_PLAYER = (createdAt: string) => player('P0001', 'Ana Admin', '', null, createdAt)
 
@@ -173,6 +211,19 @@ const tableResults = (
     result(LIVE_ID, raceNumber, tableNumber, playerId, index + 1, updatedAt),
   )
 
+const CLOSED_ID = 'C0002'
+const OLDER_ID = 'C0003'
+const ALL_PLAYERS = [...TABLE_ONE, ...TABLE_TWO] as const
+
+const closedResults = (
+  championshipId: string,
+  order: readonly string[],
+  updatedAt: string,
+): readonly RaceResult[] =>
+  order.map((playerId, index) =>
+    result(championshipId, 1, index < 4 ? 1 : 2, playerId, (index % 4) + 1, updatedAt),
+  )
+
 export const createMockDataset = (now: Date): MockDataset => {
   const createdAt = now.toISOString()
   const players: readonly Player[] = [
@@ -191,13 +242,28 @@ export const createMockDataset = (now: Date): MockDataset => {
     environment: 'production',
     players,
     admins: [{ email: 'ana.admin@example.com', name: 'Ana Admin' }],
-    seasons: [season],
+    seasons: [olderSeason, season],
     championships: [
       championship(LIVE_ID, 'Campeonato de Invierno', {
         status: 'in_progress',
         startedAt: createdAt,
       }),
       championship('C0001', 'Campeonato de Primavera'),
+      championship(CLOSED_ID, 'Campeonato de Otoño', {
+        status: 'closed',
+        raceCount: 1,
+        startedAt: '2029-11-10T18:00:00.000Z',
+        closedAt: '2029-11-10T22:00:00.000Z',
+        closedBy: 'P0001',
+      }),
+      championship(OLDER_ID, 'Campeonato de Verano', {
+        seasonId: 'S0000',
+        status: 'closed',
+        raceCount: 1,
+        startedAt: '2029-07-10T18:00:00.000Z',
+        closedAt: '2029-07-10T22:00:00.000Z',
+        closedBy: 'P0001',
+      }),
     ],
     dates: [
       date(LIVE_ID, 'D1', inDays(now, 0), 'Interlagos'),
@@ -222,6 +288,20 @@ export const createMockDataset = (now: Date): MockDataset => {
       ...tableResults(1, 1, TABLE_ONE, createdAt),
       ...tableResults(1, 2, TABLE_TWO, createdAt),
       ...tableResults(2, 1, [...TABLE_ONE].reverse(), createdAt),
+      ...closedResults(CLOSED_ID, ALL_PLAYERS, '2029-11-10T20:00:00.000Z'),
+      ...closedResults(OLDER_ID, [...ALL_PLAYERS].reverse(), '2029-07-10T20:00:00.000Z'),
+    ],
+    cards,
+    playerCards: [
+      playerCard(1, 'P0002', 'K01', 'P0002', createdAt),
+      playerCard(1, 'P0002', 'K02', 'P0002', createdAt),
+      playerCard(1, 'P0003', 'K05', 'P0003', createdAt),
+      playerCard(2, 'P0002', 'K03', 'P0002', createdAt),
+    ],
+    validations: [
+      positionValidation(1, 'P0002', 'P0003', createdAt),
+      positionValidation(1, 'P0002', 'P0004', createdAt),
+      positionValidation(1, 'P0003', 'P0002', createdAt),
     ],
   }
 }
@@ -244,5 +324,8 @@ export const createMockDebugDataset = (now: Date): MockDataset => {
     points,
     assignments: [],
     results: [],
+    cards,
+    playerCards: [],
+    validations: [],
   }
 }

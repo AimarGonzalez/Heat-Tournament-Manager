@@ -6,6 +6,7 @@ import {
   locationsTable,
   seasonsTable,
 } from '../../backend/src/competition/tables'
+import { cardsTable, playerCardsTable } from '../../backend/src/cards/tables'
 import { categoriesTable, pointsRowsTable } from '../../backend/src/config/tables'
 import type { Clock, Deps } from '../../backend/src/deps'
 import { adminsTable, playersTable } from '../../backend/src/identity/tables'
@@ -45,7 +46,9 @@ const storeFrom = (dataset: MockDataset): TableStore =>
     [pointsRowsTable.name]: dataset.points,
     [tableAssignmentsTable.name]: dataset.assignments,
     [resultsTable.name]: dataset.results,
-    [validationsTable.name]: [],
+    [validationsTable.name]: dataset.validations,
+    [cardsTable.name]: dataset.cards,
+    [playerCardsTable.name]: dataset.playerCards,
   })
 
 const mockTokenVerifier =

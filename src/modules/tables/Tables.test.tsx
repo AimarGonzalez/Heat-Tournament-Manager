@@ -77,7 +77,7 @@ describe('Tables management', () => {
 
   it('assigns by category after setting the category of a player', async () => {
     const { user } = await asAdmin()
-    await user.selectOptions(screen.getByLabelText('Categoría de Rayo'), 'Categoría 2')
+    await user.selectOptions(screen.getByLabelText('Categoría de Rayo'), 'Media')
     await user.click(screen.getByRole('button', { name: 'Vaciar mesas' }))
     await within(await screen.findByLabelText('Banquillo')).findByText('Rayo')
 
@@ -107,5 +107,21 @@ describe('Tables management', () => {
     await user.click(screen.getByRole('button', { name: 'Guardar mesas' }))
 
     expect(await screen.findByText(/El número de mesas no es válido/)).toBeInTheDocument()
+  })
+
+  it('offers the categories of the championship by name', async () => {
+    await asAdmin()
+
+    const options = within(screen.getByLabelText('Categoría de Rayo')).getAllByRole('option')
+
+    expect(options.map((option) => option.textContent)).toEqual(['Categoría…', 'Alta', 'Media', 'Baja'])
+  })
+
+  it('shows the saved category of each player on load', async () => {
+    await asAdmin()
+
+    expect(screen.getByLabelText('Categoría de Rayo')).toHaveValue('1')
+    expect(screen.getByLabelText('Categoría de Turbo')).toHaveValue('2')
+    expect(screen.getByLabelText('Categoría de Chispa')).toHaveValue('3')
   })
 })

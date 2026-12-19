@@ -12,7 +12,7 @@ const fakeFetch = (body: unknown): { fetchFn: FetchFn; calls: Call[] } => {
   return { fetchFn, calls }
 }
 
-const homeBody = { ok: true, data: { championship: null, registeredPlayers: [], live: null } }
+const homeBody = { ok: true, data: { championship: null, registeredPlayers: [], live: null, lastFinished: null } }
 
 describe('createHttpApiClient', () => {
   it('reads public actions with GET and the action in the query string', async () => {
@@ -127,5 +127,20 @@ describe('createHttpApiClient', () => {
     const client = createHttpApiClient({ baseUrl: 'u', getIdToken: () => null, forcePost: false, fetchFn })
 
     expect(await client.ping()).toEqual(body)
+  })
+
+  it('sends each R3 action with its own name and payload', async () => {
+    const { fetchFn, calls } = fakeFetch({ ok: true, data: {} })
+    const client = createHttpApiClient({ baseUrl: 'u', getIdToken: () => 'tok', forcePost: false, fetchFn })
+
+    await client.saveRaceCards({ championshipId: 'C1', raceNumber: 1, playerId: 'P1', cardIds: ['K1'] })
+    await client.validate({ championshipId: 'C1', raceNumber: 1, playerId: 'P1', kind: 'cards' })
+    await client.closeChampionship({ championshipId: 'C1', force: true })
+    await client.getTrophyRoom({ seasonId: 'S1' })
+
+    const posted = calls.slice(0, 3).map((call) => JSON.parse(call.init?.body as string))
+    expect(posted.map((body) => body.action)).toEqual(['saveRaceCards', 'validate', 'closeChampionship'])
+    expect(posted[2].payload).toEqual({ championshipId: 'C1', force: true })
+    expect(calls[3]).toEqual({ url: 'u?action=getTrophyRoom', init: undefined })
   })
 })

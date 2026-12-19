@@ -1,6 +1,5 @@
 import { Form } from 'react-bootstrap'
-import type { PublicPlayer } from '@shared/api/contract'
-import { CATEGORY_CHOICES } from './categories'
+import type { PublicCategory, PublicPlayer } from '@shared/api/contract'
 
 const BENCH = 'bench'
 
@@ -9,11 +8,12 @@ type Props = {
   readonly tableNumber: number | null
   readonly tableCount: number
   readonly category: number | null
+  readonly categories: readonly PublicCategory[]
   readonly onMove: (playerId: string, tableNumber: number | null) => void
   readonly onCategory: (playerId: string, category: number | null) => void
 }
 
-export const PlayerRow = ({ player, tableNumber, tableCount, category, onMove, onCategory }: Props) => (
+export const PlayerRow = ({ player, tableNumber, tableCount, category, categories, onMove, onCategory }: Props) => (
   <div className="d-flex align-items-center gap-2 mb-2">
     <span className="flex-grow-1">{player.displayName}</span>
     <Form.Select
@@ -38,9 +38,9 @@ export const PlayerRow = ({ player, tableNumber, tableCount, category, onMove, o
       onChange={(event) => onCategory(player.playerId, event.target.value === '' ? null : Number(event.target.value))}
     >
       <option value="">Categoría…</option>
-      {CATEGORY_CHOICES.map((choice) => (
-        <option key={choice} value={choice}>
-          Categoría {choice}
+      {categories.map((choice) => (
+        <option key={choice.category} value={choice.category}>
+          {choice.name}
         </option>
       ))}
     </Form.Select>

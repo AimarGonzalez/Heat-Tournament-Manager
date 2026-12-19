@@ -17,7 +17,10 @@ type Group = {
 }
 
 export const TablesBoard = ({ live, onMove, onCategory }: Props) => {
-  const [categories, setCategories] = useState<Readonly<Record<string, number | null>>>({})
+  const [changed, setChanged] = useState<Readonly<Record<string, number | null>>>({})
+  const saved = new Map(live.playerCategories.map((entry) => [entry.playerId, entry.category]))
+  const categoryOf = (playerId: string): number | null =>
+    playerId in changed ? (changed[playerId] ?? null) : (saved.get(playerId) ?? null)
   const groups: readonly Group[] = [
     ...live.tables.map((table) => ({
       key: `table-${table.tableNumber}`,
@@ -30,7 +33,7 @@ export const TablesBoard = ({ live, onMove, onCategory }: Props) => {
 
   const changeCategory = async (playerId: string, category: number | null) => {
     const saved = await onCategory(playerId, category)
-    if (saved !== undefined) setCategories((current) => ({ ...current, [playerId]: saved }))
+    if (saved !== undefined) setChanged((current) => ({ ...current, [playerId]: saved }))
   }
 
   return (
@@ -47,7 +50,8 @@ export const TablesBoard = ({ live, onMove, onCategory }: Props) => {
                   player={player}
                   tableNumber={group.tableNumber}
                   tableCount={live.tableCount}
-                  category={categories[player.playerId] ?? null}
+                  category={categoryOf(player.playerId)}
+                  categories={live.categories}
                   onMove={onMove}
                   onCategory={changeCategory}
                 />

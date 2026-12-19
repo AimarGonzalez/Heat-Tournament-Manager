@@ -22,6 +22,11 @@ export const entriesFromDraft = (draft: PositionDraft): readonly PositionEntry[]
     .filter(([, position]) => position !== '')
     .map(([playerId, position]) => ({ playerId, position: Number(position) }))
 
+export const samePositions = (a: PositionDraft, b: PositionDraft): boolean => {
+  const left = entriesFromDraft(a)
+  return left.length === entriesFromDraft(b).length && left.every((entry) => b[entry.playerId] === String(entry.position))
+}
+
 export const lastSave = <R extends Pick<LiveResult, 'updatedAt'>>(results: readonly R[]): R | null =>
   results.reduce<R | null>(
     (latest, result) => (latest === null || result.updatedAt > latest.updatedAt ? result : latest),

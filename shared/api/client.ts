@@ -2,10 +2,15 @@ import type {
   ApiResponse,
   AssignTablesRequest,
   EmptyTablesRequest,
+  CloseChampionshipRequest,
+  CloseChampionshipResponse,
   GenerateDebugChampionshipRequest,
   GenerateDebugChampionshipResponse,
+  GetTrophyRoomRequest,
+  GetTrophyRoomResponse,
   LiveResponse,
   MovePlayerRequest,
+  SaveRaceCardsRequest,
   SaveRaceResultsRequest,
   SetPlayerCategoryRequest,
   SetPlayerCategoryResponse,
@@ -20,6 +25,7 @@ import type {
   RegisterResponse,
   UpdateProfileRequest,
   UpdateProfileResponse,
+  ValidateRequest,
 } from './contract'
 
 export interface ApiClient {
@@ -43,4 +49,10 @@ export interface ApiClient {
   generateDebugChampionship(
     request: GenerateDebugChampionshipRequest,
   ): Promise<ApiResponse<GenerateDebugChampionshipResponse>>
+  saveRaceCards(request: SaveRaceCardsRequest): Promise<ApiResponse<LiveResponse>>
+  validate(request: ValidateRequest): Promise<ApiResponse<LiveResponse>>
+  closeChampionship(
+    request: CloseChampionshipRequest,
+  ): Promise<ApiResponse<CloseChampionshipResponse>>
+  getTrophyRoom(request: GetTrophyRoomRequest): Promise<ApiResponse<GetTrophyRoomResponse>>
 }

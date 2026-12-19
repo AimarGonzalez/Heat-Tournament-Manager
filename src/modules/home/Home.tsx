@@ -1,16 +1,15 @@
-import { useCallback, useState } from 'react'
 import { Alert } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
 import type { GetHomeResponse } from '@shared/api/contract'
-import { useApiQuery, useApiRuntime } from '../../api'
-import { QueryView, useTicker } from '../../ui'
+import { QueryView } from '../../ui'
 import { StartChampionship } from '../admin'
 import { DebugTools } from '../debug'
 import { sessionOf, useSession } from '../identity'
-import { LIVE_REFRESH_MS, LiveChampionshipView } from '../live'
+import { LiveChampionshipView, useHome } from '../live'
 import { PaymentStatus } from '../registration'
 import { ChampionshipDates } from './ChampionshipDates'
 import { CountdownBanner } from './CountdownBanner'
+import { FinishedChampionshipView } from './FinishedChampionshipView'
 import { RegisteredPlayers } from './RegisteredPlayers'
 
 type UpcomingProps = {
@@ -21,9 +20,15 @@ type UpcomingProps = {
 }
 
 const Upcoming = ({ home, loggedIn, isAdmin, onChanged }: UpcomingProps) => {
-  const { championship, registeredPlayers, live } = home
+  const { championship, registeredPlayers, live, lastFinished } = home
   if (championship === null) {
-    return live === null ? <Alert variant="info">Todavía no hay un próximo campeonato.</Alert> : null
+    if (live !== null) return null
+    return (
+      <>
+        {lastFinished !== null && <FinishedChampionshipView finished={lastFinished} />}
+        <Alert variant="info">Todavía no hay un próximo campeonato.</Alert>
+      </>
+    )
   }
   return (
     <section aria-label="Próximo campeonato">
@@ -43,14 +48,9 @@ const Upcoming = ({ home, loggedIn, isAdmin, onChanged }: UpcomingProps) => {
 }
 
 export const Home = () => {
-  const { client } = useApiRuntime()
+  const { query, refresh } = useHome()
   const { state } = useSession()
-  const ticks = useTicker(LIVE_REFRESH_MS)
-  const [version, setVersion] = useState(0)
-  const fetcher = useCallback(() => client.getHome(), [client])
-  const query = useApiQuery(fetcher, ticks + version)
   const session = sessionOf(state)
-  const refresh = useCallback(() => setVersion((current) => current + 1), [])
 
   return (
     <QueryView query={query}>

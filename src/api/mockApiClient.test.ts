@@ -135,4 +135,38 @@ describe('mock api client (runs the backend router)', () => {
     expect(production.ok).toBe(false)
     expect(test.ok).toBe(true)
   })
+
+  it('saves cards and validates a position through the backend router', async () => {
+    const saved = await clientFor('mock:P0003').saveRaceCards({
+      championshipId: 'C0000',
+      raceNumber: 3,
+      playerId: 'P0002',
+      cardIds: ['K01'],
+    })
+    const validated = await clientFor('mock:P0005').validate({
+      championshipId: 'C0000',
+      raceNumber: 1,
+      playerId: 'P0004',
+      kind: 'position',
+    })
+
+    expect(saved.ok && saved.data.live.cards.some((c) => c.raceNumber === 3 && c.playerId === 'P0002')).toBe(true)
+    expect(validated.ok && validated.data.live.results.find((r) => r.raceNumber === 1 && r.playerId === 'P0004')?.validatorIds).toEqual(['P0005'])
+  })
+
+  it('lets an admin force the closing and returns the finished championship', async () => {
+    const closed = await clientFor('mock:P0001').closeChampionship({ championshipId: 'C0000', force: true })
+
+    expect(closed.ok && closed.data.finished.forcedClose).toBe(true)
+    expect(closed.ok && closed.data.finished.podium.gold.length).toBeGreaterThan(0)
+  })
+
+  it('serves the trophy room of the current and of an older season', async () => {
+    const current = await clientFor(null).getTrophyRoom({})
+    const older = await clientFor(null).getTrophyRoom({ seasonId: 'S0000' })
+
+    expect(current.ok && current.data.season?.seasonId).toBe('S0001')
+    expect(older.ok && older.data.season?.isCurrent).toBe(false)
+    expect(older.ok && older.data.entries.length).toBeGreaterThan(0)
+  })
 })

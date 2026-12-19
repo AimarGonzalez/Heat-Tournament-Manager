@@ -35,7 +35,7 @@ describe('Registration', () => {
     await loginAs(user, 'Bruno Pérez')
 
     expect(await screen.findByText('Ya estás inscrito en este campeonato.')).toBeInTheDocument()
-    expect(screen.getByText('Pagado')).toBeInTheDocument()
+    expect(await screen.findByText('Pagado')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Confirmar inscripción' })).not.toBeInTheDocument()
   })
 })

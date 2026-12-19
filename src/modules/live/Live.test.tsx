@@ -49,6 +49,28 @@ describe('Live championship on the home', () => {
     expect(screen.getByRole('link', { name: 'Inscribirse' })).toBeInTheDocument()
   })
 
+  it('shows the current cards of each player', async () => {
+    renderApp('/')
+
+    const cards = await screen.findByRole('region', { name: 'Cartas actuales' })
+
+    expect(cards).toHaveTextContent('Rayo: Motor reforzado')
+    expect(cards).toHaveTextContent('Carla Gómez: Patrocinador Aceros')
+    expect(cards).not.toHaveTextContent('Neumáticos blandos')
+  })
+
+  it('asks for the home data once, shared by the navigation and the home page', async () => {
+    const homeBody = { ok: true, data: { championship: null, registeredPlayers: [], live: null, lastFinished: null } }
+    const fetchSpy = vi.fn(async () => new Response(JSON.stringify(homeBody)))
+    vi.stubGlobal('fetch', fetchSpy)
+    renderApp('/', testEnvironment({ config: { mode: 'http', apiUrl: 'https://api.test', apiUrlTest: '', googleClientId: 'cid' } }))
+
+    await screen.findByText('Todavía no hay un próximo campeonato.')
+
+    expect(fetchSpy).toHaveBeenCalledTimes(1)
+    vi.unstubAllGlobals()
+  })
+
   it('refreshes the live data on every timer tick', async () => {
     const { scheduler, tick } = createManualScheduler()
     const { user, client } = renderApp('/', testEnvironment({ scheduler }))

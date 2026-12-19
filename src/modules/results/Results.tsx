@@ -1,16 +1,17 @@
-import { useCallback, useState } from 'react'
+import { useState } from 'react'
 import { Alert, Form } from 'react-bootstrap'
 import type { LiveChampionship } from '@shared/api/contract'
-import { useApiQuery, useApiRuntime } from '../../api'
 import { Loading, QueryView } from '../../ui'
+import { ClosingPanel } from '../closing'
 import { sessionOf, useSession } from '../identity'
+import { useHome } from '../live'
 import { ResultsForm } from './ResultsForm'
 import { tableOf, visibleTables } from './formState'
 
 type PickerProps = {
   readonly live: LiveChampionship
   readonly isAdmin: boolean
-  readonly playerId: string | null
+  readonly playerId: string
   readonly onSaved: () => void
 }
 
@@ -23,7 +24,12 @@ const ResultsPicker = ({ live, isAdmin, playerId, onSaved }: PickerProps) => {
   const table = tables.find((candidate) => candidate.tableNumber === (tableChoice ?? own?.tableNumber)) ?? tables[0]
 
   if (tables.length === 0) {
-    return <Alert variant="info">No estás sentado en ninguna mesa de este campeonato.</Alert>
+    return (
+      <>
+        <Alert variant="info">No estás sentado en ninguna mesa de este campeonato.</Alert>
+        <ClosingPanel live={live} isAdmin={isAdmin} onClosed={onSaved} />
+      </>
+    )
   }
   return (
     <>
@@ -53,17 +59,17 @@ const ResultsPicker = ({ live, isAdmin, playerId, onSaved }: PickerProps) => {
           </Form.Select>
         </Form.Group>
       </div>
-      {table !== undefined && <ResultsForm live={live} raceNumber={raceNumber} table={table} onSaved={onSaved} />}
+      {table !== undefined && (
+        <ResultsForm live={live} raceNumber={raceNumber} table={table} viewerId={playerId} onSaved={onSaved} />
+      )}
+      <ClosingPanel live={live} isAdmin={isAdmin} onClosed={onSaved} />
     </>
   )
 }
 
 export const Results = () => {
-  const { client } = useApiRuntime()
   const { state } = useSession()
-  const [version, setVersion] = useState(0)
-  const fetcher = useCallback(() => client.getHome(), [client])
-  const query = useApiQuery(fetcher, version)
+  const { query, refresh } = useHome()
   const session = sessionOf(state)
 
   if (state.status === 'loading') return <Loading />
@@ -76,12 +82,7 @@ export const Results = () => {
           live === null ? (
             <Alert variant="info">No hay ningún campeonato en curso.</Alert>
           ) : (
-            <ResultsPicker
-              live={live}
-              isAdmin={session.isAdmin}
-              playerId={session.player.playerId}
-              onSaved={() => setVersion((current) => current + 1)}
-            />
+            <ResultsPicker live={live} isAdmin={session.isAdmin} playerId={session.player.playerId} onSaved={refresh} />
           )
         }
       </QueryView>
