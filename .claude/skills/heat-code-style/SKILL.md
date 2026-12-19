@@ -1,6 +1,6 @@
 ---
 name: heat-code-style
-description: "Before writing, changing, refactoring, testing or reviewing code in Heat-Tournament-Manager, read that file and follow it: task workflow, tests, logic/data separation, functional style. Triggers: any programming task, 'implement', 'add feature', 'fix bug', 'write tests', 'refactor', 'review the code', 'implementa', 'programa', 'arregla', 'escribe tests', 'revisa el código', and when briefing a subagent that will write or review code."
+description: "Before writing, changing, refactoring, testing or reviewing code in Heat-Tournament-Manager, read CODE_STYLE.md at the repo root and follow it: task workflow, tests, logic/data separation, functional style. Triggers: any programming task, 'implement', 'add feature', 'fix bug', 'write tests', 'refactor', 'review the code', 'implementa', 'programa', 'arregla', 'escribe tests', 'revisa el código', and when briefing a subagent that will write or review code."
 ---
 
 # Heat code style
