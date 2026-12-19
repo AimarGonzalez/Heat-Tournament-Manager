@@ -1,4 +1,4 @@
-// Creates the tabs, headers, data validation and seed rows described in DATA_MODEL.md.
+// Creates the tabs, headers, data validation and seed rows described in docs/DATA_MODEL.md.
 // Safe to run again: existing tabs and rows are never overwritten.
 
 const SCHEMA = [
