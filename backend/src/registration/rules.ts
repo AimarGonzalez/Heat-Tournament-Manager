@@ -34,3 +34,19 @@ export const newWebRegistration = (
   paid: false,
   paidAt: null,
 })
+
+export const newManualRegistration = (
+  championshipId: string,
+  playerId: string,
+  registeredAt: string,
+): Registration => ({ ...newWebRegistration(championshipId, playerId, registeredAt), source: 'manual' })
+
+export const withPaid = (registration: Registration, paid: boolean, now: string): Registration => ({
+  ...registration,
+  paid,
+  paidAt: paid ? (registration.paid ? registration.paidAt : now) : null,
+})
+
+// Registrations can be edited by hand until the championship is closed.
+export const canEditRegistrations = (championship: Championship): boolean =>
+  championship.status !== 'closed'

@@ -287,6 +287,46 @@ export type GetTrophyRoomResponse = {
   readonly entries: readonly TrophyRoomEntry[]
 }
 
+export type HistoryEntry = {
+  readonly championshipId: string
+  readonly seasonId: string
+  readonly name: string
+  readonly closedAt: string | null
+  readonly podium: Podium
+}
+
+export type GetHistoryRequest = { readonly seasonId?: string }
+export type GetHistoryResponse = { readonly championships: readonly HistoryEntry[] }
+
+export type GetChampionshipRequest = { readonly championshipId: string }
+export type GetChampionshipResponse = { readonly finished: FinishedChampionship }
+
+export type AdminRegistration = {
+  readonly championshipId: string
+  readonly playerId: string
+  readonly registeredAt: string
+  readonly source: 'web' | 'manual'
+  readonly paid: boolean
+  readonly paidAt: string | null
+}
+
+export type GetAdminOverviewRequest = { readonly championshipId: string }
+export type GetAdminOverviewResponse = {
+  readonly players: readonly PrivatePlayer[]
+  readonly registrations: readonly AdminRegistration[]
+}
+
+export type RegistrationKey = {
+  readonly championshipId: string
+  readonly playerId: string
+}
+
+export type SetPaidRequest = RegistrationKey & { readonly paid: boolean }
+export type AdminRegistrationResponse = { readonly registration: AdminRegistration }
+export type AdminRegisterRequest = RegistrationKey
+export type RemoveRegistrationRequest = RegistrationKey
+export type RemoveRegistrationResponse = { readonly removed: boolean }
+
 export type ApiActions = {
   readonly ping: { readonly request: PingRequest; readonly response: PingResponse }
   readonly getHome: { readonly request: GetHomeRequest; readonly response: GetHomeResponse }
@@ -333,6 +373,24 @@ export type ApiActions = {
     readonly request: GetTrophyRoomRequest
     readonly response: GetTrophyRoomResponse
   }
+  readonly getHistory: { readonly request: GetHistoryRequest; readonly response: GetHistoryResponse }
+  readonly getChampionship: {
+    readonly request: GetChampionshipRequest
+    readonly response: GetChampionshipResponse
+  }
+  readonly getAdminOverview: {
+    readonly request: GetAdminOverviewRequest
+    readonly response: GetAdminOverviewResponse
+  }
+  readonly setPaid: { readonly request: SetPaidRequest; readonly response: AdminRegistrationResponse }
+  readonly adminRegister: {
+    readonly request: AdminRegisterRequest
+    readonly response: AdminRegistrationResponse
+  }
+  readonly removeRegistration: {
+    readonly request: RemoveRegistrationRequest
+    readonly response: RemoveRegistrationResponse
+  }
 }
 
 export type ActionName = keyof ApiActions
@@ -356,6 +414,12 @@ export const ACTION_NAMES: readonly ActionName[] = [
   'validate',
   'closeChampionship',
   'getTrophyRoom',
+  'getHistory',
+  'getChampionship',
+  'getAdminOverview',
+  'setPaid',
+  'adminRegister',
+  'removeRegistration',
 ]
 
 export type ActionAccess = 'public' | 'session' | 'admin'
@@ -379,6 +443,12 @@ export const ACTION_ACCESS: Readonly<Record<ActionName, ActionAccess>> = {
   validate: 'session',
   closeChampionship: 'session',
   getTrophyRoom: 'public',
+  getHistory: 'public',
+  getChampionship: 'public',
+  getAdminOverview: 'admin',
+  setPaid: 'admin',
+  adminRegister: 'admin',
+  removeRegistration: 'admin',
 }
 
 export type PostBody = {

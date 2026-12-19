@@ -12,6 +12,10 @@ const payloads: Readonly<Partial<Record<ActionName, unknown>>> = {
   emptyTables: { championshipId: '2027-01' },
   movePlayer: { championshipId: '2027-01', playerId: 'P0001', tableNumber: 1 },
   setPlayerCategory: { playerId: 'P0001', category: 1 },
+  getAdminOverview: { championshipId: '2027-01' },
+  setPaid: { championshipId: '2027-01', playerId: 'P0001', paid: true },
+  adminRegister: { championshipId: '2027-01', playerId: 'P0004' },
+  removeRegistration: { championshipId: '2027-01', playerId: 'P0001' },
   generateDebugChampionship: { playerCount: 2, fillResults: false },
 }
 

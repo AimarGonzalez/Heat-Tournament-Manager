@@ -6,10 +6,12 @@ import {
   type ActionName,
   type ApiResponse,
 } from '@shared/api/contract'
+import { adminRegister, getAdminOverview, removeRegistration, setPaid } from '../administration/actions'
 import { closeChampionship, getHome, startChampionship } from '../competition/actions'
 import { saveRaceCards } from '../cards/actions'
 import { generateDebugChampionship } from '../debug/actions'
 import type { Deps } from '../deps'
+import { getChampionship, getHistory } from '../history/actions'
 import { getSession, setPlayerCategory, updateProfile } from '../identity/actions'
 import { resolveCaller, type Caller } from '../identity/service'
 import { getMyRegistration, register } from '../registration/actions'
@@ -41,6 +43,12 @@ export const handlers: Handlers = {
   validate,
   closeChampionship,
   getTrophyRoom,
+  getHistory,
+  getChampionship,
+  getAdminOverview,
+  setPaid,
+  adminRegister,
+  removeRegistration,
 }
 
 const isActionName = (action: string): action is ActionName =>

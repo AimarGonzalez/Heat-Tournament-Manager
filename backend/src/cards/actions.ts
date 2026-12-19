@@ -4,7 +4,7 @@ import { invalidateHome } from '../competition/homeCache'
 import { asSession, readString } from '../http/handler'
 import { readInteger, readStringArray } from '../http/input'
 import { findPlayerByEmail } from '../identity/service'
-import { requireInProgress } from '../live/guards'
+import { requireEditable } from '../live/guards'
 import { liveResponse } from '../live/response'
 import { loadSeats } from '../seating/service'
 import { listCatalog, saveCards } from './service'
@@ -29,7 +29,7 @@ export const saveRaceCards = asSession<'saveRaceCards'>((deps, caller, payload) 
   if (raceNumber === null || playerId === null || cardIds === null) {
     return fail('INVALID_INPUT', 'Faltan la carrera, el jugador o las cartas')
   }
-  const guard = requireInProgress(deps, readString(payload, 'championshipId'))
+  const guard = requireEditable(deps, readString(payload, 'championshipId'), caller.isAdmin)
   if (!guard.ok) return guard.response
   const { championshipId, raceCount } = guard.championship
   if (raceNumber < 1 || raceNumber > raceCount) {
@@ -50,6 +50,6 @@ export const saveRaceCards = asSession<'saveRaceCards'>((deps, caller, payload) 
   const valid = validateCardSelection(cardIds, listCatalog(deps))
   if (!valid.ok) return fail('INVALID_INPUT', selectionMessage(valid.error))
   saveCards(deps, { championshipId, raceNumber, playerId }, valid.value, author.playerId)
-  invalidateHome(deps)
+  invalidateHome(deps, championshipId)
   return liveResponse(deps, championshipId)
 })

@@ -26,3 +26,14 @@ export const saveSeats = (deps: Pick<Deps, 'store'>, seats: readonly TableAssign
     }
   })
 }
+
+export const removeSeat = (
+  deps: Pick<Deps, 'store'>,
+  championshipId: string,
+  playerId: string,
+): void => {
+  deps.store.remove(
+    tableAssignmentsTable,
+    (row) => row.championshipId === championshipId && row.playerId === playerId,
+  )
+}

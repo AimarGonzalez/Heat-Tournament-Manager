@@ -4,7 +4,7 @@ import { invalidateHome } from '../competition/homeCache'
 import { asSession, readString } from '../http/handler'
 import { readEntries, readInteger } from '../http/input'
 import { findPlayerByEmail } from '../identity/service'
-import { requireInProgress } from '../live/guards'
+import { requireEditable } from '../live/guards'
 import { liveResponse } from '../live/response'
 import { tablePlayerIds } from '../seating/rules'
 import { loadSeats } from '../seating/service'
@@ -18,7 +18,7 @@ export const saveRaceResults = asSession<'saveRaceResults'>((deps, caller, paylo
   if (raceNumber === null || tableNumber === null || entries === null) {
     return fail('INVALID_INPUT', 'Faltan la carrera, la mesa o las posiciones')
   }
-  const guard = requireInProgress(deps, readString(payload, 'championshipId'))
+  const guard = requireEditable(deps, readString(payload, 'championshipId'), caller.isAdmin)
   if (!guard.ok) return guard.response
   const { championshipId, raceCount, tableCount } = guard.championship
   if (raceNumber < 1 || raceNumber > raceCount) {
@@ -48,6 +48,6 @@ export const saveRaceResults = asSession<'saveRaceResults'>((deps, caller, paylo
     updatedAt,
   }))
   saveResults(deps, championshipId, incoming, author.playerId)
-  invalidateHome(deps)
+  invalidateHome(deps, championshipId)
   return liveResponse(deps, championshipId)
 })

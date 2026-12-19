@@ -177,6 +177,19 @@ Tras T-07b y T-08. Dos partes en paralelo:
 - `modules/trophies/` (ruta `/trofeos`): sala de trofeos con selector de temporada (US-24, US-27).
 - Pendientes de la *review* de T-07b: una sola consulta `getHome` compartida entre la navegación y la bienvenida (hoy hay dos sondeos cada 30 s); la página de mesas muestra las categorías guardadas al cargar; mensajes de los tests en castellano tras T-09a.
 
+### T-10. Backend R4 · Estado: hecha
+
+En `backend/src/`. Cubre la parte de servidor de US-26 a US-29. Contrato R4 ya en `shared/api/contract.ts` (sin tocar `client.ts`, que se amplía en T-11).
+
+- `getHistory` (CAMP-11): campeonatos `closed` de una temporada (o todos si no se indica), del más reciente al más antiguo, con podio. Público y cacheado.
+- `getChampionship` (CAMP-11): un campeonato `closed` con clasificación y podio; `NOT_FOUND` si no existe o no está cerrado. Público.
+- Corregir un campeonato cerrado (CAMP-10): `saveRaceResults` y `saveRaceCards` aceptan un campeonato `closed` solo si quien llama es admin (los participantes siguen limitados a `in_progress`). Los trofeos se recalculan solos porque son derivados; la caché se invalida.
+- Administración web (US-29, PAG-02, INS-04, INS-05): `getAdminOverview` (jugadores con email y categoría, inscripciones con pago), `setPaid` (pone `paidAt` al marcar y lo vacía al desmarcar), `adminRegister` (origen `manual`, idempotente), `removeRegistration` (también borra su asiento de `TableAssignments` si lo tiene). Todo admin, con `ChangeLog`.
+
+### T-11. Frontend R4 · Estado: pendiente
+
+En `src/`, tras T-09b y T-10: métodos R4 en `ApiClient`; páginas `/historial` (lista y detalle de campeonato), selector de temporada en `/trofeos` ya hecho en T-09b, `/admin` con jugadores, inscripciones y pagos (marcar pagado, inscribir, borrar), y edición de resultados de un campeonato cerrado para admins desde el detalle del historial.
+
 ---
 
 ## R1. Inscripción (MVP)

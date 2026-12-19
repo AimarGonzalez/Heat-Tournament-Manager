@@ -7,6 +7,18 @@ export type GuardResult =
   | { readonly ok: true; readonly championship: Championship }
   | { readonly ok: false; readonly response: ApiResponse<never> }
 
+// Participants only touch live championships; admins may also correct closed ones (CAMP-10).
+export const requireEditable = (
+  deps: Pick<Deps, 'store'>,
+  championshipId: string | null,
+  isAdmin: boolean,
+): GuardResult => {
+  const guard = requireInProgress(deps, championshipId)
+  if (guard.ok || !isAdmin) return guard
+  const closed = championshipId === null ? null : findChampionship(deps, championshipId)
+  return closed?.status === 'closed' ? { ok: true, championship: closed } : guard
+}
+
 export const requireInProgress = (
   deps: Pick<Deps, 'store'>,
   championshipId: string | null,
