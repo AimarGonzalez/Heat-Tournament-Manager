@@ -17,6 +17,84 @@ Derivadas de [REQUIREMENTS.md](REQUIREMENTS.md). Cada historia cita los requisit
 
 Requisito previo: tareas de *Setup* de [TASKS.md](TASKS.md) (*spreadsheets*, Apps Script, *OAuth client ID*, código base).
 
+**Estado:** cada historia o tarea lleva `Estado: pendiente | en curso | hecha`. Flujo de trabajo, tests y estilo: [CODE_STYLE.md](CODE_STYLE.md).
+
+---
+
+## Tareas técnicas
+
+### T-01. *Scaffold* del proyecto · Estado: en curso
+
+Base sobre la que trabajan todas las historias. Sigue [ARCHITECTURE.md](ARCHITECTURE.md) §3 (estructura del código y transporte).
+
+Plan:
+1. Vite + React 19 + TypeScript + react-bootstrap + bootstrap-icons + react-router (`HashRouter`, por GitHub Pages). `base: '/Heat-Tournament-Manager/'`.
+2. Vitest (+ Testing Library y jsdom para `src/`), ESLint como en `Heat-GP-Bertran`. *Scripts*: `dev`, `build`, `test`, `lint`, `build:backend`, `push:backend` (clasp).
+3. Carpetas `shared/domain`, `shared/api`, `backend/src`, `src/{app,modules,ui,api}` con alias `@shared`.
+4. `shared/domain/types.ts`: un tipo por pestaña de [DATA_MODEL.md](DATA_MODEL.md) y `displayName(player)` (alias o nombre, JUG-04).
+5. `shared/api/contract.ts`: contrato de las acciones de R1 (ver abajo) y el sobre de respuesta.
+6. Backend: esbuild empaqueta `backend/src/main.ts` en `backend/dist/Code.js` exponiendo `doGet` y `doPost` globales; `backend/appsscript.json` (zona `Europe/Madrid`, V8, *webapp* `executeAs: USER_DEPLOYING`, `access: ANYONE_ANONYMOUS`); `.clasp.json.example` con `rootDir: backend/dist`. `main.ts` solo responde `{ ok: true, data: { status: 'ok' } }` a `action=ping`.
+7. Frontend mínimo: *layout* con barra superior y estilo heredado de `Heat-GP-Bertran` (fondos de `src/assets/background`, icono `public/heat-icon-100.png`), ruta `/` con un texto provisional.
+8. GitHub Actions: `ci.yml` (lint, test, build y build:backend en cada *push* y PR) y `deploy.yml` (GitHub Pages en *push* a `main`; si la variable `VITE_API_URL` no existe, compila con `VITE_API_MODE=mock`).
+9. README corto: qué es, cómo arrancar (`npm run dev`), enlaces a los documentos.
+
+Contrato R1 (`shared/api/contract.ts`):
+
+| Acción | Acceso | Petición | Respuesta |
+|---|---|---|---|
+| `ping` | público | — | `{ status: 'ok' }` |
+| `getHome` | público | — | `{ championship: PublicChampionship \| null, registeredPlayers: PublicPlayer[] }` |
+| `getSession` | sesión | — | `{ player: PrivatePlayer, isAdmin: boolean, environment: 'production' \| 'test' }` (crea el jugador si no existe) |
+| `updateProfile` | sesión | `{ alias: string }` | `{ player: PrivatePlayer }` |
+| `register` | sesión | `{ championshipId }` | `{ registeredCount: number, alreadyRegistered: boolean }` |
+| `getMyRegistration` | sesión | `{ championshipId }` | `{ registered: boolean, paid: boolean \| null }` |
+
+- `PublicPlayer`: `playerId`, `name`, `alias`, `displayName`, `avatarUrl`. `PrivatePlayer`: `PublicPlayer` + `email`, `category`.
+- `PublicChampionship`: `championshipId`, `seasonId`, `name`, `status`, `dates[]` con `dateId`, `date`, `startTime`, `endTime`, `circuit` y `location` (`locationId`, `name`, `address`, `mapsUrl`) o `null`.
+- Códigos de error: `UNAUTHENTICATED`, `FORBIDDEN`, `NOT_FOUND`, `INVALID_INPUT`, `CONFLICT`, `INTERNAL`.
+
+Hecho cuando: `npm ci && npm run lint && npm test && npm run build && npm run build:backend` pasan.
+
+### T-02. Reglas de competición puras · Estado: pendiente
+
+Funciones puras con tests en `shared/domain/` (sin I/O). Cubre la lógica de R2/R3 para que las historias solo conecten datos y vista.
+
+- `points.ts`: puntos por posición con la tabla de `Points` (PTS-01).
+- `standings.ts`: clasificación de un campeonato; empate por mejor posición en la última carrera en la que ambos tienen posición (TRO-05); si persiste, mismo puesto.
+- `races.ts`: carrera terminada (RES-02), siguiente carrera y su fecha (PUB-08).
+- `trophies.ts`: trofeos de un campeonato cerrado (TRO-02) y sala de trofeos de una temporada con su orden (TRO-01, TRO-03, TRO-04).
+
+### T-03. Reglas de mesas, validación y cierre puras · Estado: pendiente
+
+Funciones puras con tests en `shared/domain/`.
+
+- `tables.ts`: cambiar número de mesas (MES-02), asignar por categoría (MES-03), aleatorio (MES-04, con generador aleatorio inyectable), vaciar (MES-05), mover (MES-06).
+- `validation.ts`: quién puede validar (VAL-01), estado validado (VAL-03, VAL-06), qué validaciones se borran al editar (VAL-04).
+- `closing.ts`: comprobación de cierre con la lista de lo que falta (CAMP-08, CAMP-12, VAL-05) y si un participante o solo un admin puede cerrar.
+
+### T-04. Backend R1 · Estado: pendiente
+
+En `backend/src/`, con tests sobre `TableStore` en memoria. Cubre la parte de servidor de US-01 a US-09.
+
+- `store/`: `TableStore` (leer filas como objetos, añadir, actualizar por clave) con implementación `SpreadsheetApp` y en memoria.
+- `http/`: *router* de acciones, sobre de respuesta, errores, lectura de `GET`/`POST`.
+- `identity/`: verificación del *ID token* (con `fetch` inyectable), rol admin, alta del jugador en `getSession` con `playerId` correlativo `P0001`.
+- `competition/`: `getHome` (campeonato `published` con la fecha futura más cercana, PUB-01).
+- `registration/`: `register`, `getMyRegistration`.
+- `privacy/`: proyecciones públicas y privadas; test que comprueba que ninguna respuesta pública lleva `email` ni `paid`.
+- Caché pública de 60 s invalidada al escribir; modo `test` exige admin en todo (ARCHITECTURE §5).
+
+### T-05. Frontend R1 · Estado: pendiente
+
+En `src/`. Cubre la parte de vista de US-01 a US-08.
+
+- `api/`: `HttpApiClient` y `MockApiClient` (datos ficticios en memoria: un campeonato publicado con 2 fechas, 6 jugadores, un admin).
+- `modules/identity/`: login con Google Identity Services; en modo *mock*, selector de usuario ficticio. Contexto de sesión.
+- `modules/home/`: bienvenida con datos del campeonato, cuenta atrás, inscritos y botón "Inscribirse" (US-05, US-06).
+- `modules/registration/`: inscripción y página de confirmación con número de inscritos; estado de pago propio (US-07, US-08).
+- `modules/profile/`: "Editar mi perfil" con alias (US-04).
+- `modules/debug/`: interruptor de modo debug visible solo para admins, que cambia a la API de pruebas, y aviso permanente mientras está activo (US-01).
+
 ---
 
 ## R1. Inscripción (MVP)

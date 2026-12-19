@@ -1,6 +1,6 @@
 # HEAT Tournament Manager: requisitos funcionales
 
-Documentos relacionados: [ARCHITECTURE.md](ARCHITECTURE.md) (stack, decisiones técnicas, requisitos no funcionales) y [DATA_MODEL.md](DATA_MODEL.md) (modelo de datos).
+Documentos relacionados: [ARCHITECTURE.md](ARCHITECTURE.md) (stack, decisiones técnicas, requisitos no funcionales) y [DATA_MODEL.md](DATA_MODEL.md) (modelo de datos). Estilo de código y tests en [CODE_STYLE.md](CODE_STYLE.md).
 
 ## 1. Objetivo
 

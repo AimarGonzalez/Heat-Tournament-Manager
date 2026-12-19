@@ -1,6 +1,6 @@
 # HEAT Tournament Manager: arquitectura
 
-Requisitos funcionales en [REQUIREMENTS.md](REQUIREMENTS.md). Modelo de datos en [DATA_MODEL.md](DATA_MODEL.md).
+Requisitos funcionales en [REQUIREMENTS.md](REQUIREMENTS.md). Modelo de datos en [DATA_MODEL.md](DATA_MODEL.md). Estilo de código y tests en [CODE_STYLE.md](CODE_STYLE.md).
 
 ## 1. Requisitos no funcionales
 
@@ -38,6 +38,29 @@ Cada área funcional (identidad, competición, inscripción, pagos, mesas, resul
 - **Vista:** en el *frontend*, una carpeta por módulo con sus componentes, *hooks* y llamadas a la API. Los componentes compartidos viven en una carpeta común y no conocen ningún módulo.
 
 Los datos derivados (puntos, clasificaciones, trofeos, estado de una carrera) se calculan en la lógica y no se guardan, para que no se desincronicen al editar a mano.
+
+### Estructura del código
+
+```
+shared/domain/   Tipos y reglas de negocio puras (TS), usadas por frontend y backend
+shared/api/      Contrato de la API: acciones, peticiones y respuestas
+backend/src/     Apps Script en TS: un módulo por área + router + acceso a Sheets
+backend/dist/    Salida de esbuild (Code.js + appsscript.json) que sube clasp
+src/             Frontend: app/ (rutas, layout), modules/<área>/, ui/ (comunes), api/ (clientes)
+```
+
+- El backend accede a los datos a través de una interfaz `TableStore`: una implementación sobre `SpreadsheetApp` y otra en memoria para tests.
+- El *frontend* habla con una interfaz `ApiClient`: una implementación HTTP y otra *mock* en memoria. La *mock* permite desarrollar y publicar una demo sin backend (`VITE_API_MODE=mock`).
+- Tests con Vitest para `shared/`, `backend/` y `src/`.
+
+### Transporte HTTP
+
+Apps Script no permite cabeceras CORS propias, así que:
+
+- Lecturas públicas: `GET ?action=<acción>`.
+- Escrituras y lecturas con identidad: `POST` con `Content-Type: text/plain` (evita el *preflight*) y cuerpo JSON `{ action, idToken, payload }`.
+- Respuesta: `{ ok: true, data }` o `{ ok: false, error: { code, message } }`.
+- La verificación del *ID token* usa `https://oauth2.googleapis.com/tokeninfo`, comprueba `aud` = `OAUTH_CLIENT_ID`, `email_verified` y caducidad, y cachea el resultado hasta que caduca el token.
 
 ### Flujo de login
 
@@ -84,8 +107,11 @@ Requiere crear un *OAuth client ID* en Google Cloud Console (gratis) y añadir e
 
 Si más adelante hace falta login sin cuenta de Google o más volumen, Supabase es la salida natural. Migrar es viable porque el frontend solo habla con una capa de API.
 
-## 5. Decisiones técnicas abiertas
+## 5. Decisiones técnicas
 
-1. **Modo debug solo para admins (DBG-03):** ¿cómo se comprueba el rol antes de servir la API de pruebas?
-2. **Caducidad de la caché:** ¿cuántos segundos para las lecturas públicas?
-3. **Imagen de perfil:** dónde se almacena (Drive, enlace externo) sin exponer el spreadsheet.
+1. **Modo debug solo para admins (DBG-03):** la implementación de pruebas (`ENVIRONMENT=test`) exige un *ID token* de admin en todas las acciones, también las de lectura. En modo debug el *frontend* envía todo por `POST` con token.
+2. **Caducidad de la caché:** 60 s para las lecturas públicas. Cada escritura desde la API invalida la caché afectada; una edición manual en el *spreadsheet* se ve en como mucho 60 s.
+
+### Abiertas
+
+1. **Imagen de perfil:** dónde se almacena (Drive, enlace externo) sin exponer el spreadsheet.
