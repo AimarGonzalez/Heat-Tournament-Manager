@@ -1,0 +1,65 @@
+import {
+  ACTION_ACCESS,
+  ACTION_NAMES,
+  fail,
+  ok,
+  type ActionName,
+  type ApiResponse,
+} from '@shared/api/contract'
+import { getHome } from '../competition/actions'
+import type { Deps } from '../deps'
+import { getSession, updateProfile } from '../identity/actions'
+import { resolveCaller, type Caller } from '../identity/service'
+import { getMyRegistration, register } from '../registration/actions'
+import type { RequestHandler, RouteRequest } from './body'
+import type { Handler } from './handler'
+
+type Handlers = { readonly [A in ActionName]: Handler<A> }
+
+export const handlers: Handlers = {
+  ping: () => ok({ status: 'ok' }),
+  getHome,
+  getSession,
+  updateProfile,
+  register,
+  getMyRegistration,
+}
+
+const isActionName = (action: string): action is ActionName =>
+  (ACTION_NAMES as readonly string[]).includes(action)
+
+const authenticate = (
+  deps: Deps,
+  idToken: string | undefined,
+): { readonly caller: Caller | null } => {
+  const identity = idToken === undefined ? null : deps.tokenVerifier(idToken)
+  return { caller: identity === null ? null : resolveCaller(deps, identity) }
+}
+
+const requiresIdentity = (deps: Deps, action: ActionName): boolean =>
+  ACTION_ACCESS[action] === 'session' || (deps.config.environment === 'test' && action !== 'ping')
+
+const route = (deps: Deps, request: RouteRequest): ApiResponse<unknown> => {
+  const { action } = request
+  if (!isActionName(action)) return fail('NOT_FOUND', `Unknown action: ${action}`)
+  const idToken = request.method === 'POST' ? request.idToken : undefined
+  const { caller } = authenticate(deps, idToken)
+  if (requiresIdentity(deps, action)) {
+    if (caller === null) return fail('UNAUTHENTICATED', 'Login required')
+    if (deps.config.environment === 'test' && !caller.isAdmin) {
+      return fail('FORBIDDEN', 'Only admins can use the test environment')
+    }
+  }
+  return handlers[action](deps, caller, request.payload)
+}
+
+export const createRequestHandler =
+  (deps: Deps): RequestHandler =>
+  (request) => {
+    try {
+      return route(deps, request)
+    } catch (error) {
+      deps.logError(error)
+      return fail('INTERNAL', 'Internal error')
+    }
+  }

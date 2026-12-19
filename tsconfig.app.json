@@ -12,7 +12,7 @@
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
-    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom", "google-apps-script"],
+    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"],
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
@@ -20,5 +20,5 @@
     "noUncheckedSideEffectImports": true,
     "paths": { "@shared/*": ["./shared/*"] }
   },
-  "include": ["src", "shared", "backend/src", "vitest.setup.ts"]
+  "include": ["src", "shared", "vitest.setup.ts"]
 }

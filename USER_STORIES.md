@@ -85,7 +85,7 @@ Detalle:
 - Cierre: faltan resultados si algún jugador con mesa no tiene posición en alguna carrera 1…`raceCount`. Un participante puede cerrar si no falta ningún resultado y todas las posiciones tienen ≥ 2 validaciones; si no, solo un admin, forzando el cierre. Las cartas no cuentan.
 - Nota para US-22: con `raceCount` 0 o sin jugadores sentados, `evaluateClosing` permite cerrar; el servicio debe exigir además al menos una carrera y jugadores en mesa. `resizeTables` no valida que el número de mesas sea un entero ≥ 0: lo valida quien llama.
 
-### T-04. Backend R1 · Estado: en curso
+### T-04. Backend R1 · Estado: hecha
 
 En `backend/src/`, con tests sobre `TableStore` en memoria. Cubre la parte de servidor de US-01 a US-09.
 
@@ -107,6 +107,42 @@ En `src/`. Cubre la parte de vista de US-01 a US-08.
 - `modules/registration/`: inscripción y página de confirmación con número de inscritos; estado de pago propio (US-07, US-08).
 - `modules/profile/`: "Editar mi perfil" con alias (US-04).
 - `modules/debug/`: interruptor de modo debug visible solo para admins, que cambia a la API de pruebas, y aviso permanente mientras está activo (US-01).
+
+### T-06. Backend R2 · Estado: pendiente
+
+En `backend/src/`, reutilizando las reglas puras de T-02 y T-03. Cubre la parte de servidor de US-10 a US-18.
+
+Contrato R2 (se añade a `shared/api/contract.ts`):
+
+| Acción | Acceso | Petición | Respuesta |
+|---|---|---|---|
+| `getHome` (ampliada) | público | — | además: `live: LiveChampionship \| null` |
+| `startChampionship` | admin | `{ championshipId, raceCount }` | `{ live: LiveChampionship }` |
+| `setTableCount` | admin | `{ championshipId, tableCount }` | `{ live }` |
+| `assignTables` | admin | `{ championshipId, mode: 'category' \| 'random' }` | `{ live }` |
+| `emptyTables` | admin | `{ championshipId }` | `{ live }` |
+| `movePlayer` | admin | `{ championshipId, playerId, tableNumber \| null }` | `{ live }` |
+| `setPlayerCategory` | admin | `{ playerId, category \| null }` | `{ player: PrivatePlayer }` |
+| `saveRaceResults` | sesión | `{ championshipId, raceNumber, tableNumber, positions: { playerId, position }[] }` | `{ live }` |
+| `generateDebugChampionship` | admin, solo `test` | `{ playerCount, fillResults }` | `{ championshipId }` |
+
+- `LiveChampionship`: `PublicChampionship` + `raceCount`, `tableCount`; `tables: { tableNumber, players: PublicPlayer[] }[]`; `bench: PublicPlayer[]`; `races: { raceNumber, finished }[]`; `results: { raceNumber, playerId, tableNumber, position, points }[]`; `standings: { player: PublicPlayer, totalPoints, rank }[]`; `nextRace: { raceNumber, date } \| null`.
+- `live` es el campeonato `in_progress` (como mucho uno, CAMP-06). Con `live`, la bienvenida lo muestra en vez del próximo (PUB-08).
+- `startChampionship`: solo desde `published`, y solo si no hay otro `in_progress`; pone `startedAt` y todos los inscritos al banquillo (MES-01).
+- Mesas: llaman a las funciones de `shared/domain/tables.ts`; `tableCount` entero ≥ 0.
+- `saveRaceResults` (RES-01, RES-04, RES-05): el usuario está sentado en esa mesa, o es admin; `positions` solo de jugadores de esa mesa, enteros únicos entre 1 y el tamaño de la mesa; se permite guardado parcial. Guarda `tableNumber`, `updatedBy`, `updatedAt`, escribe en `ChangeLog` y borra las validaciones de las posiciones que cambian (VAL-04).
+- `generateDebugChampionship` (US-18): solo con `ENVIRONMENT=test`; crea N jugadores ficticios, un campeonato `published` con inscritos y, si `fillResults`, lo inicia, reparte mesas y rellena resultados al azar.
+- Toda escritura invalida la caché pública.
+
+### T-07. Frontend R2 · Estado: pendiente
+
+En `src/`, contra el contrato R2 (implementado también en `MockApiClient`). Cubre la vista de US-11 a US-18.
+
+- `modules/live/`: bienvenida en vivo: clasificación, siguiente carrera (fecha y circuito), mesas con sus jugadores y resultados por carrera (PUB-06, PUB-08). Refresco cada 30 s.
+- `modules/tables/` (admin): número de mesas, botones "Asignar por categoría", "Asignar aleatoriamente", "Vaciar mesas", banquillo, y mover un jugador pulsándolo (selector de mesa o banquillo). Cambiar categoría de un jugador desde aquí.
+- `modules/results/`: por carrera y mesa, formulario de posiciones para los jugadores sentados en esa mesa (o admin); muestra quién guardó y cuándo.
+- `modules/admin/`: "Iniciar campeonato" con número de carreras.
+- `modules/debug/`: botón "Generar campeonato de prueba" (jugadores y resultados al azar) visible en modo debug.
 
 ---
 
