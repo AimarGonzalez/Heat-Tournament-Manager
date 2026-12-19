@@ -70,7 +70,7 @@ Detalle:
 - Trofeos: oro, plata y bronce a los puestos 1, 2 y 3 de la clasificación; un puesto compartido da la misma medalla a todos los empatados.
 - Sala de trofeos: todos los jugadores con resultados en campeonatos cerrados de la temporada, con oros, platas, bronces y puntos de la temporada; orden TRO-03 y desempate TRO-04.
 
-### T-03. Reglas de mesas, validación y cierre puras · Estado: en curso
+### T-03. Reglas de mesas, validación y cierre puras · Estado: hecha
 
 Funciones puras con tests en `shared/domain/`.
 
@@ -82,6 +82,7 @@ Detalle:
 - Mesas: los repartos solo mueven a jugadores del banquillo y, dentro de las mesas que les tocan, los colocan en la menos poblada (empates al azar), así quedan equilibradas. Jugador sin categoría = categoría 2. Con más de 5 mesas, las mesas a partir de la 5.ª quedan vacías en "por categoría". Con 0 mesas no se reparte. Mover a una mesa inexistente es un error.
 - Validación: puede validar un jugador que estaba en la misma mesa en esa carrera, que no es el jugador validado ni quien introdujo el dato, y que no lo ha validado ya. La mesa del validador la decide quien llama (parámetro).
 - Cierre: faltan resultados si algún jugador con mesa no tiene posición en alguna carrera 1…`raceCount`. Un participante puede cerrar si no falta ningún resultado y todas las posiciones tienen ≥ 2 validaciones; si no, solo un admin, forzando el cierre. Las cartas no cuentan.
+- Nota para US-22: con `raceCount` 0 o sin jugadores sentados, `evaluateClosing` permite cerrar; el servicio debe exigir además al menos una carrera y jugadores en mesa. `resizeTables` no valida que el número de mesas sea un entero ≥ 0: lo valida quien llama.
 
 ### T-04. Backend R1 · Estado: en curso
 
