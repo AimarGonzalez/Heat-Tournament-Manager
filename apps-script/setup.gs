@@ -83,6 +83,18 @@ function createTab(spreadsheet, tab) {
 function applyValidation(spreadsheet, tab) {
   const sheet = spreadsheet.getSheetByName(tab.name);
   tab.columns.forEach((column, index) => {
+    if (TIME_COLUMNS.includes(column)) {
+      // Plain text: time cells come back as 1899-anchored dates with odd timezone offsets.
+      const timeRange = sheet.getRange(2, index + 1, sheet.getMaxRows() - 1, 1);
+      timeRange.setNumberFormat('@');
+      timeRange.setDataValidation(SpreadsheetApp.newDataValidation()
+        .requireFormulaSatisfied('=REGEXMATCH(TO_TEXT(' + timeRange.getCell(1, 1).getA1Notation() +
+          '), "^([01][0-9]|2[0-3]):[0-5][0-9]$")')
+        .setAllowInvalid(false)
+        .setHelpText('Hora en formato HH:mm, por ejemplo 17:30')
+        .build());
+      return;
+    }
     const rule = buildRule(spreadsheet, tab.name, column);
     if (!rule) {
       return;
@@ -91,9 +103,6 @@ function applyValidation(spreadsheet, tab) {
     range.setDataValidation(rule);
     if (DATE_COLUMNS.includes(column)) {
       range.setNumberFormat(column === 'date' ? 'yyyy-mm-dd' : 'yyyy-mm-dd hh:mm');
-    }
-    if (TIME_COLUMNS.includes(column)) {
-      range.setNumberFormat('hh:mm');
     }
   });
 }
