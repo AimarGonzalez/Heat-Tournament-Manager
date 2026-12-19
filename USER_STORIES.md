@@ -186,13 +186,24 @@ En `backend/src/`. Cubre la parte de servidor de US-26 a US-29. Contrato R4 ya e
 - Corregir un campeonato cerrado (CAMP-10): `saveRaceResults` y `saveRaceCards` aceptan un campeonato `closed` solo si quien llama es admin (los participantes siguen limitados a `in_progress`). Los trofeos se recalculan solos porque son derivados; la caché se invalida.
 - Administración web (US-29, PAG-02, INS-04, INS-05): `getAdminOverview` (jugadores con email y categoría, inscripciones con pago), `setPaid` (pone `paidAt` al marcar y lo vacía al desmarcar), `adminRegister` (origen `manual`, idempotente), `removeRegistration` (también borra su asiento de `TableAssignments` si lo tiene). Todo admin, con `ChangeLog`.
 
-### T-11. Frontend R4 · Estado: pendiente
+### T-11. Frontend R4 · Estado: en curso
 
 En `src/`, tras T-09b y T-10: métodos R4 en `ApiClient`; páginas `/historial` (lista y detalle de campeonato), selector de temporada en `/trofeos` ya hecho en T-09b, `/admin` con jugadores, inscripciones y pagos (marcar pagado, inscribir, borrar), y edición de resultados de un campeonato cerrado para admins desde el detalle del historial.
 
-### T-12. Test de integración de un campeonato completo · Estado: en curso
+### T-12. Test de integración de un campeonato completo · Estado: hecha
 
 En `backend/src/integration/`. Un test que recorre un campeonato entero a través del *router* (como lo haría la web) sobre `TableStore` en memoria, para detectar regresiones entre módulos: inscripción de 8 jugadores, inicio, mesas por categoría, resultados de todas las carreras por jugadores de cada mesa, cartas, validaciones cruzadas, cierre por un participante, podio, sala de trofeos, historial y corrección posterior por un admin con recálculo del podio. Otro escenario: cierre forzado por admin con datos incompletos.
+
+### T-13. `updatedById` en resultados y cartas · Estado: en curso
+
+`LiveResult` y `LiveCards` añaden `updatedById` (el `playerId` de quien guardó), para que la vista no ofrezca "Validar" a quien introdujo el dato (VAL-01). `updatedBy` sigue siendo el nombre visible. Es un identificador público, no un dato privado.
+
+### T-14. Corregir un campeonato cerrado desde el historial · Estado: pendiente
+
+Cierra US-28 (CAMP-10) en la vista. `getChampionship` devuelve además `detail: LiveChampionship` (mesas, carreras, resultados, cartas, catálogo y categorías del campeonato cerrado; datos públicos). En `/historial/:championshipId`, un admin ve "Corregir resultados", que reutiliza `ResultsForm` sobre `detail`; al guardar se recargan el detalle, el podio y la sala de trofeos.
+
+- **T-14a** (*backend*): construir `detail` con la misma proyección que `live` y tests.
+- **T-14b** (*frontend*): la sección de corrección para admins, con tests.
 
 ---
 
