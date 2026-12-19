@@ -1,0 +1,91 @@
+# HEAT Tournament Manager: arquitectura
+
+Requisitos funcionales en [REQUIREMENTS.md](REQUIREMENTS.md). Modelo de datos en [DATA_MODEL.md](DATA_MODEL.md).
+
+## 1. Requisitos no funcionales
+
+- **RNF-01.** Coste cero: herramientas gratuitas de Google y GitHub Pages.
+- **RNF-02.** El admin edita los datos sin tocar código.
+- **RNF-03.** La página pública carga en pocos segundos (lecturas cacheadas).
+- **RNF-04.** Los datos privados (emails) no se exponen en la web pública. El spreadsheet no se comparte ni se publica.
+- **RNF-05.** Un colaborador puede ayudar a administrar con acceso solo al spreadsheet.
+- **RNF-06.** Escala objetivo: decenas o pocos cientos de jugadores por torneo.
+- **RNF-07.** Modularidad en lógica, datos y vista: cada área funcional es un módulo que se puede entender, cambiar y probar por separado (ver §3, Modularidad).
+
+## 2. Stack
+
+| Capa | Herramienta | Por qué |
+|---|---|---|
+| Frontend | React + Vite + TypeScript en GitHub Pages | Ya está montado y es gratis |
+| Backend | Google Apps Script publicado como Web App | Gratis, JSON sobre HTTP, vive junto al spreadsheet |
+| Base de datos | Google Sheets | Edición manual trivial para admin y colaboradores |
+| Login | Google Identity Services (Google Sign-In) | Gratis; el *frontend* obtiene un *ID token* que Apps Script verifica |
+| Caché | `CacheService` de Apps Script | Evita lecturas lentas del spreadsheet en cada visita |
+
+## 3. Arquitectura
+
+```
+Admin ─────────edita directamente──────> Sheet
+Frontend (GitHub Pages) ──fetch──> Apps Script Web App ──lee/escribe──> Sheet
+```
+
+### Modularidad
+
+Cada área funcional (identidad, competición, inscripción, pagos, mesas, resultados, cartas, validación, trofeos, debug) es un módulo con tres capas separadas:
+
+- **Datos:** cada módulo es dueño de sus pestañas del *spreadsheet* ([DATA_MODEL.md](DATA_MODEL.md) §1). Ningún módulo lee ni escribe directamente las pestañas de otro.
+- **Lógica:** en Apps Script, un fichero `.gs` por módulo con su servicio. Un módulo usa a otro solo a través de las funciones públicas de su servicio. Las reglas de negocio (puntos, repartos de mesas, validaciones, cierre, trofeos) son funciones puras, sin acceso al *spreadsheet*, para poder probarlas aisladas.
+- **Vista:** en el *frontend*, una carpeta por módulo con sus componentes, *hooks* y llamadas a la API. Los componentes compartidos viven en una carpeta común y no conocen ningún módulo.
+
+Los datos derivados (puntos, clasificaciones, trofeos, estado de una carrera) se calculan en la lógica y no se guardan, para que no se desincronicen al editar a mano.
+
+### Flujo de login
+
+1. El *frontend* muestra el botón de Google Sign-In y obtiene un *ID token* (JWT).
+2. En cada llamada que requiere identidad, envía el token a Apps Script.
+3. Apps Script verifica el token con Google, extrae el email y lo cruza con `Players` y `Admins`.
+4. Las lecturas públicas (próximo torneo, inscritos) no requieren login y van cacheadas.
+
+Requiere crear un *OAuth client ID* en Google Cloud Console (gratis) y añadir el dominio de GitHub Pages como origen autorizado.
+
+### API
+
+- **Lecturas públicas:** devuelven solo campos públicos; la API filtra los privados (email) antes de responder.
+- **Escrituras de participante:** solo sobre la fila del email verificado (alias).
+- **Escrituras de admin:** solo si el email verificado figura en `Admins`.
+
+### Modo debug
+
+- Un segundo spreadsheet con la misma estructura actúa de base de datos de pruebas.
+- El *frontend* elige la URL de la API (real o de pruebas) según el modo.
+- El modo debug nunca apunta al spreadsheet real.
+
+## 4. Decisión: Google Sheets + Apps Script + Google Sign-In
+
+**A favor**
+- Edición manual inmediata, con historial de versiones y compartición por persona.
+- Gratis y sin servidor que mantener.
+- Encaja con la familiaridad con las herramientas de Google.
+
+**En contra**
+- Latencia de 1 a 3 s por llamada a Apps Script, más si está frío. Se mitiga con caché.
+- Cada escritura con identidad añade ~1 s por la verificación del token.
+- Cuotas de Apps Script (tiempo de ejecución diario, ejecuciones simultáneas). Suficientes para esta escala.
+- Sin integridad de datos: se mitiga con validación de datos en las columnas y chequeos en el script.
+- Solo cuentas de Google; no hay email y contraseña.
+
+### Alternativas descartadas
+
+| Opción | Edición manual | Login | Coste | Motivo del descarte |
+|---|---|---|---|---|
+| Firebase Auth + Firestore | Regular (consola) | Google, email/contraseña, *magic link* | Gratis (Spark); Functions requieren plan Blaze | Edición manual incómoda, Forms no encaja, NoSQL sin *joins* |
+| Supabase Auth + Postgres | Buena (*table editor*) | Google, *magic link* | Gratis, pero se pausa tras 1 semana sin uso | Pausa por inactividad; más setup |
+| Airtable | Excelente | Limitado | Plan gratis con límites de registros | Menos integrado con Forms |
+
+Si más adelante hace falta login sin cuenta de Google o más volumen, Supabase es la salida natural. Migrar es viable porque el frontend solo habla con una capa de API.
+
+## 5. Decisiones técnicas abiertas
+
+1. **Modo debug solo para admins (DBG-03):** ¿cómo se comprueba el rol antes de servir la API de pruebas?
+2. **Caducidad de la caché:** ¿cuántos segundos para las lecturas públicas?
+3. **Imagen de perfil:** dónde se almacena (Drive, enlace externo) sin exponer el spreadsheet.
