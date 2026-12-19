@@ -198,7 +198,7 @@ En `backend/src/integration/`. Un test que recorre un campeonato entero a travé
 
 `LiveResult` y `LiveCards` añaden `updatedById` (el `playerId` de quien guardó), para que la vista no ofrezca "Validar" a quien introdujo el dato (VAL-01). `updatedBy` sigue siendo el nombre visible. Es un identificador público, no un dato privado.
 
-### T-14. Corregir un campeonato cerrado desde el historial · Estado: en curso
+### T-14. Corregir un campeonato cerrado desde el historial · Estado: hecha
 
 Cierra US-28 (CAMP-10) en la vista. `getChampionship` devuelve además `detail: LiveChampionship` (mesas, carreras, resultados, cartas, catálogo y categorías del campeonato cerrado; datos públicos). En `/historial/:championshipId`, un admin ve "Corregir resultados", que reutiliza `ResultsForm` sobre `detail`; al guardar se recargan el detalle, el podio y la sala de trofeos.
 

@@ -16,6 +16,7 @@ type Props = {
   readonly raceNumber: number
   readonly table: LiveTable
   readonly viewerId: string
+  readonly showValidation?: boolean
   readonly onSaved: () => void
 }
 
@@ -28,7 +29,7 @@ type Edit = {
 const formatWhen = (iso: string): string =>
   new Date(iso).toLocaleString('es-ES', { timeZone: 'Europe/Madrid' })
 
-export const ResultsForm = ({ live, raceNumber, table, viewerId, onSaved }: Props) => {
+export const ResultsForm = ({ live, raceNumber, table, viewerId, showValidation = true, onSaved }: Props) => {
   const { client } = useApiRuntime()
   const saved = resultsFor(live, raceNumber, table.tableNumber)
   const formKey = `${raceNumber}-${table.tableNumber}`
@@ -74,8 +75,12 @@ export const ResultsForm = ({ live, raceNumber, table, viewerId, onSaved }: Prop
   const submit = async (event: FormEvent) => {
     event.preventDefault()
     setSaving(true)
-    const message = await saveAll()
-    setSaving(false)
+    let message: string | null
+    try {
+      message = await saveAll()
+    } finally {
+      setSaving(false)
+    }
     setError(message)
     setConfirmed(message === null)
     onSaved()
@@ -114,7 +119,7 @@ export const ResultsForm = ({ live, raceNumber, table, viewerId, onSaved }: Prop
               selected={cards[player.playerId] ?? []}
               onChange={(cardIds) => change({ cards: { ...cards, [player.playerId]: cardIds } })}
             />
-            {result !== undefined && (
+            {showValidation && result !== undefined && (
               <ValidationControl
                 live={live}
                 raceNumber={raceNumber}
@@ -130,7 +135,7 @@ export const ResultsForm = ({ live, raceNumber, table, viewerId, onSaved }: Prop
                 onValidated={onSaved}
               />
             )}
-            {savedCards !== undefined && savedCards.cardIds.length > 0 && (
+            {showValidation && savedCards !== undefined && savedCards.cardIds.length > 0 && (
               <ValidationControl
                 live={live}
                 raceNumber={raceNumber}

@@ -52,6 +52,28 @@ describe('Admin page', () => {
     await waitFor(() => expect(screen.getByLabelText('Pagado Carla Gómez')).toBeChecked())
   })
 
+  it('unmarks a registration as paid', async () => {
+    const { user } = await openAdmin()
+    await selectChampionship(user, 'Campeonato de Primavera')
+
+    await user.click(await screen.findByLabelText('Pagado Rayo'))
+
+    await waitFor(() => expect(screen.getByLabelText('Pagado Rayo')).not.toBeChecked())
+  })
+
+  it('shows the error of a failed admin action and disables the controls while it runs', async () => {
+    const { user, client } = await openAdmin()
+    await selectChampionship(user, 'Campeonato de Primavera')
+    await screen.findByRole('table', { name: 'Inscripciones' })
+    const failing = { ok: false as const, error: { code: 'FORBIDDEN' as const, message: 'No se pudo marcar el pago.' } }
+    vi.spyOn(client(), 'setPaid').mockResolvedValue(failing)
+
+    await user.click(screen.getByLabelText('Pagado Carla Gómez'))
+
+    expect(await screen.findByText('No se pudo marcar el pago.')).toBeInTheDocument()
+    await waitFor(() => expect(screen.getByLabelText('Pagado Carla Gómez')).toBeEnabled())
+  })
+
   it('registers a player who is not registered yet', async () => {
     const { user } = await openAdmin()
     await selectChampionship(user, 'Campeonato de Primavera')

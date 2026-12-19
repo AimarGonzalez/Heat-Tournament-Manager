@@ -18,10 +18,11 @@ const SOURCE_LABEL = { web: 'web', manual: 'manual' } as const
 type PanelProps = {
   readonly championshipId: string
   readonly overview: Overview
+  readonly busy: boolean
   readonly run: (action: () => Promise<{ readonly ok: boolean; readonly error?: { readonly message: string } }>) => Promise<void>
 }
 
-const Panel = ({ championshipId, overview, run }: PanelProps) => {
+const Panel = ({ championshipId, overview, busy, run }: PanelProps) => {
   const { client } = useApiRuntime()
   const [toAdd, setToAdd] = useState('')
   const candidates = unregistered(overview)
@@ -62,6 +63,7 @@ const Panel = ({ championshipId, overview, run }: PanelProps) => {
                     type="checkbox"
                     aria-label={`Pagado ${nameOf(entry.playerId)}`}
                     checked={entry.paid}
+                    disabled={busy}
                     onChange={(event) =>
                       void run(() =>
                         client.setPaid({ championshipId, playerId: entry.playerId, paid: event.target.checked }),
@@ -73,6 +75,7 @@ const Panel = ({ championshipId, overview, run }: PanelProps) => {
                   <Button
                     size="sm"
                     variant="outline-danger"
+                    disabled={busy}
                     aria-label={`Quitar ${nameOf(entry.playerId)}`}
                     onClick={() => remove(entry.playerId)}
                   >
@@ -106,7 +109,7 @@ const Panel = ({ championshipId, overview, run }: PanelProps) => {
             ))}
           </Form.Select>
         </Form.Group>
-        <Button type="submit" disabled={toAdd === ''}>
+        <Button type="submit" disabled={busy || toAdd === ''}>
           Inscribir
         </Button>
       </Form>
@@ -118,11 +121,13 @@ export const RegistrationsAdmin = ({ championshipId }: Props) => {
   const { client } = useApiRuntime()
   const [version, setVersion] = useState(0)
   const [error, setError] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
   const fetcher = useCallback(() => client.getAdminOverview({ championshipId }), [client, championshipId])
   const query = useApiQuery(fetcher, version)
 
   const run: PanelProps['run'] = async (action) => {
-    const response = await action()
+    setBusy(true)
+    const response = await action().finally(() => setBusy(false))
     setError(response.ok ? null : (response.error?.message ?? 'No se pudo completar la acción.'))
     setVersion((current) => current + 1)
   }
@@ -131,7 +136,7 @@ export const RegistrationsAdmin = ({ championshipId }: Props) => {
     <>
       {error !== null && <Alert variant="danger">{error}</Alert>}
       <QueryView query={query}>
-        {(overview) => <Panel championshipId={championshipId} overview={overview} run={run} />}
+        {(overview) => <Panel championshipId={championshipId} overview={overview} busy={busy} run={run} />}
       </QueryView>
     </>
   )

@@ -274,6 +274,7 @@ export const createMockDataset = (now: Date): MockDataset => {
     locations: [location],
     registrations: [
       ...liveIds.map((playerId) => registration(LIVE_ID, playerId, true, createdAt)),
+      ...ALL_PLAYERS.map((playerId) => registration(CLOSED_ID, playerId, true, createdAt)),
       registration('C0001', 'P0002', true, createdAt),
       registration('C0001', 'P0003', false, createdAt),
       registration('C0001', 'P0004', false, createdAt),
@@ -283,6 +284,8 @@ export const createMockDataset = (now: Date): MockDataset => {
     assignments: [
       ...TABLE_ONE.map((playerId) => ({ championshipId: LIVE_ID, playerId, tableNumber: 1 })),
       ...TABLE_TWO.map((playerId) => ({ championshipId: LIVE_ID, playerId, tableNumber: 2 })),
+      ...TABLE_ONE.map((playerId) => ({ championshipId: CLOSED_ID, playerId, tableNumber: 1 })),
+      ...TABLE_TWO.map((playerId) => ({ championshipId: CLOSED_ID, playerId, tableNumber: 2 })),
     ],
     results: [
       ...tableResults(1, 1, TABLE_ONE, createdAt),
