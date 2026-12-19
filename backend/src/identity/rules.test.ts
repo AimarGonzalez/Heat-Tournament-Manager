@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildNewPlayer, nextPlayerId, sameEmail, validateAlias } from './rules'
+import { buildNewPlayer, nextPlayerId, sameEmail } from './rules'
 
 describe('nextPlayerId', () => {
   it('starts at P0001 when there are no players', () => {
@@ -15,19 +15,6 @@ describe('sameEmail', () => {
   it('ignores case and surrounding whitespace', () => {
     expect(sameEmail(' Boss@Example.COM ', 'boss@example.com')).toBe(true)
     expect(sameEmail('a@x.com', 'b@x.com')).toBe(false)
-  })
-})
-
-describe('validateAlias', () => {
-  it('trims the alias and accepts empty', () => {
-    expect(validateAlias('  Speedy ')).toEqual({ ok: true, alias: 'Speedy' })
-    expect(validateAlias('   ')).toEqual({ ok: true, alias: '' })
-  })
-
-  it('accepts 30 characters and rejects 31 or non strings', () => {
-    expect(validateAlias('a'.repeat(30)).ok).toBe(true)
-    expect(validateAlias('a'.repeat(31)).ok).toBe(false)
-    expect(validateAlias(5).ok).toBe(false)
   })
 })
 

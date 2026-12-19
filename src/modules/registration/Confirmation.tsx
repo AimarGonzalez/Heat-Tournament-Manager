@@ -11,29 +11,25 @@ const CountMessage = ({ count }: { readonly count: number }) => (
   <p className="fs-4">Ya sois {count} inscritos</p>
 )
 
-const CountFromHome = () => {
-  const { client } = useApiRuntime()
-  const fetcher = useCallback(() => client.getHome(), [client])
-  const query = useApiQuery(fetcher)
-  return <QueryView query={query}>{({ registeredPlayers }) => <CountMessage count={registeredPlayers.length} />}</QueryView>
-}
-
-const OwnPayment = () => {
-  const { client } = useApiRuntime()
-  const fetcher = useCallback(() => client.getHome(), [client])
-  const query = useApiQuery(fetcher)
-  if (query.status !== 'ready' || query.data.championship === null) return null
-  return <PaymentStatus championshipId={query.data.championship.championshipId} />
-}
-
 export const Confirmation = () => {
   const state = useLocation().state as LocationState
-  const count = state?.registeredCount
+  const stateCount = state?.registeredCount
+  const { client } = useApiRuntime()
+  const fetcher = useCallback(() => client.getHome(), [client])
+  const query = useApiQuery(fetcher)
+
   return (
     <>
       <Alert variant="success">¡Inscripción confirmada!</Alert>
-      {count === undefined ? <CountFromHome /> : <CountMessage count={count} />}
-      <OwnPayment />
+      {stateCount !== undefined && <CountMessage count={stateCount} />}
+      <QueryView query={query}>
+        {({ championship, registeredPlayers }) => (
+          <>
+            {stateCount === undefined && <CountMessage count={registeredPlayers.length} />}
+            {championship !== null && <PaymentStatus championshipId={championship.championshipId} />}
+          </>
+        )}
+      </QueryView>
       <Link to="/">Volver al inicio</Link>
     </>
   )

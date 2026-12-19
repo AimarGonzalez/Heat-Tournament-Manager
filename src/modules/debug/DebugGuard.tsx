@@ -5,11 +5,11 @@ import { useDebug } from './debugContext'
 export const DebugGuard = () => {
   const { state } = useSession()
   const { debug, setDebug } = useDebug()
-  const rejected = state.status === 'anonymous' && state.rejection === 'FORBIDDEN'
+  const anonymous = state.status === 'anonymous'
 
   useEffect(() => {
-    if (debug && rejected) setDebug(false)
-  }, [debug, rejected, setDebug])
+    if (debug && anonymous) setDebug(false)
+  }, [debug, anonymous, setDebug])
 
   return null
 }

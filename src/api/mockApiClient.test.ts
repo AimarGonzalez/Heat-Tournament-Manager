@@ -35,6 +35,24 @@ describe('mock api client', () => {
     expect(second).toEqual({ ok: true, data: { registeredCount: 4, alreadyRegistered: true } })
   })
 
+  it('answers CONFLICT when registering in a championship that is not published', async () => {
+    const dataset = createMockDataset(now())
+    const draft = { ...dataset, championship: { ...dataset.championship!, status: 'draft' as const } }
+    const client = clientFor('mock:P0005', draft)
+
+    expect(await client.register({ championshipId: 'C0001' })).toMatchObject({
+      ok: false,
+      error: { code: 'CONFLICT' },
+    })
+  })
+
+  it('answers NOT_FOUND when registering in an unknown championship', async () => {
+    expect(await clientFor('mock:P0005').register({ championshipId: 'nope' })).toMatchObject({
+      ok: false,
+      error: { code: 'NOT_FOUND' },
+    })
+  })
+
   it('rejects session actions without a valid token', async () => {
     expect(await clientFor(null).register({ championshipId: 'C0001' })).toMatchObject({
       ok: false,

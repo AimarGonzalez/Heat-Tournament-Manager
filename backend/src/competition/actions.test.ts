@@ -20,6 +20,7 @@ describe('getHome', () => {
     expect(dataOf<GetHomeResponse>(get(handlerFor(deps), 'getHome'))).toEqual({
       championship: null,
       registeredPlayers: [],
+      live: null,
     })
   })
 

@@ -1,6 +1,5 @@
 import { fail, ok } from '@shared/api/contract'
-import { invalidate } from '../cache/cache'
-import { HOME_CACHE_KEY } from '../competition/actions'
+import { invalidateHome } from '../competition/homeCache'
 import { findChampionship } from '../competition/service'
 import { asSession, readString } from '../http/handler'
 import { findPlayerByEmail } from '../identity/service'
@@ -17,7 +16,7 @@ export const register = asSession<'register'>((deps, caller, payload) => {
   const allowed = canRegister(championship)
   if (!allowed.ok) return fail('CONFLICT', allowed.message)
   const result = registerPlayer(deps, championshipId, player.playerId)
-  if (!result.alreadyRegistered) invalidate(deps.cache, [HOME_CACHE_KEY])
+  if (!result.alreadyRegistered) invalidateHome(deps)
   return ok(result)
 })
 

@@ -2,6 +2,7 @@ import type { PublicChampionship } from '@shared/api/contract'
 import { selectHomeChampionship } from '@shared/domain/championships'
 import type { Championship } from '@shared/domain/types'
 import { today, type Deps } from '../deps'
+import { inProgressChampionship } from './rules'
 import { championshipDatesTable, championshipsTable, locationsTable } from './tables'
 
 export const findChampionship = (
@@ -41,3 +42,17 @@ export const getHomeChampionship = (deps: Pick<Deps, 'store' | 'clock' | 'format
     deps.store.readAll(championshipDatesTable),
     today(deps),
   )
+
+export const listChampionships = (deps: Pick<Deps, 'store'>): readonly Championship[] =>
+  deps.store.readAll(championshipsTable)
+
+export const findLiveChampionship = (deps: Pick<Deps, 'store'>): Championship | null =>
+  inProgressChampionship(listChampionships(deps))
+
+export const updateChampionship = (
+  deps: Pick<Deps, 'store'>,
+  championshipId: string,
+  patch: Partial<Championship>,
+): void => {
+  deps.store.update(championshipsTable, (c) => c.championshipId === championshipId, patch)
+}

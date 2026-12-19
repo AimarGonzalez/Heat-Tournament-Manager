@@ -1,4 +1,5 @@
 import type { Environment } from '@shared/api/contract'
+import type { Random } from '@shared/domain/random'
 import type { DateFormatter } from './store/codec'
 import type { Cache } from './cache/cache'
 import type { TokenVerifier } from './identity/tokenVerifier'
@@ -14,6 +15,7 @@ export type Clock = () => Date
 export type Deps = {
   readonly store: TableStore
   readonly clock: Clock
+  readonly random: Random
   readonly formatDate: DateFormatter
   readonly tokenVerifier: TokenVerifier
   readonly cache: Cache

@@ -39,6 +39,7 @@ const buildDeps = (): Deps => {
       LockService,
     ),
     clock,
+    random: Math.random,
     formatDate: formatIn(SPREADSHEET_TIME_ZONE),
     cache,
     config,

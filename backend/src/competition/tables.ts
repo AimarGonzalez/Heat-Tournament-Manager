@@ -1,4 +1,4 @@
-import type { Championship, ChampionshipDate, Location } from '@shared/domain/types'
+import type { Championship, ChampionshipDate, Location, Season } from '@shared/domain/types'
 import { defineTable } from '../store/table'
 
 export const championshipsTable = defineTable<Championship>('Championships', {
@@ -29,4 +29,10 @@ export const locationsTable = defineTable<Location>('Locations', {
   name: 'text',
   address: 'text',
   mapsUrl: 'text',
+})
+
+export const seasonsTable = defineTable<Season>('Seasons', {
+  seasonId: 'text',
+  name: 'text',
+  isCurrent: 'bool',
 })

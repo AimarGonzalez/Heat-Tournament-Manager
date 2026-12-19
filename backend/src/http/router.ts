@@ -6,11 +6,14 @@ import {
   type ActionName,
   type ApiResponse,
 } from '@shared/api/contract'
-import { getHome } from '../competition/actions'
+import { getHome, startChampionship } from '../competition/actions'
+import { generateDebugChampionship } from '../debug/actions'
 import type { Deps } from '../deps'
-import { getSession, updateProfile } from '../identity/actions'
+import { getSession, setPlayerCategory, updateProfile } from '../identity/actions'
 import { resolveCaller, type Caller } from '../identity/service'
 import { getMyRegistration, register } from '../registration/actions'
+import { saveRaceResults } from '../results/actions'
+import { assignTables, emptyTables, movePlayer, setTableCount } from '../seating/actions'
 import type { RequestHandler, RouteRequest } from './body'
 import type { Handler } from './handler'
 
@@ -23,6 +26,14 @@ export const handlers: Handlers = {
   updateProfile,
   register,
   getMyRegistration,
+  startChampionship,
+  setTableCount,
+  assignTables,
+  emptyTables,
+  movePlayer,
+  setPlayerCategory,
+  saveRaceResults,
+  generateDebugChampionship,
 }
 
 const isActionName = (action: string): action is ActionName =>
@@ -37,7 +48,7 @@ const authenticate = (
 }
 
 const requiresIdentity = (deps: Deps, action: ActionName): boolean =>
-  ACTION_ACCESS[action] === 'session' || (deps.config.environment === 'test' && action !== 'ping')
+  ACTION_ACCESS[action] !== 'public' || (deps.config.environment === 'test' && action !== 'ping')
 
 const route = (deps: Deps, request: RouteRequest): ApiResponse<unknown> => {
   const { action } = request
@@ -49,6 +60,9 @@ const route = (deps: Deps, request: RouteRequest): ApiResponse<unknown> => {
     if (deps.config.environment === 'test' && !caller.isAdmin) {
       return fail('FORBIDDEN', 'Only admins can use the test environment')
     }
+  }
+  if (ACTION_ACCESS[action] === 'admin' && caller?.isAdmin !== true) {
+    return fail('FORBIDDEN', 'Only admins can do this')
   }
   return handlers[action](deps, caller, request.payload)
 }

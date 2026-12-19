@@ -24,6 +24,13 @@ describe('createMemoryStore', () => {
     expect(store.readAll(items)).toEqual([{ id: 'a', value: 1 }, { id: 'b', value: 5 }])
   })
 
+  it('removes only matching rows and reports how many', () => {
+    const store = createMemoryStore({ Items: [{ id: 'a', value: 1 }, { id: 'b', value: 2 }] })
+    expect(store.remove(items, (r) => r.id === 'a')).toBe(1)
+    expect(store.readAll(items)).toEqual([{ id: 'b', value: 2 }])
+    expect(store.remove(items, () => false)).toBe(0)
+  })
+
   it('runs locked actions and returns their result', () => {
     expect(createMemoryStore().withLock(() => 42)).toBe(42)
   })

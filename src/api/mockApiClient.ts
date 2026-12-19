@@ -30,6 +30,9 @@ const withAlias = (player: PrivatePlayer, alias: string): PrivatePlayer => ({
   displayName: displayName({ name: player.name, alias }),
 })
 
+const unavailable = async (): Promise<ApiResponse<never>> =>
+  fail('INTERNAL', 'No disponible en modo demo')
+
 export const createMockApiClient = ({ dataset, getIdToken, now }: MockApiClientOptions): ApiClient => {
   let players: readonly PrivatePlayer[] = dataset.players
   let registrations: readonly MockRegistration[] = dataset.registrations
@@ -69,7 +72,7 @@ export const createMockApiClient = ({ dataset, getIdToken, now }: MockApiClientO
   return {
     ping: guard(false, () => ok({ status: 'ok' as const })),
     getHome: guard(false, () =>
-      ok({ championship: futureChampionship(), registeredPlayers: registeredPlayers() }),
+      ok({ championship: futureChampionship(), registeredPlayers: registeredPlayers(), live: null }),
     ),
     getSession: guard(true, (player) =>
       player === null
@@ -90,8 +93,12 @@ export const createMockApiClient = ({ dataset, getIdToken, now }: MockApiClientO
     register: (request) =>
       guard(true, (player) => {
         if (player === null) return fail('UNAUTHENTICATED', 'Inicia sesión para continuar.')
-        if (futureChampionship()?.championshipId !== request.championshipId) {
+        const { championship } = dataset
+        if (championship?.championshipId !== request.championshipId) {
           return fail('NOT_FOUND', 'El campeonato no existe.')
+        }
+        if (championship.status !== 'published') {
+          return fail('CONFLICT', 'El campeonato no admite inscripciones.')
         }
         const alreadyRegistered = registrations.some((entry) => entry.playerId === player.playerId)
         if (!alreadyRegistered) {
@@ -108,5 +115,13 @@ export const createMockApiClient = ({ dataset, getIdToken, now }: MockApiClientO
         const mine = registrations.find((entry) => entry.playerId === player.playerId)
         return ok({ registered: mine !== undefined, paid: mine === undefined ? null : mine.paid })
       })(),
+    startChampionship: unavailable,
+    setTableCount: unavailable,
+    assignTables: unavailable,
+    emptyTables: unavailable,
+    movePlayer: unavailable,
+    setPlayerCategory: unavailable,
+    saveRaceResults: unavailable,
+    generateDebugChampionship: unavailable,
   }
 }

@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { cleanup, screen } from '@testing-library/react'
 import { loginAs, renderApp, testEnvironment } from '../../testing/renderApp'
 
 describe('Debug mode', () => {
@@ -37,11 +37,37 @@ describe('Debug mode', () => {
     expect(screen.queryByText('Modo debug: datos de prueba')).not.toBeInTheDocument()
   })
 
-  it('remembers the debug mode between visits', async () => {
-    window.localStorage.setItem('heat.debug', 'true')
+  it('remembers the debug mode between visits for a logged admin', async () => {
+    const first = renderApp('/')
+    await loginAs(first.user, 'Ana Admin (admin)')
+    await first.user.click(await screen.findByRole('switch', { name: 'Modo debug' }))
+    await screen.findByText('Modo debug: datos de prueba')
+    cleanup()
 
     renderApp('/', testEnvironment())
 
     expect(await screen.findByText('Modo debug: datos de prueba')).toBeInTheDocument()
+  })
+
+  it('turns the debug mode off when there is no session', async () => {
+    window.localStorage.setItem('heat.debug', 'true')
+
+    renderApp('/', testEnvironment())
+
+    expect(await screen.findByRole('heading', { name: 'Campeonato de Primavera' })).toBeInTheDocument()
+    expect(screen.queryByText('Modo debug: datos de prueba')).not.toBeInTheDocument()
+    expect(window.localStorage.getItem('heat.debug')).toBeNull()
+  })
+
+  it('turns the debug mode off when the admin logs out', async () => {
+    const { user } = renderApp('/')
+    await loginAs(user, 'Ana Admin (admin)')
+    await user.click(await screen.findByRole('switch', { name: 'Modo debug' }))
+    await screen.findByText('Modo debug: datos de prueba')
+
+    await user.click(screen.getByRole('button', { name: 'Cerrar sesión' }))
+
+    await screen.findByRole('heading', { name: 'Campeonato de Primavera' })
+    expect(screen.queryByText('Modo debug: datos de prueba')).not.toBeInTheDocument()
   })
 })

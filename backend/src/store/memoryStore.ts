@@ -20,6 +20,11 @@ export const createMemoryStore = (initial: Tables = {}): TableStore & {
       tables = { ...tables, [table.name]: updated }
       return rows.filter(matches).length
     },
+    remove: <T>(table: TableDef<T>, matches: (row: T) => boolean) => {
+      const rows = rowsOf(table)
+      tables = { ...tables, [table.name]: rows.filter((row) => !matches(row)) }
+      return rows.filter(matches).length
+    },
     withLock: (action) => action(),
     snapshot: () => tables,
   }

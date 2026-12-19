@@ -85,3 +85,36 @@ describe('updateProfile', () => {
     expect(home.registeredPlayers.map((p) => p.displayName)).toContain('Flash')
   })
 })
+
+describe('setPlayerCategory', () => {
+  const set = (payload: unknown, deps = buildDeps()) => ({
+    deps,
+    response: post(handlerFor(deps), 'setPlayerCategory', 'token-boss', payload),
+  })
+
+  it('assigns an existing category and returns the private player', () => {
+    const { deps, response } = set({ playerId: 'P0001', category: 1 })
+    expect(dataOf<{ player: { category: number | null; email: string } }>(response).player).toMatchObject({
+      category: 1,
+      email: 'player1@example.com',
+    })
+    expect(deps.store.readAll(playersTable).map((p) => p.category)).toEqual([1, null])
+  })
+
+  it('clears the category with null', () => {
+    const deps = buildDeps({ ...defaultWorld, players: [{ ...defaultWorld.players![0]!, category: 2 }] })
+    const { response } = set({ playerId: 'P0001', category: null }, deps)
+    expect(dataOf<{ player: { category: number | null } }>(response).player.category).toBeNull()
+  })
+
+  it('rejects categories that are not in the Categories tab, and bad input', () => {
+    expect(errorCodeOf(set({ playerId: 'P0001', category: 3 }).response)).toBe('INVALID_INPUT')
+    expect(errorCodeOf(set({ playerId: 'P0001', category: 1.5 }).response)).toBe('INVALID_INPUT')
+    expect(errorCodeOf(set({ playerId: 'P0001' }).response)).toBe('INVALID_INPUT')
+    expect(errorCodeOf(set({ category: 1 }).response)).toBe('INVALID_INPUT')
+  })
+
+  it('answers NOT_FOUND for an unknown player', () => {
+    expect(errorCodeOf(set({ playerId: 'P9999', category: 1 }).response)).toBe('NOT_FOUND')
+  })
+})

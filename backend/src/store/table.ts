@@ -23,5 +23,6 @@ export interface TableStore {
   readAll<T>(table: TableDef<T>): readonly T[]
   append<T>(table: TableDef<T>, row: T): void
   update<T>(table: TableDef<T>, matches: (row: T) => boolean, patch: Partial<T>): number
+  remove<T>(table: TableDef<T>, matches: (row: T) => boolean): number
   withLock<R>(action: () => R): R
 }

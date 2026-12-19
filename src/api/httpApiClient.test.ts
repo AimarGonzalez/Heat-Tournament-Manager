@@ -12,7 +12,7 @@ const fakeFetch = (body: unknown): { fetchFn: FetchFn; calls: Call[] } => {
   return { fetchFn, calls }
 }
 
-const homeBody = { ok: true, data: { championship: null, registeredPlayers: [] } }
+const homeBody = { ok: true, data: { championship: null, registeredPlayers: [], live: null } }
 
 describe('createHttpApiClient', () => {
   it('reads public actions with GET and the action in the query string', async () => {
@@ -75,5 +75,57 @@ describe('createHttpApiClient', () => {
     const client = createHttpApiClient({ baseUrl: 'u', getIdToken: () => null, forcePost: false, fetchFn })
 
     expect(await client.ping()).toMatchObject({ ok: false, error: { code: 'INTERNAL' } })
+  })
+
+  it.each([
+    ['startChampionship', { championshipId: 'C1', raceCount: 3 }],
+    ['setTableCount', { championshipId: 'C1', tableCount: 2 }],
+    ['assignTables', { championshipId: 'C1', mode: 'random' }],
+    ['emptyTables', { championshipId: 'C1' }],
+    ['movePlayer', { championshipId: 'C1', playerId: 'P1', tableNumber: null }],
+    ['setPlayerCategory', { playerId: 'P1', category: 2 }],
+    ['saveRaceResults', { championshipId: 'C1', raceNumber: 1, tableNumber: 1, positions: [] }],
+    ['generateDebugChampionship', { playerCount: 8, fillResults: true }],
+  ] as const)('sends %s as an authenticated POST', async (action, payload) => {
+    const { fetchFn, calls } = fakeFetch({ ok: true, data: {} })
+    const client = createHttpApiClient({ baseUrl: 'u', getIdToken: () => 'tok', forcePost: false, fetchFn })
+
+    await (client[action] as (request: unknown) => Promise<unknown>)(payload)
+
+    expect(calls[0].init?.method).toBe('POST')
+    expect(JSON.parse(calls[0].init?.body as string)).toEqual({ action, idToken: 'tok', payload })
+  })
+
+  it('answers UNAUTHENTICATED without a request when an admin action has no token', async () => {
+    const { fetchFn, calls } = fakeFetch({})
+    const client = createHttpApiClient({ baseUrl: 'u', getIdToken: () => null, forcePost: false, fetchFn })
+
+    const response = await client.emptyTables({ championshipId: 'C1' })
+
+    expect(response).toMatchObject({ ok: false, error: { code: 'UNAUTHENTICATED' } })
+    expect(calls).toHaveLength(0)
+  })
+
+  it.each([
+    ['null', null],
+    ['a string', 'hola'],
+    ['an object without ok', { data: 1 }],
+    ['ok true without data', { ok: true }],
+    ['ok false without error', { ok: false }],
+    ['an error with a numeric code', { ok: false, error: { code: 5, message: 'x' } }],
+    ['an error without message', { ok: false, error: { code: 'INTERNAL' } }],
+  ])('maps %s to an INTERNAL error', async (_label, body) => {
+    const { fetchFn } = fakeFetch(body)
+    const client = createHttpApiClient({ baseUrl: 'u', getIdToken: () => null, forcePost: false, fetchFn })
+
+    expect(await client.ping()).toMatchObject({ ok: false, error: { code: 'INTERNAL' } })
+  })
+
+  it('passes a well-formed error envelope through', async () => {
+    const body = { ok: false, error: { code: 'FORBIDDEN', message: 'No' } }
+    const { fetchFn } = fakeFetch(body)
+    const client = createHttpApiClient({ baseUrl: 'u', getIdToken: () => null, forcePost: false, fetchFn })
+
+    expect(await client.ping()).toEqual(body)
   })
 })

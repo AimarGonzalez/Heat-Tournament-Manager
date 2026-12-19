@@ -108,7 +108,7 @@ En `src/`. Cubre la parte de vista de US-01 a US-08.
 - `modules/profile/`: "Editar mi perfil" con alias (US-04).
 - `modules/debug/`: interruptor de modo debug visible solo para admins, que cambia a la API de pruebas, y aviso permanente mientras está activo (US-01).
 
-### T-06. Backend R2 · Estado: en curso
+### T-06. Backend R2 · Estado: hecha
 
 En `backend/src/`, reutilizando las reglas puras de T-02 y T-03. Cubre la parte de servidor de US-10 a US-18.
 
@@ -137,7 +137,10 @@ Contrato R2 (se añade a `shared/api/contract.ts`):
 
 ### T-07. Frontend R2 · Estado: en curso
 
-En `src/`, contra el contrato R2 (implementado también en `MockApiClient`). Cubre la vista de US-11 a US-18.
+En `src/`, contra el contrato R2. Cubre la vista de US-11 a US-18. Se divide en dos:
+
+- **T-07a** (en paralelo con T-06): pendientes de la *review* de R1 y métodos R2 del `HttpApiClient` (las acciones `admin` también llevan token).
+- **T-07b** (tras T-06): el `MockApiClient` deja de reimplementar reglas y pasa a ejecutar el *router* del *backend* en el navegador con `TableStore` en memoria, un verificador de token ficticio (`mock:<playerId>`) y datos iniciales; después, las vistas R2:
 
 - `modules/live/`: bienvenida en vivo: clasificación, siguiente carrera (fecha y circuito), mesas con sus jugadores y resultados por carrera (PUB-06, PUB-08). Refresco cada 30 s.
 - `modules/tables/` (admin): número de mesas, botones "Asignar por categoría", "Asignar aleatoriamente", "Vaciar mesas", banquillo, y mover un jugador pulsándolo (selector de mesa o banquillo). Cambiar categoría de un jugador desde aquí.

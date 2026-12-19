@@ -3,16 +3,27 @@ import type {
   Championship,
   ChampionshipDate,
   Location,
+  Category,
   Player,
+  PointsRow,
+  RaceResult,
   Registration,
+  Season,
+  TableAssignment,
+  Validation,
 } from '@shared/domain/types'
+import type { Random } from '@shared/domain/random'
 import type { Environment } from '@shared/api/contract'
 import { createMemoryCache } from '../cache/memoryCache'
-import { championshipDatesTable, championshipsTable, locationsTable } from '../competition/tables'
+import { championshipDatesTable, championshipsTable, locationsTable, seasonsTable } from '../competition/tables'
+import { categoriesTable, pointsRowsTable } from '../config/tables'
 import type { Config, Deps } from '../deps'
 import { adminsTable, playersTable } from '../identity/tables'
 import type { TokenVerifier } from '../identity/tokenVerifier'
 import { registrationsTable } from '../registration/tables'
+import { resultsTable } from '../results/tables'
+import { tableAssignmentsTable } from '../seating/tables'
+import { validationsTable } from '../validation/tables'
 import { createMemoryStore } from '../store/memoryStore'
 
 export const madridFormat = (date: Date, pattern: string): string => {
@@ -97,7 +108,59 @@ export type World = {
   readonly championships?: readonly Championship[]
   readonly dates?: readonly ChampionshipDate[]
   readonly registrations?: readonly Registration[]
+  readonly seasons?: readonly Season[]
+  readonly assignments?: readonly TableAssignment[]
+  readonly results?: readonly RaceResult[]
+  readonly validations?: readonly Validation[]
+  readonly points?: readonly PointsRow[]
+  readonly categories?: readonly Category[]
 }
+
+export const DEFAULT_POINTS: readonly PointsRow[] = [
+  { position: 1, points: 9 },
+  { position: 2, points: 6 },
+  { position: 3, points: 4 },
+  { position: 4, points: 3 },
+  { position: 5, points: 2 },
+  { position: 6, points: 1 },
+]
+
+export const DEFAULT_CATEGORIES: readonly Category[] = [
+  { category: 1, name: 'Alta' },
+  { category: 2, name: 'Baja' },
+]
+
+export const seededRandom = (seed: number): Random => {
+  let state = seed
+  return () => {
+    state = (state * 1664525 + 1013904223) % 4294967296
+    return state / 4294967296
+  }
+}
+
+export const seat = (
+  championshipId: string,
+  playerId: string,
+  tableNumber: number | null,
+): TableAssignment => ({ championshipId, playerId, tableNumber })
+
+export const raceResult = (
+  championshipId: string,
+  raceNumber: number,
+  playerId: string,
+  tableNumber: number,
+  position: number,
+  overrides: Partial<RaceResult> = {},
+): RaceResult => ({
+  championshipId,
+  raceNumber,
+  playerId,
+  tableNumber,
+  position,
+  updatedBy: playerId,
+  updatedAt: '2027-01-09T00:00:00.000Z',
+  ...overrides,
+})
 
 export const defaultWorld: World = {
   players: [player(1), player(2, { alias: 'Speedy' })],
@@ -111,6 +174,8 @@ export const tokens: Readonly<Record<string, { email: string; name: string }>> =
   'token-p1': { email: 'player1@example.com', name: 'Player 1' },
   'token-new': { email: 'new@example.com', name: 'Newbie' },
   'token-boss': { email: 'boss@example.com', name: 'Boss' },
+  'token-p2': { email: 'player2@example.com', name: 'Player 2' },
+  'token-p3': { email: 'player3@example.com', name: 'Player 3' },
 }
 
 export const fakeVerifier: TokenVerifier = (idToken) => {
@@ -120,7 +185,7 @@ export const fakeVerifier: TokenVerifier = (idToken) => {
 
 export const buildDeps = (
   world: World = defaultWorld,
-  options: { environment?: Environment; now?: Date } = {},
+  options: { environment?: Environment; now?: Date; random?: Random } = {},
 ): Deps & { readonly store: ReturnType<typeof createMemoryStore> } => {
   const now = options.now ?? NOW
   const config: Config = { oauthClientId: 'client-id', environment: options.environment ?? 'production' }
@@ -132,8 +197,15 @@ export const buildDeps = (
       [championshipDatesTable.name]: world.dates ?? [],
       [locationsTable.name]: [BERTRAN],
       [registrationsTable.name]: world.registrations ?? [],
+      [seasonsTable.name]: world.seasons ?? [],
+      [tableAssignmentsTable.name]: world.assignments ?? [],
+      [resultsTable.name]: world.results ?? [],
+      [validationsTable.name]: world.validations ?? [],
+      [pointsRowsTable.name]: world.points ?? DEFAULT_POINTS,
+      [categoriesTable.name]: world.categories ?? DEFAULT_CATEGORIES,
     }),
     clock: () => now,
+    random: options.random ?? seededRandom(1),
     formatDate: madridFormat,
     cache: createMemoryCache(() => now.getTime()),
     config,
@@ -165,3 +237,25 @@ export const dataOf = <T>(response: ApiResponse<unknown>): T => {
 
 export const errorCodeOf = (response: ApiResponse<unknown>): string | null =>
   response.ok ? null : response.error.code
+
+export const LIVE_ID = '2027-01'
+
+export const BOSS_PLAYER_EMAIL = 'boss@example.com'
+
+// P0001 and P0002 at table 1, P0003 at table 2, P0004 on the bench; the admin has a player row but does not play.
+export const liveWorld: World = {
+  players: [
+    player(1),
+    player(2, { alias: 'Speedy' }),
+    player(3),
+    player(4),
+    player(5, { email: BOSS_PLAYER_EMAIL, name: 'Boss' }),
+  ],
+  admins: [ADMIN],
+  championships: [
+    championship(LIVE_ID, { status: 'in_progress', raceCount: 3, tableCount: 2, startedAt: '2027-01-09T00:00:00.000Z' }),
+  ],
+  dates: [championshipDate(LIVE_ID, '2027-02-01')],
+  registrations: ['P0001', 'P0002', 'P0003', 'P0004'].map((id) => registration(LIVE_ID, id)),
+  assignments: [seat(LIVE_ID, 'P0001', 1), seat(LIVE_ID, 'P0002', 1), seat(LIVE_ID, 'P0003', 2)],
+}

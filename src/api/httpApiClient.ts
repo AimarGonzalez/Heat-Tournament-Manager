@@ -13,9 +13,23 @@ export type HttpApiClientOptions = {
 
 const internalError = (): ApiResponse<never> => fail('INTERNAL', 'No se pudo conectar con el servidor.')
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null
+
+const isEnvelope = (value: unknown): boolean => {
+  if (!isRecord(value)) return false
+  if (value.ok === true) return 'data' in value
+  if (value.ok === false) {
+    const { error } = value
+    return isRecord(error) && typeof error.code === 'string' && typeof error.message === 'string'
+  }
+  return false
+}
+
 const readEnvelope = async <T>(response: Response): Promise<ApiResponse<T>> => {
   try {
-    return (await response.json()) as ApiResponse<T>
+    const body: unknown = await response.json()
+    return isEnvelope(body) ? (body as ApiResponse<T>) : internalError()
   } catch {
     return internalError()
   }
@@ -32,7 +46,7 @@ export const createHttpApiClient = ({
     payload: ApiActions[A]['request'],
   ): Promise<ApiResponse<ApiActions[A]['response']>> => {
     const idToken = getIdToken()
-    const needsSession = ACTION_ACCESS[action] === 'session'
+    const needsSession = ACTION_ACCESS[action] !== 'public'
     if (needsSession && idToken === null) return fail('UNAUTHENTICATED', 'Inicia sesión para continuar.')
 
     try {
@@ -57,5 +71,13 @@ export const createHttpApiClient = ({
     updateProfile: (request) => call('updateProfile', request),
     register: (request) => call('register', request),
     getMyRegistration: (request) => call('getMyRegistration', request),
+    startChampionship: (request) => call('startChampionship', request),
+    setTableCount: (request) => call('setTableCount', request),
+    assignTables: (request) => call('assignTables', request),
+    emptyTables: (request) => call('emptyTables', request),
+    movePlayer: (request) => call('movePlayer', request),
+    setPlayerCategory: (request) => call('setPlayerCategory', request),
+    saveRaceResults: (request) => call('saveRaceResults', request),
+    generateDebugChampionship: (request) => call('generateDebugChampionship', request),
   }
 }

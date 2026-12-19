@@ -18,6 +18,9 @@ export const resolveCaller = (deps: Pick<Deps, 'store'>, identity: VerifiedIdent
   isAdmin: deps.store.readAll(adminsTable).some((admin) => sameEmail(admin.email, identity.email)),
 })
 
+export const actorIdOf = (deps: Pick<Deps, 'store'>, caller: Caller): string =>
+  findPlayerByEmail(deps, caller.email)?.playerId ?? caller.email
+
 export const findPlayerByEmail = (deps: Pick<Deps, 'store'>, email: string): Player | null =>
   deps.store.readAll(playersTable).find((player) => sameEmail(player.email, email)) ?? null
 
@@ -43,4 +46,16 @@ export const ensurePlayer = (
 export const setAlias = (deps: Pick<Deps, 'store'>, playerId: string, alias: string): Player | null => {
   deps.store.update(playersTable, (p) => p.playerId === playerId, { alias })
   return listPlayers(deps).find((p) => p.playerId === playerId) ?? null
+}
+
+export const findPlayerById = (deps: Pick<Deps, 'store'>, playerId: string): Player | null =>
+  listPlayers(deps).find((p) => p.playerId === playerId) ?? null
+
+export const setCategory = (
+  deps: Pick<Deps, 'store'>,
+  playerId: string,
+  category: number | null,
+): Player | null => {
+  deps.store.update(playersTable, (p) => p.playerId === playerId, { category })
+  return findPlayerById(deps, playerId)
 }

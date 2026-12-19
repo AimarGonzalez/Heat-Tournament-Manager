@@ -44,6 +44,15 @@ export const createSpreadsheetStore = (
         return count + 1
       }, 0)
     },
+    remove: <T>(table: TableDef<T>, matches: (row: T) => boolean) => {
+      const { header, rows } = readGrid(table.name)
+      const sheet = sheetOf(table.name)
+      const doomed = rows.flatMap((cells, index) =>
+        !isBlankRow(cells) && matches(decodeRow(table, header, cells, format)) ? [index + 2] : [],
+      )
+      ;[...doomed].reverse().forEach((rowNumber) => sheet.deleteRow(rowNumber))
+      return doomed.length
+    },
     withLock: (action) => {
       const lock = lockService.getScriptLock()
       lock.waitLock(LOCK_TIMEOUT_MS)
