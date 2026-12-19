@@ -15,7 +15,7 @@ describe('Debug mode', () => {
   it('lets an admin switch to test data with a permanent warning banner', async () => {
     const { user } = renderApp('/')
     await loginAs(user, 'Ana Admin (admin)')
-    await screen.findByRole('heading', { name: 'Campeonato de Primavera' })
+    await screen.findByRole('heading', { name: 'Campeonato de Invierno' })
 
     await user.click(await screen.findByRole('switch', { name: 'Modo debug' }))
 
@@ -33,7 +33,7 @@ describe('Debug mode', () => {
 
     await user.click(screen.getByRole('switch', { name: 'Modo debug' }))
 
-    expect(await screen.findByRole('heading', { name: 'Campeonato de Primavera' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Campeonato de Invierno' })).toBeInTheDocument()
     expect(screen.queryByText('Modo debug: datos de prueba')).not.toBeInTheDocument()
   })
 
@@ -54,7 +54,7 @@ describe('Debug mode', () => {
 
     renderApp('/', testEnvironment())
 
-    expect(await screen.findByRole('heading', { name: 'Campeonato de Primavera' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Campeonato de Invierno' })).toBeInTheDocument()
     expect(screen.queryByText('Modo debug: datos de prueba')).not.toBeInTheDocument()
     expect(window.localStorage.getItem('heat.debug')).toBeNull()
   })
@@ -67,7 +67,7 @@ describe('Debug mode', () => {
 
     await user.click(screen.getByRole('button', { name: 'Cerrar sesión' }))
 
-    await screen.findByRole('heading', { name: 'Campeonato de Primavera' })
+    await screen.findByRole('heading', { name: 'Campeonato de Invierno' })
     expect(screen.queryByText('Modo debug: datos de prueba')).not.toBeInTheDocument()
   })
 })
@@ -84,7 +84,7 @@ describe('Debug tools', () => {
   it('is hidden outside debug mode', async () => {
     const { user } = renderApp('/')
     await loginAs(user, 'Ana Admin (admin)')
-    await screen.findByRole('heading', { name: 'Campeonato de Primavera' })
+    await screen.findByRole('heading', { name: 'Campeonato de Invierno' })
 
     expect(screen.queryByRole('button', { name: 'Generar campeonato de prueba' })).not.toBeInTheDocument()
   })

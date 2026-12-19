@@ -41,12 +41,12 @@ describe('Live championship on the home', () => {
     expect(within(first).getAllByRole('cell').map((cell) => cell.textContent)).toEqual(['1', 'Rayo', '9'])
   })
 
-  it('keeps the upcoming championship below with its inscription button', async () => {
+  it('hides the upcoming championship and its inscription button while one is live', async () => {
     renderApp('/')
 
     expect(await screen.findByRole('heading', { name: 'Campeonato de Invierno' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Campeonato de Primavera' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Inscribirse' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Campeonato de Primavera' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Inscribirse' })).not.toBeInTheDocument()
   })
 
   it('shows the current cards of each player', async () => {

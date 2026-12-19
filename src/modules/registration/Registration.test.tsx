@@ -1,5 +1,6 @@
 import { screen } from '@testing-library/react'
-import { loginAs, renderApp } from '../../testing/renderApp'
+import { dataset, withoutLive } from '../../testing/datasets'
+import { loginAs, renderApp, testEnvironment } from '../../testing/renderApp'
 
 describe('Registration', () => {
   it('asks a visitor to log in', async () => {
@@ -20,7 +21,7 @@ describe('Registration', () => {
   })
 
   it('shows the new player in the list after registering', async () => {
-    const { user } = renderApp('/inscripcion')
+    const { user } = renderApp('/inscripcion', testEnvironment({ dataset: withoutLive(dataset()) }))
     await loginAs(user, 'Elena Sanz')
     await user.click(await screen.findByRole('button', { name: 'Confirmar inscripción' }))
     await screen.findByText('Ya sois 4 inscritos')

@@ -222,6 +222,14 @@ Plan:
 6. **Tests**: reglas (tipos, tamaño, base64), servicio con el *store* en memoria (sube, reemplaza, quita, sin sesión → `UNAUTHENTICATED`, ChangeLog, caché), *router*, y la vista (subir con el redimensionado simulado, quitar, error).
 7. **Docs**: [ARCHITECTURE.md](ARCHITECTURE.md) §5 decisión cerrada; [SETUP.md](SETUP.md): crear la carpeta, propiedad `AVATAR_FOLDER_ID`, y que el script pedirá permiso de Drive al volver a desplegar.
 
+### T-16. La página de inicio muestra solo el campeonato en curso · Estado: hecha
+
+Mientras hay un campeonato `in_progress`, la página de inicio muestra solo ese campeonato (clasificación, siguiente carrera, mesas…), no la sección "Próximo campeonato" ni el botón "Inscribirse".
+
+Plan:
+1. `src/modules/home/Home.tsx`: si `home.live !== null`, no se pinta `Upcoming`. `getHome` no cambia: `championship` sigue siendo el próximo campeonato publicado, porque `/inscripcion` lo usa y solo se puede inscribir en un campeonato `published`.
+2. Tests en `Home.test.tsx`: con un campeonato en curso y otro publicado, se ve el en curso y no aparecen "Próximo campeonato" ni "Inscribirse"; sin campeonato en curso, todo sigue como antes.
+
 ---
 
 ## R1. Inscripción (MVP)

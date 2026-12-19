@@ -1,10 +1,12 @@
 import { screen, within } from '@testing-library/react'
-import { dataset } from '../../testing/datasets'
+import { dataset, withoutLive } from '../../testing/datasets'
 import { loginAs, renderApp, testEnvironment } from '../../testing/renderApp'
 
 describe('Home', () => {
+  const upcoming = () => testEnvironment({ dataset: withoutLive(dataset()) })
+
   it('shows the championship name, its dates with circuit and maps link', async () => {
-    renderApp('/')
+    renderApp('/', upcoming())
 
     expect(await screen.findByRole('heading', { name: 'Campeonato de Primavera' })).toBeInTheDocument()
     expect(screen.getByText(/2030-03-08/)).toBeInTheDocument()
@@ -17,13 +19,13 @@ describe('Home', () => {
   })
 
   it('counts down to the start of the first date', async () => {
-    renderApp('/')
+    renderApp('/', upcoming())
 
     expect(await screen.findByLabelText('Cuenta atrás')).toHaveTextContent('Empieza en 7d 8h 0m 0s')
   })
 
   it('lists registered players with alias and real name and the total count', async () => {
-    renderApp('/')
+    renderApp('/', upcoming())
 
     const list = await screen.findByRole('region', { name: 'Inscritos' })
     expect(within(list).getByRole('heading', { name: 'Inscritos (3)' })).toBeInTheDocument()
@@ -32,7 +34,7 @@ describe('Home', () => {
   })
 
   it('never shows payment status or emails to a visitor', async () => {
-    renderApp('/')
+    renderApp('/', upcoming())
 
     await screen.findByRole('region', { name: 'Inscritos' })
     expect(screen.queryByText(/Pagado|Pendiente/)).not.toBeInTheDocument()
@@ -40,16 +42,27 @@ describe('Home', () => {
   })
 
   it('offers the registration button', async () => {
-    renderApp('/')
+    renderApp('/', upcoming())
 
     expect(await screen.findByRole('link', { name: 'Inscribirse' })).toHaveAttribute('href', '/inscripcion')
   })
 
   it('shows the own payment status to a logged registered player', async () => {
-    const { user } = renderApp('/')
+    const { user } = renderApp('/', upcoming())
     await loginAs(user, 'Bruno Pérez')
 
     expect(await screen.findByText('Pagado')).toBeInTheDocument()
+  })
+
+  describe('while a championship is in progress', () => {
+    it('shows only the live championship, not the upcoming section nor the inscription button', async () => {
+      renderApp('/')
+
+      expect(await screen.findByRole('region', { name: 'Campeonato en curso' })).toBeInTheDocument()
+      expect(screen.queryByRole('region', { name: 'Próximo campeonato' })).not.toBeInTheDocument()
+      expect(screen.queryByRole('link', { name: 'Inscribirse' })).not.toBeInTheDocument()
+      expect(screen.queryByRole('heading', { name: 'Campeonato de Primavera' })).not.toBeInTheDocument()
+    })
   })
 
   it('shows a message when the API reports no championship', async () => {

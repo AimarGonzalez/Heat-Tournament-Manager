@@ -15,7 +15,7 @@ describe('Start championship', () => {
     const { user } = renderApp('/')
     await loginAs(user, 'Ana Admin (admin)')
 
-    await screen.findByRole('heading', { name: 'Campeonato de Primavera' })
+    await screen.findByRole('heading', { name: 'Campeonato de Invierno' })
     expect(screen.queryByRole('button', { name: 'Iniciar campeonato' })).not.toBeInTheDocument()
   })
 

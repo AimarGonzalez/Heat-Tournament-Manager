@@ -20,9 +20,8 @@ type UpcomingProps = {
 }
 
 const Upcoming = ({ home, loggedIn, isAdmin, onChanged }: UpcomingProps) => {
-  const { championship, registeredPlayers, live, lastFinished } = home
+  const { championship, registeredPlayers, lastFinished } = home
   if (championship === null) {
-    if (live !== null) return null
     return (
       <>
         {lastFinished !== null && <FinishedChampionshipView finished={lastFinished} />}
@@ -39,7 +38,7 @@ const Upcoming = ({ home, loggedIn, isAdmin, onChanged }: UpcomingProps) => {
       <Link to="/inscripcion" className="btn btn-primary mb-4">
         Inscribirse
       </Link>
-      {isAdmin && live === null && championship.status === 'published' && (
+      {isAdmin && championship.status === 'published' && (
         <StartChampionship championshipId={championship.championshipId} onStarted={onChanged} />
       )}
       <RegisteredPlayers players={registeredPlayers} />
@@ -57,7 +56,9 @@ export const Home = () => {
       {(home) => (
         <>
           {home.live !== null && <LiveChampionshipView live={home.live} />}
-          <Upcoming home={home} loggedIn={session !== null} isAdmin={session?.isAdmin === true} onChanged={refresh} />
+          {home.live === null && (
+            <Upcoming home={home} loggedIn={session !== null} isAdmin={session?.isAdmin === true} onChanged={refresh} />
+          )}
           <DebugTools onGenerated={refresh} />
         </>
       )}
