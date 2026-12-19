@@ -14,6 +14,7 @@ Derivadas de [REQUIREMENTS.md](REQUIREMENTS.md). Cada historia cita los requisit
 | R2. Jugar el campeonato | Mesas, resultados y clasificación en vivo | US-10 … US-18 |
 | R3. Validación, cierre y trofeos | Verificación de pares, cartas validadas, cierre y sala de trofeos | US-19 … US-25 |
 | R4. Historial y gestión | Historial, temporadas anteriores y administración web | US-26 … US-30 |
+| R5. Presentación del repo | Licencia y README del repo público | US-31 … US-32 |
 
 Requisito previo: tareas de *Setup* de [TASKS.md](TASKS.md) (*spreadsheets*, Apps Script, *OAuth client ID*, código base).
 
@@ -522,3 +523,29 @@ Requisitos: JUG-03, INS-04, INS-05, PAG-02, CAT-03.
 Como participante quiero elegir una imagen de perfil.
 
 Requisitos: ACC-05. Plan: T-15 (carpeta de Drive).
+
+---
+
+## R5. Presentación del repo
+
+### US-31. Licencia GPL-3.0 · *Should* · Estado: pendiente
+
+Como autor quiero que el repo tenga la misma licencia que el repo antiguo ([Heat-GP-Bertran](https://github.com/AimarGonzalez/Heat-GP-Bertran/)) para que el código público tenga condiciones de uso claras.
+
+- `LICENSE` en la raíz con el texto de GPL-3.0, copiado tal cual del repo antiguo.
+- `package.json` con `"license": "GPL-3.0-only"` (o el identificador SPDX que corresponda al texto copiado).
+- GitHub detecta la licencia (aparece "GPL-3.0" en la página del repo).
+
+### US-32. README decorado como el del repo antiguo · *Could* · Estado: pendiente
+
+Como visitante del repo quiero un README atractivo que explique qué es la web y cómo probarla.
+
+Tomar como modelo el README de [Heat-GP-Bertran](https://github.com/AimarGonzalez/Heat-GP-Bertran/):
+- *Banner* de HEAT arriba (imagen en `src/assets/readme/`, reutilizando la del repo antiguo).
+- *Badges* de shields.io: licencia GPL-3.0 y las versiones reales de React, TypeScript y Vite de `package.json`.
+- Secciones con emoji: 🏁 Acerca de, 🎮 Aplicación en vivo (enlace a https://aimargonzalez.github.io/Heat-Tournament-Manager/), ✨ Funcionalidades, 🏎️ Formato del campeonato (puntos 9-6-4-3-2-1, mesas, cartas, validación), 🛠️ Desarrollo (comandos actuales), 🧰 Tecnologías (React, Vite, Apps Script, Google Sheets), 📋 Licencia y 🙏 Agradecimientos (HEAT y Days of Wonder).
+- Dos capturas de la web en `src/assets/screenshots/` (en modo *mock*), lado a lado.
+- Se mantienen los enlaces a los documentos del proyecto (REQUIREMENTS, ARCHITECTURE, etc.).
+- Mismo idioma que el README actual (castellano).
+
+Depende de: US-31 (el *badge* y la sección de licencia).
