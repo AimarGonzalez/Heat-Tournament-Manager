@@ -55,7 +55,7 @@ Contrato R1 (`shared/api/contract.ts`):
 
 Hecho cuando: `npm ci && npm run lint && npm test && npm run build && npm run build:backend` pasan.
 
-### T-02. Reglas de competición puras · Estado: en curso
+### T-02. Reglas de competición puras · Estado: hecha
 
 Funciones puras con tests en `shared/domain/` (sin I/O). Cubre la lógica de R2/R3 para que las historias solo conecten datos y vista.
 
@@ -67,6 +67,7 @@ Funciones puras con tests en `shared/domain/` (sin I/O). Cubre la lógica de R2/
 Detalle:
 - Clasificación: suma de puntos de todas las carreras; ranking de competición (1, 1, 3). Desempate entre dos jugadores: la última carrera en la que ambos tienen posición; gana la posición más baja. Si siguen empatados (o no coinciden en ninguna carrera), comparten puesto.
 - Siguiente carrera: el primer `raceNumber` (1…`raceCount`) no terminado; su fecha es la primera `ChampionshipDate` con `date` ≥ hoy (hoy se inyecta como `YYYY-MM-DD`). `null` si todas están terminadas.
+- Empate circular entre 3 o más jugadores (A gana a B, B a C y C a A por la última carrera común): todo el grupo comparte puesto.
 - Trofeos: oro, plata y bronce a los puestos 1, 2 y 3 de la clasificación; un puesto compartido da la misma medalla a todos los empatados.
 - Sala de trofeos: todos los jugadores con resultados en campeonatos cerrados de la temporada, con oros, platas, bronces y puntos de la temporada; orden TRO-03 y desempate TRO-04.
 
