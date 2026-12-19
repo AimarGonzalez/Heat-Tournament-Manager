@@ -48,6 +48,15 @@ export const setAlias = (deps: Pick<Deps, 'store'>, playerId: string, alias: str
   return listPlayers(deps).find((p) => p.playerId === playerId) ?? null
 }
 
+export const setAvatarUrl = (
+  deps: Pick<Deps, 'store'>,
+  playerId: string,
+  avatarUrl: string,
+): Player | null => {
+  deps.store.update(playersTable, (p) => p.playerId === playerId, { avatarUrl })
+  return findPlayerById(deps, playerId)
+}
+
 export const findPlayerById = (deps: Pick<Deps, 'store'>, playerId: string): Player | null =>
   listPlayers(deps).find((p) => p.playerId === playerId) ?? null
 

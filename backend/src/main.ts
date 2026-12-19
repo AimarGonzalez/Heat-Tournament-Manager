@@ -1,3 +1,4 @@
+import { createDriveAvatarStore } from './avatar/driveAvatarStore'
 import { createScriptCache } from './cache/scriptCache'
 import { SPREADSHEET_TIME_ZONE, type Config, type Deps } from './deps'
 import { createEntryPoints } from './http/body'
@@ -42,6 +43,9 @@ const buildDeps = (): Deps => {
     random: Math.random,
     formatDate: formatIn(SPREADSHEET_TIME_ZONE),
     cache,
+    avatarStore: createDriveAvatarStore(
+      PropertiesService.getScriptProperties().getProperty('AVATAR_FOLDER_ID') ?? '',
+    ),
     config,
     tokenVerifier: createTokenVerifier({
       fetchJson,

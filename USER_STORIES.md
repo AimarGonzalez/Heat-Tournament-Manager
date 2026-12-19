@@ -206,6 +206,22 @@ Cierra US-28 (CAMP-10) en la vista. `getChampionship` devuelve además `detail: 
 - **T-14b** (*frontend*): la sección de corrección para admins, con tests.
 - Pendientes de la *review* de T-11 (en T-14b): `setSaving(false)` en `finally`; controles de `/admin` desactivados mientras hay una petición en curso; tests de desmarcar pago y de error en una acción de admin.
 
+### T-15. Imagen de perfil en una carpeta de Drive · Estado: hecha
+
+Cierra US-30 (ACC-05). Decisión: las imágenes se guardan en una carpeta de Drive del propietario del script (una por entorno), compartidas como "cualquiera con el enlace puede ver". El *spreadsheet* no se expone.
+
+Plan:
+1. **Contrato** (`shared/api/contract.ts`): acción `uploadAvatar` (`session`), `request {mimeType: 'image/jpeg' | 'image/png' | 'image/webp', dataBase64: string}`, `response {player: PrivatePlayer}`. Acción `removeAvatar` (`session`), `request {}`, misma respuesta.
+2. **Reglas puras** (`backend/src/identity/avatar.ts` o módulo `avatar/`): validar tipo MIME y tamaño (como máximo 300 KB una vez decodificado; base64 válido; no vacío). Mensajes en castellano. Nombre de archivo `<playerId>.<ext>`.
+3. **Dependencia** `avatarStore` en `Deps` (interfaz `AvatarStore {save(fileName, mimeType, dataBase64) => url; removeAll(fileName prefix playerId) => void}`):
+   - Implementación Drive en `main.ts` / `avatar/driveAvatarStore.ts`: carpeta de la propiedad `AVATAR_FOLDER_ID`; antes de guardar borra (papelera) los archivos anteriores del jugador; crea el archivo con `Utilities.newBlob(Utilities.base64Decode(...))`, `setSharing(ANYONE_WITH_LINK, VIEW)`; URL `https://lh3.googleusercontent.com/d/<fileId>`.
+   - Sin `AVATAR_FOLDER_ID` → error `INTERNAL` con mensaje claro ("Falta configurar la carpeta de imágenes").
+   - Implementación en memoria para tests y para el modo *mock* (devuelve una *data URL*).
+4. **Servicio**: guarda la URL en `Players.avatarUrl` del jugador de la sesión, registra en `ChangeLog`, invalida la caché pública y devuelve el `PrivatePlayer`. `removeAvatar` borra los archivos y deja `avatarUrl` vacío.
+5. **Frontend** (`src/modules/profile`): en `/perfil`, la imagen actual (`PlayerAvatar`), un *input* de archivo (`accept="image/*"`), y botones "Quitar imagen". Antes de subir, recorta al centro y redimensiona a 256×256 JPEG (calidad 0.85) con un *canvas*; esa función va aparte e inyectable para poder simularla en los tests (jsdom no tiene *canvas*). Botones desactivados mientras sube; errores visibles.
+6. **Tests**: reglas (tipos, tamaño, base64), servicio con el *store* en memoria (sube, reemplaza, quita, sin sesión → `UNAUTHENTICATED`, ChangeLog, caché), *router*, y la vista (subir con el redimensionado simulado, quitar, error).
+7. **Docs**: [ARCHITECTURE.md](ARCHITECTURE.md) §5 decisión cerrada; [SETUP.md](SETUP.md): crear la carpeta, propiedad `AVATAR_FOLDER_ID`, y que el script pedirá permiso de Drive al volver a desplegar.
+
 ---
 
 ## R1. Inscripción (MVP)
@@ -497,4 +513,4 @@ Requisitos: JUG-03, INS-04, INS-05, PAG-02, CAT-03.
 
 Como participante quiero elegir una imagen de perfil.
 
-Requisitos: ACC-05. Pendiente: decisión técnica de dónde se almacena ([ARCHITECTURE.md](ARCHITECTURE.md) §5).
+Requisitos: ACC-05. Plan: T-15 (carpeta de Drive).

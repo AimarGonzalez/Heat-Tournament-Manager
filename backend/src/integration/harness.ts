@@ -74,6 +74,8 @@ const PRIVATE_ACTIONS: readonly string[] = [
   'adminRegister',
   'getMyRegistration',
   'updateProfile',
+  'uploadAvatar',
+  'removeAvatar',
 ]
 
 export const createApi = (): Api => {

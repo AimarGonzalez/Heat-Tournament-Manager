@@ -12,7 +12,7 @@ import { saveRaceCards } from '../cards/actions'
 import { generateDebugChampionship } from '../debug/actions'
 import type { Deps } from '../deps'
 import { getChampionship, getHistory } from '../history/actions'
-import { getSession, setPlayerCategory, updateProfile } from '../identity/actions'
+import { getSession, removeAvatar, setPlayerCategory, updateProfile, uploadAvatar } from '../identity/actions'
 import { resolveCaller, type Caller } from '../identity/service'
 import { getMyRegistration, register } from '../registration/actions'
 import { saveRaceResults } from '../results/actions'
@@ -29,6 +29,8 @@ export const handlers: Handlers = {
   getHome,
   getSession,
   updateProfile,
+  uploadAvatar,
+  removeAvatar,
   register,
   getMyRegistration,
   startChampionship,

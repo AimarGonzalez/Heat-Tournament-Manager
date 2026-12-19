@@ -5,6 +5,8 @@ import type { ApiConfig } from '../api'
 import type { MockDataset } from '../api/mockData'
 import type { Random } from '@shared/domain/random'
 import { DebugGuard, DebugProvider, useDebug } from '../modules/debug'
+import { ImageResizerContext, canvasResizer } from '../modules/profile'
+import type { ImageResizer } from '../modules/profile'
 import { SessionProvider, createTokenStore } from '../modules/identity'
 import { ClockContext, SchedulerContext, browserScheduler } from '../ui'
 import type { Clock, Scheduler } from '../ui'
@@ -17,6 +19,7 @@ export type AppEnvironment = {
   readonly scheduler?: Scheduler
   readonly mockDataset?: (debug: boolean) => MockDataset
   readonly random?: Random
+  readonly resizeImage?: ImageResizer
 }
 
 type ScopeProps = {
@@ -48,7 +51,9 @@ export const AppProviders = ({ environment, children }: ScopeProps) => (
   <ClockContext.Provider value={environment.now}>
     <SchedulerContext.Provider value={environment.scheduler ?? browserScheduler}>
       <DebugProvider storage={environment.localStorage}>
-        <ApiScope environment={environment}>{children}</ApiScope>
+        <ImageResizerContext.Provider value={environment.resizeImage ?? canvasResizer}>
+          <ApiScope environment={environment}>{children}</ApiScope>
+        </ImageResizerContext.Provider>
       </DebugProvider>
     </SchedulerContext.Provider>
   </ClockContext.Provider>

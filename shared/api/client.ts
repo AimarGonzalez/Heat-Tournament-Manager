@@ -1,5 +1,9 @@
 import type {
   ApiResponse,
+  RemoveAvatarRequest,
+  RemoveAvatarResponse,
+  UploadAvatarRequest,
+  UploadAvatarResponse,
   AssignTablesRequest,
   EmptyTablesRequest,
   CloseChampionshipRequest,
@@ -44,6 +48,8 @@ export interface ApiClient {
   getHome(): Promise<ApiResponse<GetHomeResponse>>
   getSession(): Promise<ApiResponse<GetSessionResponse>>
   updateProfile(request: UpdateProfileRequest): Promise<ApiResponse<UpdateProfileResponse>>
+  uploadAvatar(request: UploadAvatarRequest): Promise<ApiResponse<UploadAvatarResponse>>
+  removeAvatar(request: RemoveAvatarRequest): Promise<ApiResponse<RemoveAvatarResponse>>
   register(request: RegisterRequest): Promise<ApiResponse<RegisterResponse>>
   getMyRegistration(
     request: GetMyRegistrationRequest,

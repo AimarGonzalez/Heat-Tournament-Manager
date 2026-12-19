@@ -16,6 +16,7 @@ import type {
 } from '@shared/domain/types'
 import type { Random } from '@shared/domain/random'
 import type { Environment } from '@shared/api/contract'
+import { createMemoryAvatarStore } from '../avatar/store'
 import { createMemoryCache } from '../cache/memoryCache'
 import { cardsTable, playerCardsTable } from '../cards/tables'
 import { championshipDatesTable, championshipsTable, locationsTable, seasonsTable } from '../competition/tables'
@@ -215,6 +216,7 @@ export const buildDeps = (
     random: options.random ?? seededRandom(1),
     formatDate: madridFormat,
     cache: createMemoryCache(() => now.getTime()),
+    avatarStore: createMemoryAvatarStore(),
     config,
     tokenVerifier: fakeVerifier,
     logError: () => undefined,

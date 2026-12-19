@@ -10,7 +10,7 @@ describe('router', () => {
     expect(errorCodeOf(get(handlerFor(buildDeps()), 'nope'))).toBe('NOT_FOUND')
   })
 
-  it.each(['getSession', 'updateProfile', 'register', 'getMyRegistration'])(
+  it.each(['getSession', 'updateProfile', 'uploadAvatar', 'removeAvatar', 'register', 'getMyRegistration'])(
     'requires login for %s, also over GET',
     (action) => {
       const handle = handlerFor(buildDeps())

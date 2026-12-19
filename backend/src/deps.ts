@@ -1,6 +1,7 @@
 import type { Environment } from '@shared/api/contract'
 import type { Random } from '@shared/domain/random'
 import type { DateFormatter } from './store/codec'
+import type { AvatarStore } from './avatar/store'
 import type { Cache } from './cache/cache'
 import type { TokenVerifier } from './identity/tokenVerifier'
 import type { TableStore } from './store/table'
@@ -19,6 +20,7 @@ export type Deps = {
   readonly formatDate: DateFormatter
   readonly tokenVerifier: TokenVerifier
   readonly cache: Cache
+  readonly avatarStore: AvatarStore
   readonly config: Config
   readonly logError: (error: unknown) => void
 }

@@ -1,4 +1,5 @@
 import type { Random } from '@shared/domain/random'
+import { createMemoryAvatarStore } from '../../backend/src/avatar/store'
 import { createMemoryCache } from '../../backend/src/cache/memoryCache'
 import {
   championshipDatesTable,
@@ -76,6 +77,7 @@ export const createMockDeps = ({ dataset, now, random }: MockDepsInput): Deps =>
     formatDate: madridFormat,
     tokenVerifier: mockTokenVerifier(store),
     cache: createMemoryCache(() => now().getTime()),
+    avatarStore: createMemoryAvatarStore(),
     config: { environment: dataset.environment, oauthClientId: 'mock' },
     logError: (error) => console.error(error),
   }

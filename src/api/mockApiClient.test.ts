@@ -84,6 +84,16 @@ describe('mock api client (runs the backend router)', () => {
     expect(response).toMatchObject({ ok: false, error: { code: 'INVALID_INPUT' } })
   })
 
+  it('stores an uploaded avatar in memory and clears it on remove', async () => {
+    const client = clientFor('mock:P0002')
+
+    const uploaded = await client.uploadAvatar({ mimeType: 'image/jpeg', dataBase64: 'QUJD' })
+    const removed = await client.removeAvatar({})
+
+    expect(uploaded).toMatchObject({ ok: true, data: { player: { avatarUrl: 'data:image/jpeg;base64,QUJD' } } })
+    expect(removed).toMatchObject({ ok: true, data: { player: { avatarUrl: '' } } })
+  })
+
   it('answers FORBIDDEN to a non admin using an admin action', async () => {
     const response = await clientFor('mock:P0002').setTableCount({ championshipId: 'C0000', tableCount: 3 })
 

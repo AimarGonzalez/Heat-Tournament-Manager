@@ -185,6 +185,15 @@ export type GetSessionResponse = {
 export type UpdateProfileRequest = { readonly alias: string }
 export type UpdateProfileResponse = { readonly player: PrivatePlayer }
 
+export type AvatarMimeType = 'image/jpeg' | 'image/png' | 'image/webp'
+export type UploadAvatarRequest = {
+  readonly mimeType: AvatarMimeType
+  readonly dataBase64: string
+}
+export type UploadAvatarResponse = { readonly player: PrivatePlayer }
+export type RemoveAvatarRequest = Record<string, never>
+export type RemoveAvatarResponse = { readonly player: PrivatePlayer }
+
 export type RegisterRequest = { readonly championshipId: string }
 export type RegisterResponse = {
   readonly registeredCount: number
@@ -343,6 +352,14 @@ export type ApiActions = {
     readonly request: UpdateProfileRequest
     readonly response: UpdateProfileResponse
   }
+  readonly uploadAvatar: {
+    readonly request: UploadAvatarRequest
+    readonly response: UploadAvatarResponse
+  }
+  readonly removeAvatar: {
+    readonly request: RemoveAvatarRequest
+    readonly response: RemoveAvatarResponse
+  }
   readonly register: { readonly request: RegisterRequest; readonly response: RegisterResponse }
   readonly getMyRegistration: {
     readonly request: GetMyRegistrationRequest
@@ -405,6 +422,8 @@ export const ACTION_NAMES: readonly ActionName[] = [
   'getHome',
   'getSession',
   'updateProfile',
+  'uploadAvatar',
+  'removeAvatar',
   'register',
   'getMyRegistration',
   'startChampionship',
@@ -434,6 +453,8 @@ export const ACTION_ACCESS: Readonly<Record<ActionName, ActionAccess>> = {
   getHome: 'public',
   getSession: 'session',
   updateProfile: 'session',
+  uploadAvatar: 'session',
+  removeAvatar: 'session',
   register: 'session',
   getMyRegistration: 'session',
   startChampionship: 'admin',

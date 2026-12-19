@@ -13,6 +13,7 @@ Cada módulo es dueño de sus pestañas (RNF-07). Las columnas marcadas con † 
 | `Players` | `playerId`, `email`†, `name`, `alias`, `category`, `avatarUrl`, `createdAt`† |
 | `Admins` | `email`†, `name`† |
 
+- `avatarUrl`: URL pública de la imagen en la carpeta de Drive del entorno (`AVATAR_FOLDER_ID`); vacío = sin imagen. La escribe la API (`uploadAvatar`/`removeAvatar`), no se edita a mano.
 - `category`: número de categoría; vacío = la última (CAT-02).
 - La fila de `Players` se crea al iniciar sesión por primera vez o la añade un admin.
 

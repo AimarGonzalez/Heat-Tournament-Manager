@@ -111,7 +111,8 @@ Si más adelante hace falta login sin cuenta de Google o más volumen, Supabase 
 
 1. **Modo debug solo para admins (DBG-03):** la implementación de pruebas (`ENVIRONMENT=test`) exige un *ID token* de admin en todas las acciones, también las de lectura. En modo debug el *frontend* envía todo por `POST` con token.
 2. **Caducidad de la caché:** 60 s para las lecturas públicas. Cada escritura desde la API invalida la caché afectada; una edición manual en el *spreadsheet* se ve en como mucho 60 s.
+3. **Imagen de perfil:** se guarda en una carpeta de Drive del propietario del script, una por entorno (propiedad `AVATAR_FOLDER_ID`). Los archivos se comparten como "cualquiera con el enlace puede ver" y la URL pública (`https://lh3.googleusercontent.com/d/<id>`) se guarda en `Players.avatarUrl`. El *spreadsheet* no se expone. El *frontend* recorta y reduce la imagen a 256×256 antes de subirla (máximo 300 KB en el servidor).
 
 ### Abiertas
 
-1. **Imagen de perfil:** dónde se almacena (Drive, enlace externo) sin exponer el spreadsheet.
+Ninguna.

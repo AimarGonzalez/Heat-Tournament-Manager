@@ -65,7 +65,17 @@ En el editor de Apps Script de **cada** *spreadsheet*: **Configuración del proy
 | `OAUTH_CLIENT_ID` | el ID de cliente del paso 5 | el mismo |
 | `ENVIRONMENT` | `production` | `test` |
 
+| `AVATAR_FOLDER_ID` | ID de la carpeta de Drive del paso 6b (real) | ID de la carpeta de pruebas |
+
 La API usa `OAUTH_CLIENT_ID` para comprobar que el *ID token* es de esta web, y `ENVIRONMENT` para avisar en modo debug.
+
+### 6b. Carpeta de Drive para las imágenes de perfil
+
+1. En tu Drive crea **dos carpetas**: una para el entorno real (por ejemplo `HEAT imágenes`) y otra para pruebas (`HEAT imágenes (pruebas)`). No hace falta compartirlas: la API comparte cada imagen por enlace al subirla.
+2. Abre cada carpeta y copia su **ID**: es el último trozo de la URL (`https://drive.google.com/drive/folders/<ID>`).
+3. Guarda cada ID en la propiedad `AVATAR_FOLDER_ID` del script del entorno correspondiente (tabla anterior).
+
+Sin esta propiedad, subir una imagen de perfil responde "Falta configurar la carpeta de imágenes".
 
 ## 7. Instalar `clasp` (para que yo pueda subir el código)
 
@@ -87,7 +97,8 @@ Hazlo cuando haya código de la API (te aviso). En el editor de Apps Script de *
 
 1. **Implementar → Nueva implementación → Tipo: Aplicación web**.
 2. Ejecutar como: **Yo**. Quién tiene acceso: **Cualquier usuario**.
-3. Copia la **URL de la aplicación web** (termina en `/exec`).
+3. La primera vez que se vuelva a desplegar con la función de imágenes, Apps Script pedirá **permiso de Drive**: acéptalo (Revisar permisos → tu cuenta → Permitir).
+4. Copia la **URL de la aplicación web** (termina en `/exec`).
 
 "Cualquier usuario" es necesario para que la web pública lea sin iniciar sesión; la API filtra los datos privados y comprueba la identidad en cada escritura.
 
@@ -100,6 +111,8 @@ Hazlo cuando haya código de la API (te aviso). En el editor de Apps Script de *
 | ID de cliente OAuth | Paso 5 | No |
 | URL de la Web App real | Paso 8 (más adelante) | No, pero no la difundas |
 | URL de la Web App de pruebas | Paso 8 (más adelante) | No, pero no la difundas |
+| ID de la carpeta de imágenes real | Paso 6b | No |
+| ID de la carpeta de imágenes de pruebas | Paso 6b | No |
 | Usuario de GitHub | — | No |
 
 Ninguno es una contraseña: me los puedes pegar en el chat. **No me pases** `~/.clasprc.json` ni ninguna contraseña.

@@ -41,6 +41,19 @@ describe('createHttpApiClient', () => {
     })
   })
 
+  it('sends the avatar actions with their own name and payload', async () => {
+    const { fetchFn, calls } = fakeFetch({ ok: true, data: {} })
+    const client = createHttpApiClient({ baseUrl: 'https://api.test/exec', getIdToken: () => 'tok', forcePost: false, fetchFn })
+
+    await client.uploadAvatar({ mimeType: 'image/jpeg', dataBase64: 'QUJD' })
+    await client.removeAvatar({})
+
+    expect(calls.map((call) => JSON.parse(call.init?.body as string))).toEqual([
+      { action: 'uploadAvatar', idToken: 'tok', payload: { mimeType: 'image/jpeg', dataBase64: 'QUJD' } },
+      { action: 'removeAvatar', idToken: 'tok', payload: {} },
+    ])
+  })
+
   it('sends public actions as POST with the token when debug forces POST', async () => {
     const { fetchFn, calls } = fakeFetch(homeBody)
     const client = createHttpApiClient({ baseUrl: 'https://test.api/exec', getIdToken: () => 'adm', forcePost: true, fetchFn })
