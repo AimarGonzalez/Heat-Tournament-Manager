@@ -10,11 +10,11 @@ export const canStart = (
   all: readonly Championship[],
 ): Result<true, string> => {
   if (championship.status !== 'published') {
-    return { ok: false, error: 'Only a published championship can be started' }
+    return { ok: false, error: 'Solo se puede iniciar un campeonato publicado' }
   }
   return inProgressChampionship(all) === null
     ? { ok: true, value: true }
-    : { ok: false, error: 'Another championship is already in progress' }
+    : { ok: false, error: 'Ya hay otro campeonato en curso' }
 }
 
 export const startedChampionship = (

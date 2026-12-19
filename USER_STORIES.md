@@ -135,7 +135,7 @@ Contrato R2 (se añade a `shared/api/contract.ts`):
 - Toda escritura invalida la caché pública.
 - Pendiente de R1: `updateProfile` usa `validateAlias` de `shared/domain/alias.ts`.
 
-### T-07. Frontend R2 · Estado: en curso
+### T-07. Frontend R2 · Estado: hecha
 
 En `src/`, contra el contrato R2. Cubre la vista de US-11 a US-18. Se divide en dos:
 
@@ -148,6 +148,34 @@ En `src/`, contra el contrato R2. Cubre la vista de US-11 a US-18. Se divide en 
 - `modules/admin/`: "Iniciar campeonato" con número de carreras.
 - `modules/debug/`: botón "Generar campeonato de prueba" (jugadores y resultados al azar) visible en modo debug.
 - Pendientes de la *review* de R1: la imagen de fondo cubre toda la ventana; el modo debug se desactiva al quedar sin sesión; el *mock* de `register` devuelve `CONFLICT` si el campeonato no está `published` (como el *backend*); `readEnvelope` comprueba la forma de la respuesta; la confirmación no repite la petición `getHome`.
+
+### T-08. Backend R3 · Estado: hecha
+
+En `backend/src/` y `shared/domain/`. Cubre la parte de servidor de US-19 a US-25. El contrato R3 ya está en `shared/api/contract.ts` (acciones `saveRaceCards`, `validate`, `closeChampionship`, `getTrophyRoom`; `LiveChampionship` con cartas, validaciones y estado de cierre; `getHome.lastFinished`).
+
+- `shared/domain/cards.ts` (puro, con tests): una selección de cartas es válida si todas existen en el catálogo y están activas, no se repiten y hay como mucho 3 de mejora (CRT-01, CRT-04).
+- `saveRaceCards` (CRT-02, CRT-03): puede guardarlas un jugador sentado ahora en la mesa del jugador afectado, o un admin; el jugador afectado debe estar sentado; carrera en 1…`raceCount`. Sustituye las filas de esa carrera y jugador, sin tocar las de otras carreras. Si cambian, borra sus validaciones `cards` (VAL-04) y escribe en `ChangeLog`.
+- `validate` (VAL-01…07): usa `canValidate`. La mesa del validador en esa carrera es la de su fila de `Results` en esa carrera o, si no tiene, su asiento actual. La mesa del dato es la de su fila de `Results` (posición) o el asiento del jugador al guardar las cartas. Exige que el dato exista.
+- `LiveChampionship`: cada resultado lleva `validatorIds` e `isValidated`; `cards` por carrera y jugador con validaciones; `currentCards` = cartas de la última carrera con cartas de cada jugador (PUB-08); `cardCatalog` = cartas activas; `closing` desde `evaluateClosing`.
+- `closeChampionship` (CAMP-08, CAMP-09, CAMP-12, VAL-05): solo `in_progress`. Un participante puede cerrar si `participantCanClose`, hay al menos una carrera y algún jugador sentado; si no, `FORBIDDEN`. Un admin puede cerrar siempre con `force: true` (si falta algo y `force` es `false`, `CONFLICT` con el detalle). Pone `closed`, `closedAt`, `closedBy`, `forcedClose`; escribe en `ChangeLog`. Devuelve el campeonato terminado con clasificación y podio (`championshipTrophies`).
+- `getHome.lastFinished` (PUB-09): el campeonato `closed` más reciente (por `closedAt`) cuando no hay ninguno `in_progress`. El *frontend* decide si mostrarlo (solo si no hay próximo publicado).
+- `getTrophyRoom` (TRO-01…05, TEM-03): temporada pedida o la actual; `seasons` para el selector; entradas con `trophyRoom` sobre sus campeonatos cerrados. Público y cacheado.
+- Toda escritura invalida la caché pública.
+
+### T-09. Frontend R3 · Estado: en curso
+
+Tras T-07b y T-08. Dos partes en paralelo:
+
+- **T-09a** (*backend*): todos los mensajes de error en castellano (la interfaz los muestra tal cual); `LiveChampionship` añade `categories` (`{ category, name }[]` de la pestaña `Categories`) y `playerCategories` (`{ playerId, category }[]` de los jugadores inscritos), para que la página de mesas no use una lista fija.
+- **T-09b** (*frontend*): añade los 4 métodos R3 a `ApiClient` y sus clientes, la página de mesas usa `categories`/`playerCategories`, y las vistas:
+
+- `modules/results/`: cartas por jugador y carrera (selector del catálogo, máximo 3 de mejora) junto a las posiciones.
+- `modules/validation/`: en cada posición y cartas de mi mesa, botón "Validar" si puedo, y lista de quién validó; marca de validado (2 o más).
+- `modules/closing/`: estado de cierre con lo que falta; botón "Cerrar campeonato" para participantes cuando se puede, y "Forzar cierre" para admins.
+- `modules/live/`: cartas actuales de cada jugador en la bienvenida (US-20).
+- `modules/home/`: tras el cierre, si no hay próximo, resultado final con podio (US-25).
+- `modules/trophies/` (ruta `/trofeos`): sala de trofeos con selector de temporada (US-24, US-27).
+- Pendientes de la *review* de T-07b: una sola consulta `getHome` compartida entre la navegación y la bienvenida (hoy hay dos sondeos cada 30 s); la página de mesas muestra las categorías guardadas al cargar; mensajes de los tests en castellano tras T-09a.
 
 ---
 

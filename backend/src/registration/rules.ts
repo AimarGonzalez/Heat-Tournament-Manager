@@ -5,7 +5,7 @@ export const canRegister = (
 ): { readonly ok: true } | { readonly ok: false; readonly message: string } =>
   championship.status === 'published'
     ? { ok: true }
-    : { ok: false, message: 'Registration is not open for this championship' }
+    : { ok: false, message: 'La inscripción no está abierta en este campeonato' }
 
 export const findRegistration = (
   registrations: readonly Registration[],

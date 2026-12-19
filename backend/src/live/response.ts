@@ -9,6 +9,6 @@ export const liveResponse = (
 ): ApiResponse<LiveResponse> => {
   const championship = findChampionship(deps, championshipId)
   return championship === null
-    ? fail('NOT_FOUND', 'Championship not found')
+    ? fail('NOT_FOUND', 'Campeonato no encontrado')
     : ok({ live: loadLive(deps, championship) })
 }

@@ -56,3 +56,12 @@ export const updateChampionship = (
 ): void => {
   deps.store.update(championshipsTable, (c) => c.championshipId === championshipId, patch)
 }
+
+export const lastClosedChampionship = (deps: Pick<Deps, 'store'>): Championship | null =>
+  [...listChampionships(deps)]
+    .filter((c) => c.status === 'closed')
+    .sort(
+      (a, b) =>
+        (b.closedAt ?? '').localeCompare(a.closedAt ?? '') ||
+        b.championshipId.localeCompare(a.championshipId),
+    )[0] ?? null

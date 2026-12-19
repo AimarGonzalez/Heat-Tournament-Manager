@@ -99,6 +99,6 @@ describe('getHome live', () => {
 
   it('does not expose emails, payment or other private data', () => {
     const json = JSON.stringify(post(handlerFor(buildDeps(liveWorld)), 'getHome'))
-    expect(json).not.toMatch(/@example\.com|email|paid|createdAt|category/)
+    expect(json).not.toMatch(/@example\.com|email|paid|createdAt|registeredAt|"source"/)
   })
 })

@@ -12,11 +12,11 @@ export const requireInProgress = (
   championshipId: string | null,
 ): GuardResult => {
   if (championshipId === null) {
-    return { ok: false, response: fail('INVALID_INPUT', 'championshipId is required') }
+    return { ok: false, response: fail('INVALID_INPUT', 'Falta el campeonato') }
   }
   const championship = findChampionship(deps, championshipId)
-  if (championship === null) return { ok: false, response: fail('NOT_FOUND', 'Championship not found') }
+  if (championship === null) return { ok: false, response: fail('NOT_FOUND', 'Campeonato no encontrado') }
   return championship.status === 'in_progress'
     ? { ok: true, championship }
-    : { ok: false, response: fail('CONFLICT', 'The championship is not in progress') }
+    : { ok: false, response: fail('CONFLICT', 'El campeonato no está en curso') }
 }

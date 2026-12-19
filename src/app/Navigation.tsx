@@ -1,11 +1,13 @@
 import { Button, Container, Nav, Navbar } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
 import { DebugToggle } from '../modules/debug'
+import { useHasLive } from '../modules/live'
 import { LoginControl, sessionOf, useSession } from '../modules/identity'
 
 export const Navigation = () => {
   const { state, logout } = useSession()
   const session = sessionOf(state)
+  const hasLive = useHasLive()
   return (
     <Navbar bg="dark" variant="dark" expand="md" className="mb-3">
       <Container>
@@ -22,6 +24,16 @@ export const Navigation = () => {
             {session !== null && (
               <Nav.Link as={Link} to="/perfil">
                 Perfil
+              </Nav.Link>
+            )}
+            {session !== null && hasLive && (
+              <Nav.Link as={Link} to="/resultados">
+                Resultados
+              </Nav.Link>
+            )}
+            {session?.isAdmin === true && (
+              <Nav.Link as={Link} to="/mesas">
+                Mesas
               </Nav.Link>
             )}
           </Nav>

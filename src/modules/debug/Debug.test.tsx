@@ -71,3 +71,42 @@ describe('Debug mode', () => {
     expect(screen.queryByText('Modo debug: datos de prueba')).not.toBeInTheDocument()
   })
 })
+
+describe('Debug tools', () => {
+  const inDebugAsAdmin = async () => {
+    const rendered = renderApp('/')
+    await loginAs(rendered.user, 'Ana Admin (admin)')
+    await rendered.user.click(await screen.findByRole('switch', { name: 'Modo debug' }))
+    await screen.findByRole('heading', { name: 'Campeonato de PRUEBAS' })
+    return rendered
+  }
+
+  it('is hidden outside debug mode', async () => {
+    const { user } = renderApp('/')
+    await loginAs(user, 'Ana Admin (admin)')
+    await screen.findByRole('heading', { name: 'Campeonato de Primavera' })
+
+    expect(screen.queryByRole('button', { name: 'Generar campeonato de prueba' })).not.toBeInTheDocument()
+  })
+
+  it('generates a test championship with players and shows it on the home', async () => {
+    const { user } = await inDebugAsAdmin()
+    const count = await screen.findByLabelText('Número de jugadores')
+
+    await user.clear(count)
+    await user.type(count, '6')
+    await user.click(screen.getByRole('button', { name: 'Generar campeonato de prueba' }))
+
+    expect(await screen.findByText(/Campeonato de prueba generado/)).toBeInTheDocument()
+  })
+
+  it('generates a live championship with results when asked to fill them', async () => {
+    const { user } = await inDebugAsAdmin()
+
+    await user.click(await screen.findByLabelText('Rellenar resultados'))
+    await user.click(screen.getByRole('button', { name: 'Generar campeonato de prueba' }))
+
+    expect(await screen.findByRole('region', { name: 'Campeonato en curso' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Resultados por carrera' })).toHaveTextContent('Carrera 3')
+  })
+})

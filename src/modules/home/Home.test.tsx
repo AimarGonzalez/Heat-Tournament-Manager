@@ -54,7 +54,7 @@ describe('Home', () => {
   it('shows a message when the API reports no championship', async () => {
     vi.stubGlobal(
       'fetch',
-      async () => new Response(JSON.stringify({ ok: true, data: { championship: null, registeredPlayers: [] } })),
+      async () => new Response(JSON.stringify({ ok: true, data: { championship: null, registeredPlayers: [], live: null } })),
     )
     renderApp('/', testEnvironment({ config: { mode: 'http', apiUrl: 'https://api.test', apiUrlTest: '', googleClientId: 'cid' } }))
 

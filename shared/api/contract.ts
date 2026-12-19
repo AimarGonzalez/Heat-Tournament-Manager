@@ -78,6 +78,41 @@ export type LiveResult = {
   readonly points: number
   readonly updatedBy: string
   readonly updatedAt: string
+  readonly validatorIds: readonly string[]
+  readonly isValidated: boolean
+}
+
+export type PublicCard = {
+  readonly cardId: string
+  readonly type: 'upgrade' | 'sponsor'
+  readonly name: string
+}
+
+export type LiveCards = {
+  readonly raceNumber: number
+  readonly playerId: string
+  readonly tableNumber: number | null
+  readonly cardIds: readonly string[]
+  readonly updatedBy: string
+  readonly updatedAt: string
+  readonly validatorIds: readonly string[]
+  readonly isValidated: boolean
+}
+
+export type PlayerRace = {
+  readonly raceNumber: number
+  readonly playerId: string
+}
+
+export type ClosingStatus = {
+  readonly missingResults: readonly PlayerRace[]
+  readonly unvalidatedPositions: readonly PlayerRace[]
+  readonly participantCanClose: boolean
+}
+
+export type CurrentCards = {
+  readonly playerId: string
+  readonly cardIds: readonly string[]
 }
 
 export type LiveStanding = {
@@ -100,12 +135,42 @@ export type LiveChampionship = PublicChampionship & {
   readonly results: readonly LiveResult[]
   readonly standings: readonly LiveStanding[]
   readonly nextRace: LiveNextRace | null
+  readonly cardCatalog: readonly PublicCard[]
+  readonly cards: readonly LiveCards[]
+  readonly currentCards: readonly CurrentCards[]
+  readonly closing: ClosingStatus
+  readonly categories: readonly PublicCategory[]
+  readonly playerCategories: readonly PlayerCategory[]
+}
+
+export type PublicCategory = {
+  readonly category: number
+  readonly name: string
+}
+
+export type PlayerCategory = {
+  readonly playerId: string
+  readonly category: number | null
+}
+
+export type Podium = {
+  readonly gold: readonly PublicPlayer[]
+  readonly silver: readonly PublicPlayer[]
+  readonly bronze: readonly PublicPlayer[]
+}
+
+export type FinishedChampionship = PublicChampionship & {
+  readonly closedAt: string | null
+  readonly forcedClose: boolean
+  readonly standings: readonly LiveStanding[]
+  readonly podium: Podium
 }
 
 export type GetHomeResponse = {
   readonly championship: PublicChampionship | null
   readonly registeredPlayers: readonly PublicPlayer[]
   readonly live: LiveChampionship | null
+  readonly lastFinished: FinishedChampionship | null
 }
 
 export type GetSessionRequest = Record<string, never>
@@ -181,6 +246,47 @@ export type GenerateDebugChampionshipRequest = {
 }
 export type GenerateDebugChampionshipResponse = { readonly championshipId: string }
 
+export type SaveRaceCardsRequest = {
+  readonly championshipId: string
+  readonly raceNumber: number
+  readonly playerId: string
+  readonly cardIds: readonly string[]
+}
+
+export type ValidateRequest = {
+  readonly championshipId: string
+  readonly raceNumber: number
+  readonly playerId: string
+  readonly kind: 'position' | 'cards'
+}
+
+export type CloseChampionshipRequest = {
+  readonly championshipId: string
+  readonly force: boolean
+}
+export type CloseChampionshipResponse = { readonly finished: FinishedChampionship }
+
+export type TrophyRoomEntry = {
+  readonly player: PublicPlayer
+  readonly gold: number
+  readonly silver: number
+  readonly bronze: number
+  readonly seasonPoints: number
+}
+
+export type PublicSeason = {
+  readonly seasonId: string
+  readonly name: string
+  readonly isCurrent: boolean
+}
+
+export type GetTrophyRoomRequest = { readonly seasonId?: string }
+export type GetTrophyRoomResponse = {
+  readonly season: PublicSeason | null
+  readonly seasons: readonly PublicSeason[]
+  readonly entries: readonly TrophyRoomEntry[]
+}
+
 export type ApiActions = {
   readonly ping: { readonly request: PingRequest; readonly response: PingResponse }
   readonly getHome: { readonly request: GetHomeRequest; readonly response: GetHomeResponse }
@@ -217,6 +323,16 @@ export type ApiActions = {
     readonly request: GenerateDebugChampionshipRequest
     readonly response: GenerateDebugChampionshipResponse
   }
+  readonly saveRaceCards: { readonly request: SaveRaceCardsRequest; readonly response: LiveResponse }
+  readonly validate: { readonly request: ValidateRequest; readonly response: LiveResponse }
+  readonly closeChampionship: {
+    readonly request: CloseChampionshipRequest
+    readonly response: CloseChampionshipResponse
+  }
+  readonly getTrophyRoom: {
+    readonly request: GetTrophyRoomRequest
+    readonly response: GetTrophyRoomResponse
+  }
 }
 
 export type ActionName = keyof ApiActions
@@ -236,6 +352,10 @@ export const ACTION_NAMES: readonly ActionName[] = [
   'setPlayerCategory',
   'saveRaceResults',
   'generateDebugChampionship',
+  'saveRaceCards',
+  'validate',
+  'closeChampionship',
+  'getTrophyRoom',
 ]
 
 export type ActionAccess = 'public' | 'session' | 'admin'
@@ -255,6 +375,10 @@ export const ACTION_ACCESS: Readonly<Record<ActionName, ActionAccess>> = {
   setPlayerCategory: 'admin',
   saveRaceResults: 'session',
   generateDebugChampionship: 'admin',
+  saveRaceCards: 'session',
+  validate: 'session',
+  closeChampionship: 'session',
+  getTrophyRoom: 'public',
 }
 
 export type PostBody = {

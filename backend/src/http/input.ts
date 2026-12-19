@@ -35,3 +35,10 @@ export const readEntries = (
   })
   return entries.every((entry) => entry !== null) ? (entries as { playerId: string; position: number }[]) : null
 }
+
+export const readStringArray = (payload: unknown, key: string): readonly string[] | null => {
+  const value = field(payload, key)
+  return Array.isArray(value) && value.every((item) => typeof item === 'string')
+    ? (value as readonly string[])
+    : null
+}

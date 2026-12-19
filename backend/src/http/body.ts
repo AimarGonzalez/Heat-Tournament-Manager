@@ -31,7 +31,7 @@ export const createEntryPoints = (handle: RequestHandler) => ({
   doPost: (e: PostEvent): ApiResponse<unknown> => {
     const body = parseBody(e.postData?.contents)
     return body === null
-      ? fail('INVALID_INPUT', 'Malformed request body')
+      ? fail('INVALID_INPUT', 'La petición no es válida')
       : handle({ method: 'POST', ...body })
   },
 })

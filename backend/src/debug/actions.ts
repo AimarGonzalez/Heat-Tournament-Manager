@@ -10,16 +10,16 @@ export const MAX_DEBUG_PLAYERS = 100
 export const generateDebugChampionship = asSession<'generateDebugChampionship'>(
   (deps, caller, payload) => {
     if (deps.config.environment !== 'test' || !caller.isAdmin) {
-      return fail('FORBIDDEN', 'Debug mode is only available to admins in the test environment')
+      return fail('FORBIDDEN', 'El modo debug solo está disponible para administradores en el entorno de pruebas')
     }
     const playerCount = readInteger(payload, 'playerCount')
     const fillResults = readBoolean(payload, 'fillResults')
     if (playerCount === null || playerCount < 1 || playerCount > MAX_DEBUG_PLAYERS) {
-      return fail('INVALID_INPUT', `playerCount must be an integer between 1 and ${MAX_DEBUG_PLAYERS}`)
+      return fail('INVALID_INPUT', `El número de jugadores debe estar entre 1 y ${MAX_DEBUG_PLAYERS}`)
     }
-    if (fillResults === null) return fail('INVALID_INPUT', 'fillResults must be a boolean')
+    if (fillResults === null) return fail('INVALID_INPUT', 'Valor de resultados no válido')
     if (fillResults && findLiveChampionship(deps) !== null) {
-      return fail('CONFLICT', 'Another championship is already in progress')
+      return fail('CONFLICT', 'Ya hay otro campeonato en curso')
     }
     const championshipId = createDebugChampionship(deps, playerCount, fillResults)
     invalidateHome(deps)

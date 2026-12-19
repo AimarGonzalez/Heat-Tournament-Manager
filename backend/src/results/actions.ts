@@ -16,24 +16,24 @@ export const saveRaceResults = asSession<'saveRaceResults'>((deps, caller, paylo
   const tableNumber = readInteger(payload, 'tableNumber')
   const entries = readEntries(payload, 'positions')
   if (raceNumber === null || tableNumber === null || entries === null) {
-    return fail('INVALID_INPUT', 'raceNumber, tableNumber and positions are required')
+    return fail('INVALID_INPUT', 'Faltan la carrera, la mesa o las posiciones')
   }
   const guard = requireInProgress(deps, readString(payload, 'championshipId'))
   if (!guard.ok) return guard.response
   const { championshipId, raceCount, tableCount } = guard.championship
   if (raceNumber < 1 || raceNumber > raceCount) {
-    return fail('INVALID_INPUT', `raceNumber must be between 1 and ${raceCount}`)
+    return fail('INVALID_INPUT', `La carrera debe estar entre 1 y ${raceCount}`)
   }
   if (tableNumber < 1 || tableNumber > tableCount) {
-    return fail('INVALID_INPUT', `tableNumber must be between 1 and ${tableCount}`)
+    return fail('INVALID_INPUT', `La mesa debe estar entre 1 y ${tableCount}`)
   }
   const author = findPlayerByEmail(deps, caller.email)
-  if (author === null) return fail('NOT_FOUND', 'Player not found')
+  if (author === null) return fail('NOT_FOUND', 'Jugador no encontrado')
   const seats = loadSeats(deps, championshipId)
   const tablePlayers = tablePlayerIds(seats, tableNumber)
   const seatedHere = tablePlayers.includes(author.playerId)
   if (!caller.isAdmin && !seatedHere) {
-    return fail('FORBIDDEN', 'Only players seated at that table can save its results')
+    return fail('FORBIDDEN', 'Solo los jugadores de esa mesa pueden guardar sus resultados')
   }
   const valid = validatePositions(entries, tablePlayers)
   if (!valid.ok) return fail('INVALID_INPUT', valid.error)

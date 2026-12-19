@@ -1,5 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import { Home } from '../modules/home'
+import { Results } from '../modules/results'
+import { Tables } from '../modules/tables'
 import { Profile } from '../modules/profile'
 import { Confirmation, Registration } from '../modules/registration'
 import { Layout } from './Layout'
@@ -11,6 +13,8 @@ export const AppRoutes = () => (
       <Route path="inscripcion" element={<Registration />} />
       <Route path="inscripcion/confirmada" element={<Confirmation />} />
       <Route path="perfil" element={<Profile />} />
+      <Route path="mesas" element={<Tables />} />
+      <Route path="resultados" element={<Results />} />
     </Route>
   </Routes>
 )

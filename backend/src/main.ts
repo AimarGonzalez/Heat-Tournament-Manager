@@ -66,7 +66,7 @@ const respond = (run: (entryPoints: EntryPoints) => ApiResponse<unknown>) => {
     return toJson(run(createEntryPoints(createRequestHandler(buildDeps()))))
   } catch (error) {
     console.error(error)
-    return toJson(fail('INTERNAL', 'Internal error'))
+    return toJson(fail('INTERNAL', 'Error interno'))
   }
 }
 

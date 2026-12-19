@@ -34,7 +34,7 @@ describe('router', () => {
       },
     }
     const response = get(handlerFor(deps), 'getHome')
-    expect(response).toEqual({ ok: false, error: { code: 'INTERNAL', message: 'Internal error' } })
+    expect(response).toEqual({ ok: false, error: { code: 'INTERNAL', message: 'Error interno' } })
     expect(errors).toHaveLength(1)
   })
 })

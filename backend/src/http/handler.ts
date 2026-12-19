@@ -18,7 +18,7 @@ export type SessionHandler<A extends ActionName> = (
 export const asSession =
   <A extends ActionName>(handler: SessionHandler<A>): Handler<A> =>
   (deps, caller, payload) =>
-    caller === null ? fail('UNAUTHENTICATED', 'Login required') : handler(deps, caller, payload)
+    caller === null ? fail('UNAUTHENTICATED', 'Debes iniciar sesión') : handler(deps, caller, payload)
 
 export const readString = (payload: unknown, key: string): string | null => {
   if (typeof payload !== 'object' || payload === null) return null

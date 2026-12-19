@@ -3,8 +3,10 @@ import type {
   Championship,
   ChampionshipDate,
   Location,
+  Card,
   Category,
   Player,
+  PlayerCard,
   PointsRow,
   RaceResult,
   Registration,
@@ -15,6 +17,7 @@ import type {
 import type { Random } from '@shared/domain/random'
 import type { Environment } from '@shared/api/contract'
 import { createMemoryCache } from '../cache/memoryCache'
+import { cardsTable, playerCardsTable } from '../cards/tables'
 import { championshipDatesTable, championshipsTable, locationsTable, seasonsTable } from '../competition/tables'
 import { categoriesTable, pointsRowsTable } from '../config/tables'
 import type { Config, Deps } from '../deps'
@@ -114,6 +117,8 @@ export type World = {
   readonly validations?: readonly Validation[]
   readonly points?: readonly PointsRow[]
   readonly categories?: readonly Category[]
+  readonly cards?: readonly Card[]
+  readonly playerCards?: readonly PlayerCard[]
 }
 
 export const DEFAULT_POINTS: readonly PointsRow[] = [
@@ -202,6 +207,8 @@ export const buildDeps = (
       [resultsTable.name]: world.results ?? [],
       [validationsTable.name]: world.validations ?? [],
       [pointsRowsTable.name]: world.points ?? DEFAULT_POINTS,
+      [cardsTable.name]: world.cards ?? [],
+      [playerCardsTable.name]: world.playerCards ?? [],
       [categoriesTable.name]: world.categories ?? DEFAULT_CATEGORIES,
     }),
     clock: () => now,
@@ -259,3 +266,53 @@ export const liveWorld: World = {
   registrations: ['P0001', 'P0002', 'P0003', 'P0004'].map((id) => registration(LIVE_ID, id)),
   assignments: [seat(LIVE_ID, 'P0001', 1), seat(LIVE_ID, 'P0002', 1), seat(LIVE_ID, 'P0003', 2)],
 }
+
+export const CARD_CATALOG: readonly Card[] = [
+  { cardId: 'turbo-1', type: 'upgrade', name: 'Turbo', active: true },
+  { cardId: 'brakes-1', type: 'upgrade', name: 'Brakes', active: true },
+  { cardId: 'tires-1', type: 'upgrade', name: 'Tires', active: true },
+  { cardId: 'engine-1', type: 'upgrade', name: 'Engine', active: true },
+  { cardId: 'sponsor-1', type: 'sponsor', name: 'Sponsor 1', active: true },
+  { cardId: 'sponsor-2', type: 'sponsor', name: 'Sponsor 2', active: true },
+  { cardId: 'retired-1', type: 'upgrade', name: 'Retired', active: false },
+]
+
+// P0001, P0002, P0003 at table 1 and P0004 at table 2; results entered by the admin player P0005.
+export const racingWorld: World = {
+  ...liveWorld,
+  assignments: [
+    seat(LIVE_ID, 'P0001', 1),
+    seat(LIVE_ID, 'P0002', 1),
+    seat(LIVE_ID, 'P0003', 1),
+    seat(LIVE_ID, 'P0004', 2),
+  ],
+  cards: CARD_CATALOG,
+}
+
+export const validationRow = (
+  raceNumber: number,
+  playerId: string,
+  kind: Validation['kind'],
+  validatorId: string,
+): Validation => ({
+  championshipId: LIVE_ID,
+  raceNumber,
+  playerId,
+  kind,
+  validatorId,
+  validatedAt: '2027-01-09T00:00:00.000Z',
+})
+
+export const playerCardRow = (
+  raceNumber: number,
+  playerId: string,
+  cardId: string,
+  updatedBy = playerId,
+): PlayerCard => ({
+  championshipId: LIVE_ID,
+  raceNumber,
+  playerId,
+  cardId,
+  updatedBy,
+  updatedAt: '2027-01-09T00:00:00.000Z',
+})

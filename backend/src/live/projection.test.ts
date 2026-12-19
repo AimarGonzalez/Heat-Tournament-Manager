@@ -26,10 +26,41 @@ const inputWith = (overrides: Partial<LiveInput> = {}): LiveInput => ({
   results: [],
   pointsTable: DEFAULT_POINTS,
   today: '2027-01-10',
+  cardCatalog: [],
+  playerCards: [],
+  validations: [],
+  categories: [
+    { category: 2, name: 'Baja' },
+    { category: 1, name: 'Alta' },
+  ],
   ...overrides,
 })
 
 describe('buildLiveChampionship', () => {
+  it('lists the categories sorted and each registered player category', () => {
+    const [p1, p2, p3, p4] = liveWorld.players!
+    const live = buildLiveChampionship(
+      inputWith({
+        registeredPlayers: [
+          { ...p1!, category: 2 },
+          { ...p2!, category: null },
+          p3!,
+          p4!,
+        ],
+      }),
+    )
+    expect(live.categories).toEqual([
+      { category: 1, name: 'Alta' },
+      { category: 2, name: 'Baja' },
+    ])
+    expect(live.playerCategories).toHaveLength(4)
+    expect(live.playerCategories.slice(0, 2)).toEqual([
+      { playerId: p1!.playerId, category: 2 },
+      { playerId: p2!.playerId, category: null },
+    ])
+    expect(JSON.stringify(live.playerCategories)).not.toContain('@')
+  })
+
   it('seats players at their tables and the rest on the bench', () => {
     const live = buildLiveChampionship(inputWith())
     expect(live.tables.map((t) => [t.tableNumber, t.players.map((p) => p.playerId)])).toEqual([

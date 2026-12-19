@@ -8,11 +8,11 @@ import { getRegistration, registerPlayer } from './service'
 
 export const register = asSession<'register'>((deps, caller, payload) => {
   const championshipId = readString(payload, 'championshipId')
-  if (championshipId === null) return fail('INVALID_INPUT', 'championshipId is required')
+  if (championshipId === null) return fail('INVALID_INPUT', 'Falta el campeonato')
   const championship = findChampionship(deps, championshipId)
-  if (championship === null) return fail('NOT_FOUND', 'Championship not found')
+  if (championship === null) return fail('NOT_FOUND', 'Campeonato no encontrado')
   const player = findPlayerByEmail(deps, caller.email)
-  if (player === null) return fail('NOT_FOUND', 'Player not found')
+  if (player === null) return fail('NOT_FOUND', 'Jugador no encontrado')
   const allowed = canRegister(championship)
   if (!allowed.ok) return fail('CONFLICT', allowed.message)
   const result = registerPlayer(deps, championshipId, player.playerId)
@@ -22,9 +22,9 @@ export const register = asSession<'register'>((deps, caller, payload) => {
 
 export const getMyRegistration = asSession<'getMyRegistration'>((deps, caller, payload) => {
   const championshipId = readString(payload, 'championshipId')
-  if (championshipId === null) return fail('INVALID_INPUT', 'championshipId is required')
+  if (championshipId === null) return fail('INVALID_INPUT', 'Falta el campeonato')
   if (findChampionship(deps, championshipId) === null) {
-    return fail('NOT_FOUND', 'Championship not found')
+    return fail('NOT_FOUND', 'Campeonato no encontrado')
   }
   const player = findPlayerByEmail(deps, caller.email)
   const registration =

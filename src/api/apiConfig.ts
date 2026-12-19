@@ -3,6 +3,8 @@ import { createMockApiClient } from './mockApiClient'
 import { createMockDataset, createMockDebugDataset, mockLoginUsers } from './mockData'
 import type { MockLoginUser } from './mockData'
 import type { ApiClient } from '@shared/api/client'
+import type { Random } from '@shared/domain/random'
+import type { MockDataset } from './mockData'
 
 export type ApiConfig = {
   readonly mode: 'mock' | 'http'
@@ -34,9 +36,18 @@ export type CreateRuntimeInput = {
   readonly debug: boolean
   readonly getIdToken: () => string | null
   readonly now: () => Date
+  readonly mockDataset?: (debug: boolean) => MockDataset
+  readonly random?: Random
 }
 
-export const createApiRuntime = ({ config, debug, getIdToken, now }: CreateRuntimeInput): ApiRuntime => {
+export const createApiRuntime = ({
+  config,
+  debug,
+  getIdToken,
+  now,
+  mockDataset,
+  random,
+}: CreateRuntimeInput): ApiRuntime => {
   if (config.mode === 'http') {
     return {
       client: createHttpApiClient({
@@ -47,9 +58,10 @@ export const createApiRuntime = ({ config, debug, getIdToken, now }: CreateRunti
       login: { kind: 'google', clientId: config.googleClientId },
     }
   }
-  const dataset = debug ? createMockDebugDataset(now()) : createMockDataset(now())
+  const dataset =
+    mockDataset?.(debug) ?? (debug ? createMockDebugDataset(now()) : createMockDataset(now()))
   return {
-    client: createMockApiClient({ dataset, getIdToken, now }),
+    client: createMockApiClient({ dataset, getIdToken, now, random }),
     login: { kind: 'mock', users: mockLoginUsers(dataset) },
   }
 }

@@ -1,0 +1,1 @@
+export { StartChampionship } from './StartChampionship'

@@ -2,16 +2,21 @@ import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { ApiProvider } from '../api'
 import type { ApiConfig } from '../api'
+import type { MockDataset } from '../api/mockData'
+import type { Random } from '@shared/domain/random'
 import { DebugGuard, DebugProvider, useDebug } from '../modules/debug'
 import { SessionProvider, createTokenStore } from '../modules/identity'
-import { ClockContext } from '../ui'
-import type { Clock } from '../ui'
+import { ClockContext, SchedulerContext, browserScheduler } from '../ui'
+import type { Clock, Scheduler } from '../ui'
 
 export type AppEnvironment = {
   readonly config: ApiConfig
   readonly now: Clock
   readonly localStorage: Storage
   readonly sessionStorage: Storage
+  readonly scheduler?: Scheduler
+  readonly mockDataset?: (debug: boolean) => MockDataset
+  readonly random?: Random
 }
 
 type ScopeProps = {
@@ -28,6 +33,8 @@ const ApiScope = ({ environment, children }: ScopeProps) => {
       debug={debug}
       getIdToken={tokenStore.get}
       now={environment.now}
+      mockDataset={environment.mockDataset}
+      random={environment.random}
     >
       <SessionProvider tokenStore={tokenStore}>
         <DebugGuard />
@@ -39,8 +46,10 @@ const ApiScope = ({ environment, children }: ScopeProps) => {
 
 export const AppProviders = ({ environment, children }: ScopeProps) => (
   <ClockContext.Provider value={environment.now}>
-    <DebugProvider storage={environment.localStorage}>
-      <ApiScope environment={environment}>{children}</ApiScope>
-    </DebugProvider>
+    <SchedulerContext.Provider value={environment.scheduler ?? browserScheduler}>
+      <DebugProvider storage={environment.localStorage}>
+        <ApiScope environment={environment}>{children}</ApiScope>
+      </DebugProvider>
+    </SchedulerContext.Provider>
   </ClockContext.Provider>
 )
