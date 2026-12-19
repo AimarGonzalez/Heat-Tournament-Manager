@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { Alert, Button } from 'react-bootstrap'
+import { Alert, Button, Modal } from 'react-bootstrap'
 import { useNavigate } from 'react-router-dom'
 import type { PublicChampionship } from '@shared/api/contract'
 import { useApiQuery, useApiRuntime } from '../../api'
@@ -41,9 +41,11 @@ const RegistrationForm = ({ championship }: FormProps) => {
         ) : (
           <>
             {error !== null && <Alert variant="danger">{error}</Alert>}
-            <Button onClick={() => void confirm()} disabled={submitting}>
-              Confirmar inscripción
-            </Button>
+            <div className="d-flex justify-content-center">
+              <Button className="min-height-44" onClick={() => void confirm()} disabled={submitting}>
+                Confirmar inscripción
+              </Button>
+            </div>
           </>
         )
       }
@@ -53,6 +55,7 @@ const RegistrationForm = ({ championship }: FormProps) => {
 
 export const Registration = () => {
   const { client } = useApiRuntime()
+  const navigate = useNavigate()
   const { state } = useSession()
   const homeFetcher = useCallback(() => client.getHome(), [client])
   const home = useApiQuery(homeFetcher)
@@ -61,20 +64,26 @@ export const Registration = () => {
   const session = sessionOf(state)
 
   return (
-    <>
-      <h1>Inscripción</h1>
-      <QueryView query={home}>
-        {({ championship }) =>
-          championship === null ? (
-            <Alert variant="info">Todavía no hay un próximo campeonato.</Alert>
-          ) : (
-            <>
-              <ChampionshipSummary championship={championship} />
-              {session === null ? <LoginPrompt /> : <RegistrationForm championship={championship} />}
-            </>
-          )
-        }
-      </QueryView>
-    </>
+    <Modal show centered onHide={() => navigate('/')} aria-labelledby="registration-title">
+      <Modal.Header closeButton>
+        <Modal.Title id="registration-title" as="h1" className="h4">
+          Inscripción
+        </Modal.Title>
+      </Modal.Header>
+      <Modal.Body>
+        <QueryView query={home}>
+          {({ championship }) =>
+            championship === null ? (
+              <Alert variant="info">Todavía no hay un próximo campeonato.</Alert>
+            ) : (
+              <>
+                <ChampionshipSummary championship={championship} />
+                {session === null ? <LoginPrompt /> : <RegistrationForm championship={championship} />}
+              </>
+            )
+          }
+        </QueryView>
+      </Modal.Body>
+    </Modal>
   )
 }

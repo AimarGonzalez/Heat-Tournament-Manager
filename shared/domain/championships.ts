@@ -1,5 +1,8 @@
 import type { Championship, ChampionshipDate } from './types'
 
+export const MIN_RACE_COUNT = 1
+export const MAX_RACE_COUNT = 20
+
 const earliestUpcomingDate = (
   dates: readonly ChampionshipDate[],
   championshipId: string,

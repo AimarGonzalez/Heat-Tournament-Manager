@@ -9,6 +9,7 @@ import type { TableStore } from './store/table'
 export type Config = {
   readonly oauthClientId: string
   readonly environment: Environment
+  readonly openTestEnvironment?: boolean
 }
 
 export type Clock = () => Date

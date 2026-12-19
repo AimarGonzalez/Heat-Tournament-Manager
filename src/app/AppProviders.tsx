@@ -4,7 +4,7 @@ import { ApiProvider } from '../api'
 import type { ApiConfig } from '../api'
 import type { MockDataset } from '../api/mockData'
 import type { Random } from '@shared/domain/random'
-import { DebugGuard, DebugProvider, useDebug } from '../modules/debug'
+import { DebugGuard, DebugProvider, ScenarioProvider, useDebug } from '../modules/debug'
 import { ImageResizerContext, canvasResizer } from '../modules/profile'
 import type { ImageResizer } from '../modules/profile'
 import { SessionProvider, createTokenStore } from '../modules/identity'
@@ -52,7 +52,9 @@ export const AppProviders = ({ environment, children }: ScopeProps) => (
     <SchedulerContext.Provider value={environment.scheduler ?? browserScheduler}>
       <DebugProvider storage={environment.localStorage}>
         <ImageResizerContext.Provider value={environment.resizeImage ?? canvasResizer}>
-          <ApiScope environment={environment}>{children}</ApiScope>
+          <ScenarioProvider storage={environment.sessionStorage}>
+            <ApiScope environment={environment}>{children}</ApiScope>
+          </ScenarioProvider>
         </ImageResizerContext.Provider>
       </DebugProvider>
     </SchedulerContext.Provider>

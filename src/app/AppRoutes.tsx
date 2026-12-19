@@ -13,8 +13,8 @@ export const AppRoutes = () => (
   <Routes>
     <Route element={<Layout />}>
       <Route index element={<Home />} />
-      <Route path="inscripcion" element={<Registration />} />
-      <Route path="inscripcion/confirmada" element={<Confirmation />} />
+      <Route path="inscripcion" element={<><Home /><Registration /></>} />
+      <Route path="inscripcion/confirmada" element={<><Home /><Confirmation /></>} />
       <Route path="perfil" element={<Profile />} />
       <Route path="mesas" element={<Tables />} />
       <Route path="resultados" element={<Results />} />

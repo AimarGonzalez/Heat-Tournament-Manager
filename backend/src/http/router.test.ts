@@ -67,3 +67,21 @@ describe('router in the test environment', () => {
     expect(session).toMatchObject({ ok: true, data: { isAdmin: true, environment: 'test' } })
   })
 })
+
+describe('router in an open test environment (mock mode)', () => {
+  const open = () => {
+    const deps = buildDeps(defaultWorld, { environment: 'test' })
+    return handlerFor({ ...deps, config: { ...deps.config, openTestEnvironment: true } })
+  }
+
+  it('rejects anonymous getHome when the test environment is not open', () => {
+    const handle = handlerFor(buildDeps(defaultWorld, { environment: 'test' }))
+    expect(errorCodeOf(get(handle, 'getHome'))).toBe('UNAUTHENTICATED')
+  })
+
+  it('serves anonymous getHome and non-admin users', () => {
+    const handle = open()
+    expect(get(handle, 'getHome').ok).toBe(true)
+    expect(post(handle, 'getSession', 'token-p1').ok).toBe(true)
+  })
+})

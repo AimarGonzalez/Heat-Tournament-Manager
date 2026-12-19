@@ -10,6 +10,19 @@ describe('Registration', () => {
     expect(screen.queryByRole('button', { name: 'Confirmar inscripción' })).not.toBeInTheDocument()
   })
 
+  it('shows every date without circuits and a centered confirm button inside a modal', async () => {
+    const { user } = renderApp('/inscripcion')
+    await loginAs(user, 'Elena Sanz')
+
+    const dialog = await screen.findByRole('dialog', { name: 'Inscripción' })
+    const button = await screen.findByRole('button', { name: 'Confirmar inscripción' })
+
+    expect(dialog).toContainElement(button)
+    expect(button.parentElement).toHaveClass('justify-content-center')
+    expect(dialog.querySelectorAll('li').length).toBeGreaterThan(0)
+    expect(dialog.textContent).not.toMatch(/circuito|circuit/i)
+  })
+
   it('registers a logged player, shows the confirmation with the total and a pending payment', async () => {
     const { user } = renderApp('/inscripcion')
     await loginAs(user, 'Elena Sanz')
@@ -26,7 +39,7 @@ describe('Registration', () => {
     await user.click(await screen.findByRole('button', { name: 'Confirmar inscripción' }))
     await screen.findByText('Ya sois 4 inscritos')
 
-    await user.click(screen.getByRole('link', { name: 'Volver al inicio' }))
+    await user.click(screen.getByRole('button', { name: 'Cerrar' }))
 
     expect(await screen.findByRole('heading', { name: 'Inscritos (4)' })).toBeInTheDocument()
   })

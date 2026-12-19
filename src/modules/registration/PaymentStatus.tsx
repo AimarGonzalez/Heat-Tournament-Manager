@@ -11,7 +11,7 @@ export const PaymentStatus = ({ championshipId }: Props) => {
   if (query.status !== 'ready' || !query.data.registered) return null
   return (
     <p>
-      Tu inscripción:{' '}
+      Pago:{' '}
       <Badge bg={query.data.paid ? 'success' : 'warning'} text={query.data.paid ? undefined : 'dark'}>
         {query.data.paid ? 'Pagado' : 'Pendiente'}
       </Badge>

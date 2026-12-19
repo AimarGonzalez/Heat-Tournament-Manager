@@ -1,6 +1,7 @@
 export { SessionProvider } from './SessionProvider'
 export { useSession, sessionOf } from './sessionContext'
 export type { SessionState } from './sessionContext'
+export { WelcomeToast } from './WelcomeToast'
 export { LoginControl } from './LoginControl'
 export { createTokenStore } from './tokenStore'
 export type { TokenStore } from './tokenStore'

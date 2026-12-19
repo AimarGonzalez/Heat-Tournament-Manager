@@ -35,6 +35,12 @@ describe('startChampionship', () => {
     expect(deps.store.readAll(tableAssignmentsTable).map((r) => r.tableNumber)).toEqual([null, null])
   })
 
+  it('accepts the limits of 1 and 20 races', () => {
+    expect(errorCodeOf(start(buildDeps(), { championshipId: '2027-01', raceCount: 21 }))).toBe('INVALID_INPUT')
+    expect(dataOf<LiveResponse>(start(buildDeps(), { championshipId: '2027-01', raceCount: 20 })).live.raceCount).toBe(20)
+    expect(dataOf<LiveResponse>(start(buildDeps(), { championshipId: '2027-01', raceCount: 1 })).live.raceCount).toBe(1)
+  })
+
   it('refuses a championship that is not published', () => {
     ;(['draft', 'in_progress', 'closed'] as const).forEach((status) => {
       const deps = buildDeps({ ...defaultWorld, championships: [championship('2027-01', { status })] })
@@ -56,6 +62,8 @@ describe('startChampionship', () => {
     expect(errorCodeOf(start(deps, {}))).toBe('INVALID_INPUT')
     expect(errorCodeOf(start(deps, { championshipId: '2027-01', raceCount: 0 }))).toBe('INVALID_INPUT')
     expect(errorCodeOf(start(deps, { championshipId: '2027-01', raceCount: 1.5 }))).toBe('INVALID_INPUT')
+    expect(errorCodeOf(start(deps, { championshipId: '2027-01', raceCount: 21 }))).toBe('INVALID_INPUT')
+    expect(errorCodeOf(start(deps, { championshipId: '2027-01', raceCount: 1e9 }))).toBe('INVALID_INPUT')
     expect(errorCodeOf(start(deps, { championshipId: '2027-01', raceCount: '3' }))).toBe('INVALID_INPUT')
     expect(errorCodeOf(start(deps, { championshipId: 'zz', raceCount: 3 }))).toBe('NOT_FOUND')
   })

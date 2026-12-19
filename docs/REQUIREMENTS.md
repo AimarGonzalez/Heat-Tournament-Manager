@@ -140,15 +140,22 @@ Plataforma web para organizar campeonatos: inscripción de participantes, seguim
 
 ### 4.14 Página pública y bienvenida
 
-- **PUB-01.** La página de bienvenida es la del próximo campeonato, que es el de fecha futura más cercana.
+- **PUB-01.** La página de bienvenida (Home) representa la temporada actual y muestra el estado del **campeonato visible**: los campeonatos tienen un orden y solo uno está marcado como visible (PUB-10). *Sustituye* la regla anterior de "fecha futura más cercana".
 - **PUB-08.** Mientras hay un campeonato en juego, la bienvenida muestra ese campeonato con su clasificación y la información de la siguiente carrera: fecha, circuito y las cartas que tiene cada jugador.
-- **PUB-09.** Al cerrarse el campeonato, si existe un próximo campeonato con su información publicada, la bienvenida lo muestra (PUB-01). Si no, muestra el resultado final del último campeonato.
+- **PUB-09.** Cuando se han jugado todas las carreras del campeonato visible, la Home muestra su resultado final (podio y clasificación) hasta que el admin marque otro campeonato como visible.
 - **PUB-02.** Muestra la información del campeonato: nombre, fechas, horarios, localizaciones y circuitos.
 - **PUB-03.** Muestra una cuenta atrás hasta el inicio del campeonato.
-- **PUB-04.** Muestra la lista de gente apuntada, con nombre real y alias, sin estado de pago.
+- **PUB-04.** Muestra la lista de gente apuntada, con nombre real y alias, y una columna "Pagado": un admin ve el estado de todos; el resto solo ve el suyo. *Sustituye* la regla anterior "sin estado de pago".
 - **PUB-05.** Incluye un botón "Inscribirse" que lleva al formulario de inscripción.
 - **PUB-06.** La clasificación del campeonato se muestra en vivo mientras se juega.
 - **PUB-07.** Toda la información pública es accesible sin iniciar sesión.
+- **PUB-10.** Solo un campeonato puede estar marcado como visible a la vez; sin ninguno marcado, la Home está en "Sin campeonato".
+- **PUB-11.** Estados de la Home: Sin campeonato → Próximo campeonato → Próxima carrera → Día de carrera → (Próxima carrera → Día de carrera)* → Resultado del campeonato.
+- **PUB-12.** "Sin campeonato" muestra el mensaje "Estamos preparando el siguiente campeonato" y un QR del canal de WhatsApp (provisional, marcado "en construcción", hasta que exista el canal).
+- **PUB-13.** "Próximo campeonato" muestra nombre, fechas, lugares, cuenta atrás, circuitos, un mensaje motivacional/informativo con recordatorio de la mecánica y la lista de inscritos (PUB-04).
+- **PUB-14.** "Próxima carrera" muestra fecha, lugar, cuenta atrás y circuito.
+- **PUB-15.** "Día de carrera" muestra el circuito, las mesas y el banquillo, y desde cada jugador se accede a sus cartas de mejora y de patrocinador.
+- **PUB-16.** Las acciones de la Home (iniciar campeonato, iniciar carrera, repartir mesas, sortear posiciones, enviar resultado) viven en una barra inferior siempre visible; la acción principal de la página (en "Próximo campeonato", "Inscribirse") es la primera. Si convive con el panel de desarrollador, las opciones de debug quedan por debajo. Las acciones solo de admin no se muestran a quien no lo es (la barra admite mostrarlas con un símbolo de prohibido y un aviso, pero la Home no lo usa).
 
 ### 4.15 Administración
 
@@ -158,12 +165,13 @@ Plataforma web para organizar campeonatos: inscripción de participantes, seguim
 ### 4.16 Aspecto visual
 
 - **VIS-01.** El aspecto visual se inspira en el proyecto anterior (`Heat-GP-Bertran`).
+- **VIS-02.** La aplicación es *mobile first*: todo es responsivo, pero se diseña y prioriza la usabilidad desde un teléfono (≈375 px de ancho): sin *scroll* horizontal, zonas táctiles de al menos 44 px, acciones principales al alcance del pulgar y respeto de las zonas seguras del dispositivo. Pantallas más grandes amplían el diseño, no lo cambian.
 
 ### 4.17 Modo debug
 
 - **DBG-01.** Existe una vista de debug para simular campeonatos ficticios con jugadores ficticios.
 - **DBG-02.** El modo debug usa una base de datos de pruebas separada de la real, y nunca modifica datos reales.
-- **DBG-03.** Solo los admins acceden al modo debug.
+- **DBG-03.** Con la API real solo los admins acceden al modo debug. En modo *mock* el interruptor está siempre disponible, con o sin sesión.
 
 ## 5. Decisiones de producto abiertas
 

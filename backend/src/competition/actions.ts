@@ -1,4 +1,5 @@
 import { fail, ok, type GetHomeResponse } from '@shared/api/contract'
+import { MAX_RACE_COUNT, MIN_RACE_COUNT } from '@shared/domain/championships'
 import { logChange } from '../audit/service'
 import { cached, PUBLIC_CACHE_TTL_SECONDS } from '../cache/cache'
 import type { Deps } from '../deps'
@@ -63,8 +64,8 @@ export const startChampionship = asSession<'startChampionship'>(
     const raceCount = readInteger(payload, 'raceCount')
     if (championshipId === null)
       return fail('INVALID_INPUT', 'Falta el campeonato')
-    if (raceCount === null || raceCount < 1) {
-      return fail('INVALID_INPUT', 'El número de carreras debe ser al menos 1')
+    if (raceCount === null || raceCount < MIN_RACE_COUNT || raceCount > MAX_RACE_COUNT) {
+      return fail('INVALID_INPUT', `El número de carreras debe estar entre ${MIN_RACE_COUNT} y ${MAX_RACE_COUNT}`)
     }
     const championship = findChampionship(deps, championshipId)
     if (championship === null)

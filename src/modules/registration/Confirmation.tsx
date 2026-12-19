@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
-import { Alert } from 'react-bootstrap'
-import { Link, useLocation } from 'react-router-dom'
+import { Alert, Button, Modal } from 'react-bootstrap'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useApiQuery, useApiRuntime } from '../../api'
 import { QueryView } from '../../ui'
 import { PaymentStatus } from './PaymentStatus'
@@ -12,6 +12,8 @@ const CountMessage = ({ count }: { readonly count: number }) => (
 )
 
 export const Confirmation = () => {
+  const navigate = useNavigate()
+  const close = () => navigate('/')
   const state = useLocation().state as LocationState
   const stateCount = state?.registeredCount
   const { client } = useApiRuntime()
@@ -19,18 +21,29 @@ export const Confirmation = () => {
   const query = useApiQuery(fetcher)
 
   return (
-    <>
-      <Alert variant="success">¡Inscripción confirmada!</Alert>
-      {stateCount !== undefined && <CountMessage count={stateCount} />}
-      <QueryView query={query}>
-        {({ championship, registeredPlayers }) => (
-          <>
-            {stateCount === undefined && <CountMessage count={registeredPlayers.length} />}
-            {championship !== null && <PaymentStatus championshipId={championship.championshipId} />}
-          </>
-        )}
-      </QueryView>
-      <Link to="/">Volver al inicio</Link>
-    </>
+    <Modal show centered onHide={close} aria-labelledby="confirmation-title">
+      <Modal.Header closeButton>
+        <Modal.Title id="confirmation-title" as="h1" className="h4">
+          Inscripción
+        </Modal.Title>
+      </Modal.Header>
+      <Modal.Body>
+        <Alert variant="success">¡Inscripción confirmada!</Alert>
+        {stateCount !== undefined && <CountMessage count={stateCount} />}
+        <QueryView query={query}>
+          {({ championship, registeredPlayers }) => (
+            <>
+              {stateCount === undefined && <CountMessage count={registeredPlayers.length} />}
+              {championship !== null && <PaymentStatus championshipId={championship.championshipId} />}
+            </>
+          )}
+        </QueryView>
+        <div className="d-flex justify-content-center">
+          <Button className="min-height-44" onClick={close}>
+            Cerrar
+          </Button>
+        </div>
+      </Modal.Body>
+    </Modal>
   )
 }

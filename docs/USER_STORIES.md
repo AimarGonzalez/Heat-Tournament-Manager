@@ -346,7 +346,7 @@ Requisitos: TEM-01, TEM-02.
 
 Como admin quiero definir cuántas carreras tiene un campeonato e iniciarlo cuando decida.
 
-- El admin fija el número de carreras del campeonato.
+- El admin fija el número de carreras del campeonato, de 1 a 20 carreras.
 - Botón "Iniciar campeonato" (solo admin); solo puede haber uno activo a la vez.
 - Al iniciar, todos los inscritos están en el banquillo.
 
@@ -549,3 +549,180 @@ Tomar como modelo el README de [Heat-GP-Bertran](https://github.com/AimarGonzale
 - Mismo idioma que el README actual (castellano).
 
 Depende de: US-31 (el *badge* y la sección de licencia).
+
+---
+
+## R6. Herramientas de desarrollo
+
+### US-33. Panel de desarrollador para explorar los estados de la vista · *Should* · Estado: hecha
+
+Como desarrollador quiero un panel inferior que me deje forzar el estado de la vista actual para revisar todas las variantes sin preparar datos.
+
+Plan:
+- Módulo `src/modules/debug`: `DevPanel`, un *overlay* fijo en la parte inferior (`position: fixed`, sobre el contenido, colapsable), visible solo con el modo debug activo (que ya exige sesión).
+- El panel muestra el selector de escenarios de la ruta actual. Hoy solo la Home tiene: **Real (API)**, **Sin campeonato**, **Próximo campeonato**, **En curso**, **Terminado**. En el resto de rutas indica "Sin escenarios en esta vista".
+- Un contexto `ScenarioContext` guarda el escenario elegido (`null` = Real). `HomeProvider` lo consulta: si hay escenario, `query` devuelve `{ status: 'ready', data }` con una `GetHomeResponse` de fixture; si no, usa la API como hasta ahora.
+- Los fixtures de escenario son funciones puras `(now: Date) => GetHomeResponse`, construidas con los datos del mock (`createMockDataset` / `createMockDebugDataset`); no tocan la API ni el *backend*.
+- El escenario elegido persiste en `sessionStorage` y se descarta al desactivar el debug.
+- Con un escenario activo se ve un aviso "Escenario simulado: <nombre>" en el panel; el resto de la app (login, navegación) funciona igual.
+- Pensado para añadir escenarios nuevos con solo registrar un fixture (los estados "Próxima carrera" y "Día de carrera" llegarán con sus historias).
+
+- *Mobile first* (375 px primero): el panel arranca colapsado (barra compacta) en pantallas pequeñas; botones y selector con al menos 44 px de alto; selector a ancho completo, usable con una mano; sin scroll horizontal; respeta `env(safe-area-inset-bottom)`; el `body` reserva `padding-bottom` igual al alto del panel para no tapar contenido.
+
+Tests: cada fixture produce la variante esperada de la Home (`live`, `championship`, `lastFinished` según el escenario); elegir un escenario cambia lo que renderiza la Home; "Real" vuelve a la API; el panel no se renderiza sin debug.
+
+### US-44. Entrada en modo mock, aviso de bienvenida y panel de desarrollador táctil · *Should* · Estado: hecha
+
+Como desarrollador quiero que entrar como un usuario de prueba funcione siempre, que me dé una confirmación clara y que el panel de desarrollador se maneje con el pulgar.
+
+Fallos a reproducir y corregir (con test de regresión cada uno), en modo *mock* con el modo debug activado:
+- Entrar como "Tester Uno" no hace nada: sigue "Debes iniciar sesión".
+- Entrar como "Ana Admin" muestra "Debes ser administrador para…" hasta que la página recupera el foco; después aparece "Campeonato de PRUEBAS".
+- Causa probable: al cambiar el modo debug se recrea el cliente/dataset mock y la sesión o el selector quedan con datos del dataset anterior. Hay que encontrar la causa real y arreglarla, no solo ocultar el síntoma.
+
+Entrada y aviso de bienvenida:
+- Al elegir un usuario en "Entrar como…" el menú de navegación se cierra solo y el selector vuelve a "Entrar como…".
+- Aparece un *toast* pegado a la barra superior con "Bienvenida {nombre de pila}" (el nombre de pila de `displayName`) que desaparece solo con una animación hacia arriba. Se muestra también con Google real.
+- El *toast* no tapa los controles de la barra y cumple VIS-02.
+
+Panel de desarrollador:
+- Sin título "Panel de desarrollador", sin botón "Mostrar/Ocultar" y sin el aviso "Escenario simulado".
+- Se despliega arrastrando hacia arriba un asa (icono de panel desplegable); también se abre y cierra con un toque y con teclado. Cerrado solo se ve el asa.
+- Abierto ocupa la décima parte de la altura de la pantalla (`10vh`, con un mínimo para que quepan el asa y los controles).
+- Dentro: el desplegable de escenarios con un botón con flecha "anterior" a su izquierda y "siguiente" a su derecha para pasar de un escenario a otro; las flechas se desactivan en los extremos. "Sin escenarios en esta vista" se mantiene.
+- Zonas táctiles de 44 px o más, zona segura del dispositivo y sin tapar contenido (el espacio inferior de la página sigue al alto del panel).
+
+Tests: regresión de los dos fallos; el menú se cierra y aparece el *toast* con el nombre de pila al entrar; las flechas cambian de escenario y se desactivan en los extremos; el panel arranca cerrado y se abre con un toque y con teclado; ya no existen el texto "Panel de desarrollador" ni "Escenario simulado".
+
+Requisitos: VIS-02, DBG-01 … DBG-03. Depende de: US-33.
+
+---
+
+## R7. La Home como temporada en curso
+
+La Home muestra el estado del **campeonato visible**. Todas las historias de esta *release* cumplen VIS-02 (*mobile first*) y llevan su escenario en el panel de desarrollador (US-33).
+
+Flujo de estados: Sin campeonato → Próximo campeonato → Próxima carrera → Día de carrera → (Próxima carrera → Día de carrera)* hasta jugar todas las carreras → Resultado del campeonato.
+
+### US-34. Campeonato visible · *Must* · Estado: pendiente
+
+Como admin quiero marcar qué campeonato es el visible para que la Home muestre siempre el correcto.
+
+- Los campeonatos tienen un orden.
+- Solo uno puede estar marcado como visible; marcar otro desmarca el anterior.
+- Si ninguno está marcado, la Home está en "Sin campeonato".
+- Se gestiona desde el *spreadsheet* y la administración web, con el mismo permiso que el resto de la gestión de campeonatos.
+
+Requisitos: PUB-01, PUB-10, VIS-02. Depende de: US-09.
+
+### US-35. Estado de la Home derivado del campeonato visible · *Must* · Estado: pendiente
+
+Como visitante quiero que la Home muestre en qué punto está la temporada sin tener que buscarlo.
+
+- El estado se calcula con una función pura en `shared/domain` a partir del campeonato visible, sus carreras y la fecha actual; no se guarda.
+- Estados: `none`, `upcomingChampionship`, `upcomingRace`, `raceDay`, `result`.
+- Transiciones: el admin inicia el campeonato (`upcomingChampionship` → `upcomingRace`); el admin inicia una carrera (`upcomingRace` → `raceDay`); al cerrar una carrera se pasa a `upcomingRace`, o a `result` si ya se jugaron todas.
+- La respuesta de `getHome` incluye el estado y los datos de ese estado, sin filtrar datos privados.
+- El panel de desarrollador (US-33) tiene un escenario por estado.
+
+Requisitos: PUB-11, CAMP-05, CAMP-06, VIS-02. Depende de: US-34. Sustituye las tres variantes actuales de la Home.
+
+### US-36. Home: sin campeonato · *Must* · Estado: pendiente
+
+Como visitante quiero saber que se está preparando el siguiente campeonato y cómo seguir en contacto.
+
+- Mensaje: "Estamos preparando el siguiente campeonato. Mientras esperas puedes pasarte a saludar a nuestro canal de WhatsApp".
+- Un código QR claramente marcado como "en construcción" (imagen provisional) hasta que exista el canal real; el enlace del canal será una configuración.
+- El QR se ve entero y escaneable en un móvil sin *scroll* horizontal.
+
+Requisitos: PUB-12, VIS-02. Depende de: US-35.
+
+### US-37. Home: próximo campeonato · *Must* · Estado: pendiente
+
+Como visitante quiero ver cuándo y dónde es el próximo campeonato y quién va.
+
+- Nombre, fechas, lugares y cuenta atrás.
+- Circuitos del campeonato.
+- Mensaje motivacional/informativo y recordatorio de la mecánica (texto editable desde la configuración).
+- Lista de inscritos con columna "Pagado": un admin ve el estado de todos; el resto solo ve el suyo.
+- Botón "Inscribirse" (US-07).
+- Botón "Iniciar campeonato" en la barra de acciones inferior (US-39).
+
+Requisitos: PUB-13, PUB-04, PUB-05, PAG-02, VIS-02. Depende de: US-35, US-39.
+
+### US-38. Home: próxima carrera · *Must* · Estado: pendiente
+
+Como participante quiero saber cuándo y dónde es la siguiente carrera.
+
+- Fecha, lugar, cuenta atrás y circuito.
+- Botón "Iniciar carrera" en la barra de acciones inferior (US-39).
+
+Requisitos: PUB-14, VIS-02. Depende de: US-35, US-39.
+
+### US-39. Barra de acciones inferior con permisos visibles · *Must* · Estado: en curso (segundo paso: "Iniciar campeonato")
+
+Como admin quiero que las acciones principales estén siempre a mano, y como participante quiero entender por qué no puedo usarlas.
+
+- Barra fija abajo (*overlay*), por encima del contenido y sin taparlo, por debajo de la capa de modales y del panel de desarrollador, con zona segura del dispositivo.
+- Muestra las acciones del estado actual: "Iniciar campeonato", "Iniciar carrera", y en el día de carrera las de US-40 y US-41.
+- Si la acción es solo para admin y el usuario no lo es, el botón sigue visible con un símbolo de prohibido encima; al pulsarlo aparece "Solo un administrador puede realizar esta acción" y no se llama a la API.
+- La API sigue validando el permiso; la barra no es la protección.
+- Zonas táctiles de 44 px o más.
+- La acción principal de la página es siempre la primera y destacada: en "Próximo campeonato" es "Inscribirse" (sale de la página y pasa a la barra, visible para todos, con sesión o sin ella).
+- Orden vertical en pantalla cuando conviven: contenido, barra de acciones de la página y, en el borde inferior, el panel de desarrollador (US-33/US-44). Las opciones de debug quedan siempre por debajo y nunca tapan la barra de acciones.
+- La barra es un componente de `src/ui` que cada vista rellena con sus acciones; no conoce ninguna vista.
+- Segundo paso: "Iniciar campeonato" pasa a la barra como segunda acción de "Próximo campeonato" (solo cuando el campeonato está `published`), solo para admin: un visitante o jugador normal no la ve y la barra le muestra solo "Inscribirse". Al pulsarlo como admin se abre una ventana (modal) que pide el número de carreras (por defecto 3, de 1 a 20) con "Iniciar" y "Cancelar", y avisa del error si la API lo rechaza. El formulario suelto del cuerpo de la página desaparece.
+
+Requisitos: PUB-05, PUB-16, ADM-01, VIS-02. Depende de: US-35. Absorbe el botón "Iniciar campeonato" de US-11.
+
+### US-40. Home: día de carrera · *Must* · Estado: pendiente
+
+Como participante quiero ver en la Home quién juega en cada mesa el día de la carrera.
+
+- Circuito de la carrera.
+- Mesas y banquillo de participantes.
+- Acciones de admin en la barra inferior: "Asignar aleatoriamente", "Asignar por categorías" y "Vaciar mesas" (US-14).
+- Las mesas se ordenan en una columna en móvil y en rejilla en pantallas grandes.
+- Mover jugadores a mano sigue como US-15.
+
+Requisitos: PUB-15, MES-03 … MES-07, VIS-02. Depende de: US-35, US-39, US-14, US-15. Reutiliza `modules/tables`.
+
+### US-41. Seleccionar una mesa · *Must* · Estado: pendiente
+
+Como admin quiero seleccionar una mesa y que la barra inferior me ofrezca lo que puedo hacer con ella.
+
+- Al seleccionar una mesa, la barra cambia a: "Sortear posiciones" y "Enviar resultado" (US-16).
+- Al deseleccionarla o seleccionar otra, la barra vuelve o se actualiza.
+- La mesa seleccionada se distingue visualmente y se puede cambiar con un toque.
+
+Requisitos: PUB-16, RES-01, VIS-02. Depende de: US-40, US-16.
+
+### US-42. Cartas de cada jugador desde la mesa · *Must* · Estado: pendiente
+
+Como participante quiero ver y editar las cartas de cada jugador desde su fila en la mesa.
+
+- Cada jugador tiene 2 iconos: cartas de mejora y cartas de patrocinador.
+- Cada icono abre un visor con una lista de cartas en *scroll* vertical, hasta 2 cartas por fila.
+- Al seleccionar una carta aparece la opción de eliminarla.
+- Al final de la lista, un botón "Añadir cartas" abre el catálogo.
+- Se respetan los límites de US-19 (hasta 3 de mejora) y los permisos de edición.
+- El visor a pantalla completa en móvil, con cierre accesible con el pulgar.
+
+Requisitos: PUB-15, CRT-01 … CRT-04, VIS-02. Depende de: US-40, US-19.
+
+### US-43. Home: resultado del campeonato · *Must* · Estado: pendiente
+
+Como visitante quiero ver cómo terminó el campeonato cuando se han jugado todas las carreras.
+
+- Podio y clasificación final (hoy `FinishedChampionshipView`).
+- Se muestra mientras ese campeonato siga siendo el visible; al marcar otro, la Home cambia.
+- Tabla de clasificación legible en 375 px sin *scroll* horizontal.
+
+Requisitos: PUB-09, PUB-06, VIS-02. Depende de: US-35. Ver US-25.
+
+### Decisiones abiertas de R7
+
+- ¿"Visible" es una columna nueva en `Championships` o un valor de configuración?
+- ¿"Día de carrera" empieza solo con el botón del admin, o también por fecha?
+- Número y orden de carreras: ¿salen de US-11 tal cual?
+- Texto motivacional y recordatorio de mecánica: ¿en `Config` o fijo en el código?

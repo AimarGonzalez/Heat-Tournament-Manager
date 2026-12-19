@@ -6,8 +6,12 @@ export type SessionState =
   | { readonly status: 'anonymous'; readonly rejection: ErrorCode | null }
   | { readonly status: 'authenticated'; readonly session: GetSessionResponse }
 
+export type Welcome = { readonly id: number; readonly name: string }
+
 export type SessionContextValue = {
   readonly state: SessionState
+  readonly welcome: Welcome | null
+  readonly dismissWelcome: () => void
   readonly login: (idToken: string) => void
   readonly logout: () => void
   readonly applyPlayer: (player: PrivatePlayer) => void

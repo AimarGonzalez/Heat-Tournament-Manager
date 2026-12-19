@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import { loginAs, renderApp, testEnvironment } from '../../testing/renderApp'
 import type { ImageResizer } from './resizeImage'
 
@@ -18,9 +18,12 @@ describe('Profile', () => {
     const { user } = renderApp('/perfil')
     await loginAs(user, 'Bruno Pérez')
 
-    expect(await screen.findByText('Bruno Pérez')).toBeInTheDocument()
-    expect(screen.getByText('bruno.pérez@example.com')).toBeInTheDocument()
-    expect(screen.queryByText(/carla/i)).not.toBeInTheDocument()
+    const heading = await screen.findByRole('heading', { level: 1 })
+    const page = within(heading.parentElement as HTMLElement)
+
+    expect(page.getByText('Bruno Pérez')).toBeInTheDocument()
+    expect(page.getByText('bruno.pérez@example.com')).toBeInTheDocument()
+    expect(page.queryByText(/carla/i)).not.toBeInTheDocument()
   })
 
   it('saves a new alias and uses it across the app', async () => {

@@ -64,8 +64,11 @@ const authenticate = (
   return { caller: identity === null ? null : resolveCaller(deps, identity) }
 }
 
+const adminOnlyEnvironment = (deps: Deps): boolean =>
+  deps.config.environment === 'test' && deps.config.openTestEnvironment !== true
+
 const requiresIdentity = (deps: Deps, action: ActionName): boolean =>
-  ACTION_ACCESS[action] !== 'public' || (deps.config.environment === 'test' && action !== 'ping')
+  ACTION_ACCESS[action] !== 'public' || (adminOnlyEnvironment(deps) && action !== 'ping')
 
 const route = (deps: Deps, request: RouteRequest): ApiResponse<unknown> => {
   const { action } = request
@@ -74,7 +77,7 @@ const route = (deps: Deps, request: RouteRequest): ApiResponse<unknown> => {
   const { caller } = authenticate(deps, idToken)
   if (requiresIdentity(deps, action)) {
     if (caller === null) return fail('UNAUTHENTICATED', 'Debes iniciar sesión')
-    if (deps.config.environment === 'test' && !caller.isAdmin) {
+    if (adminOnlyEnvironment(deps) && !caller.isAdmin) {
       return fail('FORBIDDEN', 'Solo los administradores pueden usar el entorno de pruebas')
     }
   }

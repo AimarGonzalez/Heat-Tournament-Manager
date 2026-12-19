@@ -78,7 +78,7 @@ export const createMockDeps = ({ dataset, now, random }: MockDepsInput): Deps =>
     tokenVerifier: mockTokenVerifier(store),
     cache: createMemoryCache(() => now().getTime()),
     avatarStore: createMemoryAvatarStore(),
-    config: { environment: dataset.environment, oauthClientId: 'mock' },
+    config: { environment: dataset.environment, oauthClientId: 'mock', openTestEnvironment: true },
     logError: (error) => console.error(error),
   }
 }

@@ -128,12 +128,12 @@ describe('mock api client (runs the backend router)', () => {
     expect(other).toMatchObject({ ok: false, error: { code: 'FORBIDDEN' } })
   })
 
-  it('requires an admin for every action in the test environment', async () => {
+  it('serves the test dataset to anyone, with or without a session, in mock mode', async () => {
     const dataset = createMockDebugDataset(now())
 
-    expect(await clientFor(null, dataset).getHome()).toMatchObject({ ok: false, error: { code: 'UNAUTHENTICATED' } })
-    expect(await clientFor('mock:P0901', dataset).getHome()).toMatchObject({ ok: false, error: { code: 'FORBIDDEN' } })
-    expect((await clientFor('mock:P0001', dataset).getHome()).ok).toBe(true)
+    expect((await clientFor(null, dataset).getHome()).ok).toBe(true)
+    expect((await clientFor('mock:P0901', dataset).getHome()).ok).toBe(true)
+    expect((await clientFor('mock:P0901', dataset).getSession()).ok).toBe(true)
   })
 
   it('generates a debug championship only in the test environment', async () => {

@@ -32,3 +32,129 @@ body {
     padding: 2px;
   }
 }
+
+/* Below Bootstrap modals (1055) and offcanvas (1045) */
+.bottom-stack {
+  z-index: 1040;
+}
+
+.bottom-stack > :last-child {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.action-bar-slot {
+  background: var(--bs-body-bg);
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  box-shadow: 0 -0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+}
+
+.action-bar-slot:empty {
+  display: none;
+}
+
+.action-bar-buttons {
+  padding-bottom: 0.5rem;
+}
+
+.action-bar-button {
+  min-height: 44px;
+  flex: 1 1 8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-bar-button:first-child {
+  flex-grow: 2;
+  font-weight: 600;
+}
+
+.dev-panel-open {
+  display: flex;
+  flex-direction: column;
+  height: 10vh;
+  height: 10dvh;
+  min-height: calc(44px + 44px + 1rem + env(safe-area-inset-bottom));
+}
+
+.dev-panel-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.25rem;
+  touch-action: none;
+  cursor: grab;
+}
+
+.dev-panel-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+.dev-panel-touch {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.navbar-wrapper {
+  position: relative;
+}
+
+/* Below the dev panel (1040), above sticky content */
+.welcome-toast-area {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1035;
+  overflow: hidden;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+}
+
+.welcome-toast {
+  padding: 0.5rem 1.25rem;
+  border-radius: 0 0 0.5rem 0.5rem;
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.25);
+  animation: welcome-toast-in 0.25s ease-out both;
+}
+
+.welcome-toast-leaving {
+  animation: welcome-toast-out 0.3s ease-in forwards;
+}
+
+@keyframes welcome-toast-in {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes welcome-toast-out {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-toast,
+  .welcome-toast-leaving {
+    animation-duration: 0.01ms;
+  }
+}
+
+.min-height-44 {
+  min-height: 44px;
+}

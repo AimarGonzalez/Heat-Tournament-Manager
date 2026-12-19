@@ -41,17 +41,54 @@ describe('Home', () => {
     expect(screen.queryByText(/@example\.com/)).not.toBeInTheDocument()
   })
 
-  it('offers the registration button', async () => {
+  it('offers the registration button as the primary action of the bottom bar, to a visitor', async () => {
     renderApp('/', upcoming())
 
-    expect(await screen.findByRole('link', { name: 'Inscribirse' })).toHaveAttribute('href', '/inscripcion')
+    const link = await screen.findByRole('link', { name: 'Inscribirse' })
+    expect(link).toHaveAttribute('href', '/inscripcion')
+    expect(link).toHaveClass('btn-primary')
+    expect(within(screen.getByRole('navigation', { name: 'Acciones' })).getByRole('link', { name: 'Inscribirse' })).toBe(link)
+    expect(screen.getByRole('region', { name: 'Próximo campeonato' })).not.toContainElement(link)
+  })
+
+  it('opens the registration as a modal over the home', async () => {
+    const { user } = renderApp('/', upcoming())
+
+    await user.click(await screen.findByRole('link', { name: 'Inscribirse' }))
+
+    expect(await screen.findByRole('dialog', { name: 'Inscripción' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Próximo campeonato' })).toBeInTheDocument()
+  })
+
+  it('offers the registration button to a logged player who is not registered', async () => {
+    const { user } = renderApp('/', upcoming())
+    await loginAs(user, 'Elena Sanz')
+
+    expect(await screen.findByRole('link', { name: 'Inscribirse' })).toBeInTheDocument()
+    expect(screen.queryByText(/Pago pendiente/)).not.toBeInTheDocument()
+  })
+
+  it('replaces the registration button with the pending payment and its price once registered', async () => {
+    const { user } = renderApp('/', upcoming())
+    await loginAs(user, 'Elena Sanz')
+    await user.click(await screen.findByRole('link', { name: 'Inscribirse' }))
+    await user.click(await screen.findByRole('button', { name: 'Confirmar inscripción' }))
+    await user.click(await screen.findByRole('button', { name: 'Cerrar' }))
+
+    expect(await screen.findByText('Pago pendiente · 2 €')).toHaveClass('bg-warning')
+    const bar = within(screen.getByRole('navigation', { name: 'Acciones' }))
+    expect(bar.getByText('(info actualizada cada 48h)')).toBeInTheDocument()
+    expect(bar.queryByRole('link', { name: 'Inscribirse' })).not.toBeInTheDocument()
   })
 
   it('shows the own payment status to a logged registered player', async () => {
     const { user } = renderApp('/', upcoming())
     await loginAs(user, 'Bruno Pérez')
 
-    expect(await screen.findByText('Pagado')).toBeInTheDocument()
+    const bar = within(await screen.findByRole('navigation', { name: 'Acciones' }))
+
+    expect(await bar.findByText('Pagado')).toBeInTheDocument()
+    expect(bar.queryByRole('link', { name: 'Inscribirse' })).not.toBeInTheDocument()
   })
 
   describe('while a championship is in progress', () => {
@@ -73,6 +110,7 @@ describe('Home', () => {
     renderApp('/', testEnvironment({ config: { mode: 'http', apiUrl: 'https://api.test', apiUrlTest: '', googleClientId: 'cid' } }))
 
     expect(await screen.findByText('Todavía no hay un próximo campeonato.')).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Inscribirse' })).not.toBeInTheDocument()
     vi.unstubAllGlobals()
   })
 
