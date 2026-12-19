@@ -97,7 +97,7 @@ En `backend/src/`, con tests sobre `TableStore` en memoria. Cubre la parte de se
 - `privacy/`: proyecciones públicas y privadas; test que comprueba que ninguna respuesta pública lleva `email` ni `paid`.
 - Caché pública de 60 s invalidada al escribir; modo `test` exige admin en todo (ARCHITECTURE §5).
 
-### T-05. Frontend R1 · Estado: en curso
+### T-05. Frontend R1 · Estado: hecha
 
 En `src/`. Cubre la parte de vista de US-01 a US-08.
 

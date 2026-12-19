@@ -1,0 +1,16 @@
+import { Route, Routes } from 'react-router-dom'
+import { Home } from '../modules/home'
+import { Profile } from '../modules/profile'
+import { Confirmation, Registration } from '../modules/registration'
+import { Layout } from './Layout'
+
+export const AppRoutes = () => (
+  <Routes>
+    <Route element={<Layout />}>
+      <Route index element={<Home />} />
+      <Route path="inscripcion" element={<Registration />} />
+      <Route path="inscripcion/confirmada" element={<Confirmation />} />
+      <Route path="perfil" element={<Profile />} />
+    </Route>
+  </Routes>
+)

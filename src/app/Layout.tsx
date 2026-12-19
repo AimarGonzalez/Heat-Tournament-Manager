@@ -1,18 +1,14 @@
-import { Container, Navbar } from 'react-bootstrap'
+import { Container } from 'react-bootstrap'
 import { Outlet } from 'react-router-dom'
 import background from '../assets/background/background-track.jpg'
+import { DebugBanner } from '../modules/debug'
+import { Navigation } from './Navigation'
 
 export const Layout = () => (
   <div style={{ backgroundImage: `url(${background})` }} className="app-shell">
-    <Navbar bg="dark" variant="dark" className="mb-3">
-      <Container>
-        <Navbar.Brand>
-          <img src={`${import.meta.env.BASE_URL}heat-icon-100.png`} alt="" width={28} height={28} className="me-2" />
-          HEAT Tournament Manager
-        </Navbar.Brand>
-      </Container>
-    </Navbar>
-    <Container>
+    <DebugBanner />
+    <Navigation />
+    <Container className="bg-white bg-opacity-75 rounded p-3">
       <Outlet />
     </Container>
   </div>

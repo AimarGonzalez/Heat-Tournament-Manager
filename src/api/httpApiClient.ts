@@ -1,0 +1,61 @@
+import { ACTION_ACCESS, fail } from '@shared/api/contract'
+import type { ActionName, ApiActions, ApiResponse } from '@shared/api/contract'
+import type { ApiClient } from '@shared/api/client'
+
+export type FetchFn = (input: string, init?: RequestInit) => Promise<Response>
+
+export type HttpApiClientOptions = {
+  readonly baseUrl: string
+  readonly getIdToken: () => string | null
+  readonly forcePost: boolean
+  readonly fetchFn?: FetchFn
+}
+
+const internalError = (): ApiResponse<never> => fail('INTERNAL', 'No se pudo conectar con el servidor.')
+
+const readEnvelope = async <T>(response: Response): Promise<ApiResponse<T>> => {
+  try {
+    return (await response.json()) as ApiResponse<T>
+  } catch {
+    return internalError()
+  }
+}
+
+export const createHttpApiClient = ({
+  baseUrl,
+  getIdToken,
+  forcePost,
+  fetchFn = (input, init) => fetch(input, init),
+}: HttpApiClientOptions): ApiClient => {
+  const call = async <A extends ActionName>(
+    action: A,
+    payload: ApiActions[A]['request'],
+  ): Promise<ApiResponse<ApiActions[A]['response']>> => {
+    const idToken = getIdToken()
+    const needsSession = ACTION_ACCESS[action] === 'session'
+    if (needsSession && idToken === null) return fail('UNAUTHENTICATED', 'Inicia sesión para continuar.')
+
+    try {
+      const response =
+        forcePost || needsSession
+          ? await fetchFn(baseUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain' },
+              body: JSON.stringify({ action, idToken: idToken ?? undefined, payload }),
+            })
+          : await fetchFn(`${baseUrl}?action=${encodeURIComponent(action)}`)
+      return await readEnvelope<ApiActions[A]['response']>(response)
+    } catch {
+      return internalError()
+    }
+  }
+
+  return {
+    ping: () => call('ping', {}),
+    getHome: () => call('getHome', {}),
+    getSession: () => call('getSession', {}),
+    updateProfile: (request) => call('updateProfile', request),
+    register: (request) => call('register', request),
+    getMyRegistration: (request) => call('getMyRegistration', request),
+  }
+}

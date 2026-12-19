@@ -1,13 +1,19 @@
-import { HashRouter, Route, Routes } from 'react-router-dom'
-import { Home } from './Home'
-import { Layout } from './Layout'
+import { useState } from 'react'
+import { HashRouter } from 'react-router-dom'
+import { AppProviders } from './AppProviders'
+import type { AppEnvironment } from './AppProviders'
+import { AppRoutes } from './AppRoutes'
+import { browserEnvironment } from './environment'
 
-export const App = () => (
-  <HashRouter>
-    <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<Home />} />
-      </Route>
-    </Routes>
-  </HashRouter>
-)
+type Props = { readonly environment?: AppEnvironment }
+
+export const App = ({ environment }: Props) => {
+  const [resolved] = useState(() => environment ?? browserEnvironment())
+  return (
+    <AppProviders environment={resolved}>
+      <HashRouter>
+        <AppRoutes />
+      </HashRouter>
+    </AppProviders>
+  )
+}
