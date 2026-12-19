@@ -108,7 +108,7 @@ En `src/`. Cubre la parte de vista de US-01 a US-08.
 - `modules/profile/`: "Editar mi perfil" con alias (US-04).
 - `modules/debug/`: interruptor de modo debug visible solo para admins, que cambia a la API de pruebas, y aviso permanente mientras está activo (US-01).
 
-### T-06. Backend R2 · Estado: pendiente
+### T-06. Backend R2 · Estado: en curso
 
 En `backend/src/`, reutilizando las reglas puras de T-02 y T-03. Cubre la parte de servidor de US-10 a US-18.
 
@@ -133,8 +133,9 @@ Contrato R2 (se añade a `shared/api/contract.ts`):
 - `saveRaceResults` (RES-01, RES-04, RES-05): el usuario está sentado en esa mesa, o es admin; `positions` solo de jugadores de esa mesa, enteros únicos entre 1 y el tamaño de la mesa; se permite guardado parcial. Guarda `tableNumber`, `updatedBy`, `updatedAt`, escribe en `ChangeLog` y borra las validaciones de las posiciones que cambian (VAL-04).
 - `generateDebugChampionship` (US-18): solo con `ENVIRONMENT=test`; crea N jugadores ficticios, un campeonato `published` con inscritos y, si `fillResults`, lo inicia, reparte mesas y rellena resultados al azar.
 - Toda escritura invalida la caché pública.
+- Pendiente de R1: `updateProfile` usa `validateAlias` de `shared/domain/alias.ts`.
 
-### T-07. Frontend R2 · Estado: pendiente
+### T-07. Frontend R2 · Estado: en curso
 
 En `src/`, contra el contrato R2 (implementado también en `MockApiClient`). Cubre la vista de US-11 a US-18.
 
@@ -143,6 +144,7 @@ En `src/`, contra el contrato R2 (implementado también en `MockApiClient`). Cub
 - `modules/results/`: por carrera y mesa, formulario de posiciones para los jugadores sentados en esa mesa (o admin); muestra quién guardó y cuándo.
 - `modules/admin/`: "Iniciar campeonato" con número de carreras.
 - `modules/debug/`: botón "Generar campeonato de prueba" (jugadores y resultados al azar) visible en modo debug.
+- Pendientes de la *review* de R1: la imagen de fondo cubre toda la ventana; el modo debug se desactiva al quedar sin sesión; el *mock* de `register` devuelve `CONFLICT` si el campeonato no está `published` (como el *backend*); `readEnvelope` comprueba la forma de la respuesta; la confirmación no repite la petición `getHome`.
 
 ---
 
