@@ -6,7 +6,18 @@ import type {
   CloseChampionshipResponse,
   GenerateDebugChampionshipRequest,
   GenerateDebugChampionshipResponse,
+  AdminRegisterRequest,
+  AdminRegistrationResponse,
+  GetAdminOverviewRequest,
+  GetAdminOverviewResponse,
+  GetChampionshipRequest,
+  GetChampionshipResponse,
+  GetHistoryRequest,
+  GetHistoryResponse,
   GetTrophyRoomRequest,
+  RemoveRegistrationRequest,
+  RemoveRegistrationResponse,
+  SetPaidRequest,
   GetTrophyRoomResponse,
   LiveResponse,
   MovePlayerRequest,
@@ -55,4 +66,14 @@ export interface ApiClient {
     request: CloseChampionshipRequest,
   ): Promise<ApiResponse<CloseChampionshipResponse>>
   getTrophyRoom(request: GetTrophyRoomRequest): Promise<ApiResponse<GetTrophyRoomResponse>>
+  getHistory(request: GetHistoryRequest): Promise<ApiResponse<GetHistoryResponse>>
+  getChampionship(request: GetChampionshipRequest): Promise<ApiResponse<GetChampionshipResponse>>
+  getAdminOverview(
+    request: GetAdminOverviewRequest,
+  ): Promise<ApiResponse<GetAdminOverviewResponse>>
+  setPaid(request: SetPaidRequest): Promise<ApiResponse<AdminRegistrationResponse>>
+  adminRegister(request: AdminRegisterRequest): Promise<ApiResponse<AdminRegistrationResponse>>
+  removeRegistration(
+    request: RemoveRegistrationRequest,
+  ): Promise<ApiResponse<RemoveRegistrationResponse>>
 }

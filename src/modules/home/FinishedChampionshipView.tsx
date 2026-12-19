@@ -1,13 +1,13 @@
 import { Table } from 'react-bootstrap'
 import type { FinishedChampionship, PublicPlayer } from '@shared/api/contract'
 
-type Props = { readonly finished: FinishedChampionship }
+type Props = { readonly finished: FinishedChampionship; readonly label?: string }
 
 const names = (players: readonly PublicPlayer[]): string =>
   players.map((player) => player.displayName).join(', ')
 
-export const FinishedChampionshipView = ({ finished }: Props) => (
-  <section aria-label="Último campeonato" className="mb-4">
+export const FinishedChampionshipView = ({ finished, label = 'Último campeonato' }: Props) => (
+  <section aria-label={label} className="mb-4">
     <h1>{finished.name}</h1>
     <p className="text-muted">Campeonato terminado</p>
     <section aria-label="Podio" className="mb-3">

@@ -34,9 +34,17 @@ export const Navigation = () => {
             <Nav.Link as={Link} to="/trofeos">
               Trofeos
             </Nav.Link>
+            <Nav.Link as={Link} to="/historial">
+              Historial
+            </Nav.Link>
             {session?.isAdmin === true && (
               <Nav.Link as={Link} to="/mesas">
                 Mesas
+              </Nav.Link>
+            )}
+            {session?.isAdmin === true && (
+              <Nav.Link as={Link} to="/admin">
+                Admin
               </Nav.Link>
             )}
           </Nav>

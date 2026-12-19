@@ -182,16 +182,16 @@ describe('Results', () => {
       await waitFor(() => expect(group('Validación de cartas de Carla Gómez')).toHaveTextContent('validado por Rayo'))
     })
 
-    it('shows the API error when the validator entered the data themselves', async () => {
+    it('does not offer validation to the player who entered the data', async () => {
       const { user } = await asPlayer('Bruno Pérez')
       await user.selectOptions(await screen.findByLabelText('Carrera'), 'Carrera 3')
       await user.selectOptions(screen.getByLabelText('Posición de Rayo'), '2')
       await user.selectOptions(screen.getByLabelText('Posición de Carla Gómez'), '1')
       await user.click(screen.getByRole('button', { name: 'Guardar resultados' }))
 
-      await user.click(await screen.findByRole('button', { name: 'Validar posición de Carla Gómez' }))
+      await screen.findByText('Resultados guardados.')
 
-      expect(await screen.findByText('No puedes validar datos que has introducido tú')).toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: 'Validar posición de Carla Gómez' })).not.toBeInTheDocument()
     })
 
     it('does not offer validation to an admin who is not seated at the table', async () => {

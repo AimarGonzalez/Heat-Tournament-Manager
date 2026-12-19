@@ -3,7 +3,7 @@ import { cached, PUBLIC_CACHE_TTL_SECONDS } from '../cache/cache'
 import { championshipCacheKey, HISTORY_CACHE_KEY } from '../competition/homeCache'
 import { findChampionship, listChampionships } from '../competition/service'
 import { readString, type Handler } from '../http/handler'
-import { loadFinished } from '../live/service'
+import { loadFinished, loadLive } from '../live/service'
 import { closedChampionships } from './rules'
 
 export const getHistory: Handler<'getHistory'> = (deps, _caller, payload) => {
@@ -30,8 +30,9 @@ export const getChampionship: Handler<'getChampionship'> = (deps, _caller, paylo
   if (championship === null || championship.status !== 'closed') {
     return fail('NOT_FOUND', 'Campeonato no encontrado')
   }
-  const finished = cached(deps.cache, championshipCacheKey(championshipId), PUBLIC_CACHE_TTL_SECONDS, () =>
-    loadFinished(deps, championship),
-  )
-  return ok({ finished })
+  const body = cached(deps.cache, championshipCacheKey(championshipId), PUBLIC_CACHE_TTL_SECONDS, () => ({
+    finished: loadFinished(deps, championship),
+    detail: loadLive(deps, championship),
+  }))
+  return ok(body)
 }

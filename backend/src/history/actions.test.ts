@@ -129,12 +129,28 @@ describe('admin corrections of a closed championship (CAMP-10)', () => {
 
     expect(post(handle, 'saveRaceResults', 'token-boss', swap).ok).toBe(true)
 
-    const finished = dataOf<GetChampionshipResponse>(post(handle, 'getChampionship', undefined, { championshipId: '2027-01' })).finished
+    const after = dataOf<GetChampionshipResponse>(post(handle, 'getChampionship', undefined, { championshipId: '2027-01' }))
+    const finished = after.finished
+    expect(after.detail.results.find((r) => r.playerId === 'P0002')?.position).toBe(1)
     expect(finished.podium.gold.map((p) => p.playerId)).toEqual(['P0002'])
     const entry = dataOf<GetHistoryResponse>(post(handle, 'getHistory')).championships.find((c) => c.championshipId === '2027-01')
     expect(entry?.podium.gold.map((p) => p.playerId)).toEqual(['P0002'])
     const room = dataOf<GetTrophyRoomResponse>(post(handle, 'getTrophyRoom', undefined, { seasonId: '2027' }))
     expect(room.entries.find((e) => e.player.playerId === 'P0002')?.gold).toBe(2)
+  })
+
+  it('returns tables, results and public data of the closed championship as detail', () => {
+    const { detail } = dataOf<GetChampionshipResponse>(
+      post(handlerFor(buildDeps(closedWorld)), 'getChampionship', undefined, { championshipId: '2027-01' }),
+    )
+    expect(detail.championshipId).toBe('2027-01')
+    expect(detail.tables).toHaveLength(1)
+    expect(detail.tables[0]?.players.map((p) => p.playerId).sort()).toEqual(['P0001', 'P0002'])
+    expect(detail.results.map((r) => [r.playerId, r.position])).toEqual([
+      ['P0001', 1],
+      ['P0002', 2],
+    ])
+    expect(JSON.stringify(detail)).not.toMatch(/@example\.com|paid/)
   })
 
   it('does not let a participant edit a closed championship', () => {

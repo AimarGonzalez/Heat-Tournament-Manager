@@ -1,4 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
+import { AdminPage } from '../modules/admin'
+import { ChampionshipDetail, History } from '../modules/history'
 import { Home } from '../modules/home'
 import { Results } from '../modules/results'
 import { Tables } from '../modules/tables'
@@ -17,6 +19,9 @@ export const AppRoutes = () => (
       <Route path="mesas" element={<Tables />} />
       <Route path="resultados" element={<Results />} />
       <Route path="trofeos" element={<Trophies />} />
+      <Route path="historial" element={<History />} />
+      <Route path="historial/:championshipId" element={<ChampionshipDetail />} />
+      <Route path="admin" element={<AdminPage />} />
     </Route>
   </Routes>
 )

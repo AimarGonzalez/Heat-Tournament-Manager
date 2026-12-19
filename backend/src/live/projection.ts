@@ -196,6 +196,7 @@ export const buildLiveChampionship = (input: LiveInput): LiveChampionship => {
         points: pointsForPosition(result.position, pointsTable),
         updatedBy:
           author === undefined ? result.updatedBy : displayName(author),
+        updatedById: result.updatedBy,
         updatedAt: result.updatedAt,
         ...positionValidation(validations, result),
       }
@@ -232,6 +233,7 @@ export const buildLiveChampionship = (input: LiveInput): LiveChampionship => {
         cardIds: set.cardIds,
         updatedBy:
           author === undefined ? (rows[0]?.updatedBy ?? '') : displayName(author),
+        updatedById: rows[0]?.updatedBy ?? '',
         updatedAt: rows[0]?.updatedAt ?? '',
         ...validationInfo(validations, championship.championshipId, set, 'cards'),
       }

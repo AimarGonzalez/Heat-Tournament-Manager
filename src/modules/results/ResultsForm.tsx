@@ -36,6 +36,7 @@ export const ResultsForm = ({ live, raceNumber, table, viewerId, onSaved }: Prop
   const [edit, setEdit] = useState<Edit | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [confirmed, setConfirmed] = useState(false)
+  const [saving, setSaving] = useState(false)
   const current = edit?.key === formKey ? edit : null
   const positions = current?.positions ?? draftFromResults(saved)
   const cards = current?.cards ?? cardDraftFor(live, raceNumber, playerIds)
@@ -72,7 +73,9 @@ export const ResultsForm = ({ live, raceNumber, table, viewerId, onSaved }: Prop
 
   const submit = async (event: FormEvent) => {
     event.preventDefault()
+    setSaving(true)
     const message = await saveAll()
+    setSaving(false)
     setError(message)
     setConfirmed(message === null)
     onSaved()
@@ -119,6 +122,7 @@ export const ResultsForm = ({ live, raceNumber, table, viewerId, onSaved }: Prop
                 playerName={player.displayName}
                 kind="position"
                 tableNumber={result.tableNumber}
+                enteredById={result.updatedById}
                 validatorIds={result.validatorIds}
                 isValidated={result.isValidated}
                 viewerId={viewerId}
@@ -134,6 +138,7 @@ export const ResultsForm = ({ live, raceNumber, table, viewerId, onSaved }: Prop
                 playerName={player.displayName}
                 kind="cards"
                 tableNumber={savedCards.tableNumber}
+                enteredById={savedCards.updatedById}
                 validatorIds={savedCards.validatorIds}
                 isValidated={savedCards.isValidated}
                 viewerId={viewerId}
@@ -151,7 +156,9 @@ export const ResultsForm = ({ live, raceNumber, table, viewerId, onSaved }: Prop
           Guardado por {names.get(last.updatedBy) ?? last.updatedBy} el {formatWhen(last.updatedAt)}
         </p>
       )}
-      <Button type="submit">Guardar resultados</Button>
+      <Button type="submit" disabled={saving}>
+        Guardar resultados
+      </Button>
     </Form>
   )
 }

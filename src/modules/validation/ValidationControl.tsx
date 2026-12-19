@@ -11,6 +11,7 @@ type Props = {
   readonly playerName: string
   readonly kind: 'position' | 'cards'
   readonly tableNumber: number | null
+  readonly enteredById: string
   readonly validatorIds: readonly string[]
   readonly isValidated: boolean
   readonly viewerId: string
@@ -27,6 +28,7 @@ export const ValidationControl = ({
   playerName,
   kind,
   tableNumber,
+  enteredById,
   validatorIds,
   isValidated,
   viewerId,
@@ -36,7 +38,7 @@ export const ValidationControl = ({
   const { client } = useApiRuntime()
   const [error, setError] = useState<string | null>(null)
   const label = KIND_LABEL[kind]
-  const offered = canOfferValidation(live, viewerId, { playerId, tableNumber, validatorIds })
+  const offered = canOfferValidation(live, viewerId, { playerId, tableNumber, enteredById, validatorIds })
 
   const validate = async () => {
     const response = await client.validate({ championshipId: live.championshipId, raceNumber, playerId, kind })

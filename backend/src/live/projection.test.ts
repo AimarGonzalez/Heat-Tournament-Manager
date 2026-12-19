@@ -7,6 +7,7 @@ import {
   liveWorld,
   LIVE_ID,
   player,
+  playerCardRow,
   raceResult,
   seat,
 } from '../testing/fixtures'
@@ -177,6 +178,14 @@ describe('buildLiveChampionship', () => {
     ]
     const live = buildLiveChampionship(inputWith({ results }))
     expect(live.results.map((r) => r.updatedBy)).toEqual(['Speedy', 'P9999'])
+  })
+
+  it('exposes the author player id on results and cards', () => {
+    const results = [raceResult(LIVE_ID, 1, 'P0001', 1, 1, { updatedBy: 'P0002' })]
+    const playerCards = [playerCardRow(1, 'P0001', 'C1', 'P0002')]
+    const live = buildLiveChampionship(inputWith({ results, playerCards }))
+    expect(live.results[0]!.updatedById).toBe('P0002')
+    expect(live.cards[0]!.updatedById).toBe('P0002')
   })
 
   it('skips standings of players that no longer exist', () => {

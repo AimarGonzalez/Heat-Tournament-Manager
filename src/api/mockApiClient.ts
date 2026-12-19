@@ -49,5 +49,11 @@ export const createMockApiClient = ({
     validate: (request) => call('validate', request),
     closeChampionship: (request) => call('closeChampionship', request),
     getTrophyRoom: (request) => call('getTrophyRoom', request),
+    getHistory: (request) => call('getHistory', request),
+    getChampionship: (request) => call('getChampionship', request),
+    getAdminOverview: (request) => call('getAdminOverview', request),
+    setPaid: (request) => call('setPaid', request),
+    adminRegister: (request) => call('adminRegister', request),
+    removeRegistration: (request) => call('removeRegistration', request),
   }
 }

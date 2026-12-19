@@ -77,6 +77,7 @@ export type LiveResult = {
   readonly position: number
   readonly points: number
   readonly updatedBy: string
+  readonly updatedById: string
   readonly updatedAt: string
   readonly validatorIds: readonly string[]
   readonly isValidated: boolean
@@ -94,6 +95,7 @@ export type LiveCards = {
   readonly tableNumber: number | null
   readonly cardIds: readonly string[]
   readonly updatedBy: string
+  readonly updatedById: string
   readonly updatedAt: string
   readonly validatorIds: readonly string[]
   readonly isValidated: boolean
@@ -299,7 +301,10 @@ export type GetHistoryRequest = { readonly seasonId?: string }
 export type GetHistoryResponse = { readonly championships: readonly HistoryEntry[] }
 
 export type GetChampionshipRequest = { readonly championshipId: string }
-export type GetChampionshipResponse = { readonly finished: FinishedChampionship }
+export type GetChampionshipResponse = {
+  readonly finished: FinishedChampionship
+  readonly detail: LiveChampionship
+}
 
 export type AdminRegistration = {
   readonly championshipId: string
