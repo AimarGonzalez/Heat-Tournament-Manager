@@ -1,0 +1,10 @@
+node_modules
+dist
+backend/dist
+coverage
+.env
+.env.local
+.clasp.json
+.clasprc.json
+.DS_Store
+*.tsbuildinfo

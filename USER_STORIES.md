@@ -23,7 +23,7 @@ Requisito previo: tareas de *Setup* de [TASKS.md](TASKS.md) (*spreadsheets*, App
 
 ## Tareas técnicas
 
-### T-01. *Scaffold* del proyecto · Estado: en curso
+### T-01. *Scaffold* del proyecto · Estado: hecha
 
 Base sobre la que trabajan todas las historias. Sigue [ARCHITECTURE.md](ARCHITECTURE.md) §3 (estructura del código y transporte).
 
@@ -55,7 +55,7 @@ Contrato R1 (`shared/api/contract.ts`):
 
 Hecho cuando: `npm ci && npm run lint && npm test && npm run build && npm run build:backend` pasan.
 
-### T-02. Reglas de competición puras · Estado: pendiente
+### T-02. Reglas de competición puras · Estado: en curso
 
 Funciones puras con tests en `shared/domain/` (sin I/O). Cubre la lógica de R2/R3 para que las historias solo conecten datos y vista.
 
@@ -64,7 +64,13 @@ Funciones puras con tests en `shared/domain/` (sin I/O). Cubre la lógica de R2/
 - `races.ts`: carrera terminada (RES-02), siguiente carrera y su fecha (PUB-08).
 - `trophies.ts`: trofeos de un campeonato cerrado (TRO-02) y sala de trofeos de una temporada con su orden (TRO-01, TRO-03, TRO-04).
 
-### T-03. Reglas de mesas, validación y cierre puras · Estado: pendiente
+Detalle:
+- Clasificación: suma de puntos de todas las carreras; ranking de competición (1, 1, 3). Desempate entre dos jugadores: la última carrera en la que ambos tienen posición; gana la posición más baja. Si siguen empatados (o no coinciden en ninguna carrera), comparten puesto.
+- Siguiente carrera: el primer `raceNumber` (1…`raceCount`) no terminado; su fecha es la primera `ChampionshipDate` con `date` ≥ hoy (hoy se inyecta como `YYYY-MM-DD`). `null` si todas están terminadas.
+- Trofeos: oro, plata y bronce a los puestos 1, 2 y 3 de la clasificación; un puesto compartido da la misma medalla a todos los empatados.
+- Sala de trofeos: todos los jugadores con resultados en campeonatos cerrados de la temporada, con oros, platas, bronces y puntos de la temporada; orden TRO-03 y desempate TRO-04.
+
+### T-03. Reglas de mesas, validación y cierre puras · Estado: en curso
 
 Funciones puras con tests en `shared/domain/`.
 
@@ -72,7 +78,12 @@ Funciones puras con tests en `shared/domain/`.
 - `validation.ts`: quién puede validar (VAL-01), estado validado (VAL-03, VAL-06), qué validaciones se borran al editar (VAL-04).
 - `closing.ts`: comprobación de cierre con la lista de lo que falta (CAMP-08, CAMP-12, VAL-05) y si un participante o solo un admin puede cerrar.
 
-### T-04. Backend R1 · Estado: pendiente
+Detalle:
+- Mesas: los repartos solo mueven a jugadores del banquillo y, dentro de las mesas que les tocan, los colocan en la menos poblada (empates al azar), así quedan equilibradas. Jugador sin categoría = categoría 2. Con más de 5 mesas, las mesas a partir de la 5.ª quedan vacías en "por categoría". Con 0 mesas no se reparte. Mover a una mesa inexistente es un error.
+- Validación: puede validar un jugador que estaba en la misma mesa en esa carrera, que no es el jugador validado ni quien introdujo el dato, y que no lo ha validado ya. La mesa del validador la decide quien llama (parámetro).
+- Cierre: faltan resultados si algún jugador con mesa no tiene posición en alguna carrera 1…`raceCount`. Un participante puede cerrar si no falta ningún resultado y todas las posiciones tienen ≥ 2 validaciones; si no, solo un admin, forzando el cierre. Las cartas no cuentan.
+
+### T-04. Backend R1 · Estado: en curso
 
 En `backend/src/`, con tests sobre `TableStore` en memoria. Cubre la parte de servidor de US-01 a US-09.
 
@@ -84,7 +95,7 @@ En `backend/src/`, con tests sobre `TableStore` en memoria. Cubre la parte de se
 - `privacy/`: proyecciones públicas y privadas; test que comprueba que ninguna respuesta pública lleva `email` ni `paid`.
 - Caché pública de 60 s invalidada al escribir; modo `test` exige admin en todo (ARCHITECTURE §5).
 
-### T-05. Frontend R1 · Estado: pendiente
+### T-05. Frontend R1 · Estado: en curso
 
 En `src/`. Cubre la parte de vista de US-01 a US-08.
 
