@@ -1,6 +1,6 @@
 # HEAT Tournament Manager: setup
 
-Pasos únicos para dejar la infraestructura lista. Hazlos con tu **cuenta personal de Google**: los datos no deben quedar en una cuenta de empresa. Tiempo estimado: 20–30 minutos.
+Pasos únicos para dejar la infraestructura lista. Hazlos con la **cuenta de la liga** (`liga.heat.bcn@gmail.com`), no con tu cuenta personal ni con una de empresa: los *spreadsheets*, el script y las carpetas de Drive son suyos, y así el proyecto no depende de una persona. Para entrar en la web como admin sí usarás el email de cada persona (paso 2). Tiempo estimado: 20–30 minutos.
 
 Al terminar, pásame los valores de la tabla del paso 8.
 
@@ -8,14 +8,14 @@ Al terminar, pásame los valores de la tabla del paso 8.
 
 Repite estos pasos dos veces: una para el real y otra para el de pruebas.
 
-1. En [sheets.new](https://sheets.new) crea un *spreadsheet* vacío y ponle nombre:
+1. Con la sesión de `liga.heat.bcn@gmail.com` iniciada, en [sheets.new](https://sheets.new) crea un *spreadsheet* vacío y ponle nombre:
    - Real: `HEAT Tournament Manager`
    - Pruebas: `HEAT Tournament Manager (pruebas)`
 2. Menú **Extensiones → Apps Script**. Se abre el editor del script ligado a ese *spreadsheet*.
 3. Renombra el proyecto (arriba a la izquierda) como `HEAT API` o `HEAT API (pruebas)`.
 4. Borra el contenido de `Código.gs` y pega el de [`apps-script/setup.gs`](apps-script/setup.gs). Guarda.
 5. En el desplegable de funciones elige `setupSpreadsheet` y pulsa **Ejecutar**.
-6. Google pide autorización: elige tu cuenta, **Configuración avanzada → Ir a HEAT API (no seguro)** y acepta. El aviso sale porque el script es tuyo y no está verificado por Google.
+6. Google pide autorización: elige la cuenta de la liga, **Configuración avanzada → Ir a HEAT API (no seguro)** y acepta. El aviso sale porque el script es tuyo y no está verificado por Google.
 7. Vuelve al *spreadsheet*: verás todas las pestañas de [DATA_MODEL.md](DATA_MODEL.md), con `Categories` y `Points` ya rellenas.
 
 Puedes volver a ejecutar `setupSpreadsheet` sin miedo: no borra pestañas ni filas existentes.
@@ -24,7 +24,7 @@ Puedes volver a ejecutar `setupSpreadsheet` sin miedo: no borra pestañas ni fil
 
 En los **dos** *spreadsheets*:
 
-- `Admins`: tu email personal (y el de cada colaborador admin), con su nombre.
+- `Admins`: el email con el que cada admin inicia sesión en la web (el tuyo y el de cada colaborador admin), con su nombre. No hace falta añadir la cuenta de la liga, que solo es la propietaria.
 - `Seasons`: una fila, por ejemplo `2027` | `Temporada 2027` | ✔ `isCurrent`.
 
 El primer campeonato lo puedes dejar para más adelante.
@@ -35,7 +35,7 @@ En el *spreadsheet* real: **Compartir** → email del colaborador → **Editor**
 
 ## 4. Activar la API de Apps Script
 
-Abre [script.google.com/home/usersettings](https://script.google.com/home/usersettings) y activa **Google Apps Script API**. Permite subir el código desde el repo con `clasp` (paso 7) en vez de copiarlo a mano.
+Con la cuenta de la liga, abre [script.google.com/home/usersettings](https://script.google.com/home/usersettings) y activa **Google Apps Script API**. Permite subir el código desde el repo con `clasp` (paso 7) en vez de copiarlo a mano.
 
 ## 5. Crear el *OAuth client ID*
 
@@ -72,7 +72,7 @@ La API usa `OAUTH_CLIENT_ID` para comprobar que el *ID token* es de esta web, y 
 
 ### 6b. Carpeta de Drive para las imágenes de perfil
 
-1. En tu Drive crea **dos carpetas**: una para el entorno real (por ejemplo `HEAT imágenes`) y otra para pruebas (`HEAT imágenes (pruebas)`). No hace falta compartirlas: la API comparte cada imagen por enlace al subirla.
+1. En el Drive de la cuenta de la liga crea **dos carpetas**: una para el entorno real (por ejemplo `HEAT imágenes`) y otra para pruebas (`HEAT imágenes (pruebas)`). No hace falta compartirlas: la API comparte cada imagen por enlace al subirla.
 2. Abre cada carpeta y copia su **ID**: es el último trozo de la URL (`https://drive.google.com/drive/folders/<ID>`).
 3. Guarda cada ID en la propiedad `AVATAR_FOLDER_ID` del script del entorno correspondiente (tabla anterior).
 
@@ -90,14 +90,14 @@ npm install -g @google/clasp
 clasp login
 ```
 
-`clasp login` abre el navegador: inicia sesión con tu **cuenta personal** y acepta. Las credenciales se quedan en tu máquina (`~/.clasprc.json`).
+`clasp login` abre el navegador: inicia sesión con la **cuenta de la liga** y acepta (es la propietaria de los scripts). Las credenciales se quedan en tu máquina (`~/.clasprc.json`).
 
 ## 8. Publicar la API como Web App
 
 Hazlo cuando haya código de la API (te aviso). En el editor de Apps Script de **cada** *spreadsheet*:
 
 1. **Implementar → Nueva implementación → Tipo: Aplicación web**.
-2. Ejecutar como: **Yo**. Quién tiene acceso: **Cualquier usuario**.
+2. Ejecutar como: **Yo** (la cuenta de la liga). Quién tiene acceso: **Cualquier usuario**.
 3. La primera vez que se vuelva a desplegar con la función de imágenes, Apps Script pedirá **permiso de Drive**: acéptalo (Revisar permisos → tu cuenta → Permitir).
 4. Copia la **URL de la aplicación web** (termina en `/exec`).
 
