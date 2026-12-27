@@ -92,14 +92,38 @@ clasp login
 
 `clasp login` abre el navegador: inicia sesión con la **cuenta de la liga** y acepta (es la propietaria de los scripts). Las credenciales se quedan en tu máquina (`~/.clasprc.json`).
 
-## 8. Publicar la API como Web App
+## 8. Subir la API y publicarla como Web App
 
-Hazlo cuando haya código de la API (te aviso). En el editor de Apps Script de **cada** *spreadsheet*:
+El script de cada *spreadsheet* solo tiene `setup.gs`. Primero se sube el código de la API (8a) y después se publica (8b). Si publicas antes de subirlo, la URL no responderá a la API.
+
+### 8a. Subir el código de la API
+
+1. Copia el **ID de secuencia de comandos** de cada script: Apps Script → ⚙ Configuración del proyecto.
+2. Con `clasp login` hecho (paso 7), desde la raíz del repo, apunta `.clasp.json` al script de **pruebas** (primero el de pruebas):
+
+```bash
+echo '{"scriptId":"<ID-del-script-de-pruebas>","rootDir":"backend/dist"}' > .clasp.json
+```
+
+3. Compila y sube:
+
+```bash
+npm run push:backend
+```
+
+4. Repite con el ID del script **real**. `.clasp.json` está en `.gitignore`.
+
+Cada `push` sustituye el contenido del script (incluido `setup.gs`, que ya no hace falta: las pestañas se quedan en la hoja).
+
+### 8b. Publicar como Web App
+
+En el editor de Apps Script de **cada** *spreadsheet*, con la cuenta de la liga y después de 8a:
 
 1. **Implementar → Nueva implementación → Tipo: Aplicación web**.
 2. Ejecutar como: **Yo** (la cuenta de la liga). Quién tiene acceso: **Cualquier usuario**.
 3. La primera vez que se vuelva a desplegar con la función de imágenes, Apps Script pedirá **permiso de Drive**: acéptalo (Revisar permisos → tu cuenta → Permitir).
 4. Copia la **URL de la aplicación web** (termina en `/exec`).
+5. Si más tarde vuelves a subir código con `push:backend`, hay que crear una **nueva versión** en **Implementar → Administrar implementaciones → Editar → Nueva versión**; la URL no cambia.
 
 "Cualquier usuario" es necesario para que la web pública lea sin iniciar sesión; la API filtra los datos privados y comprueba la identidad en cada escritura.
 
