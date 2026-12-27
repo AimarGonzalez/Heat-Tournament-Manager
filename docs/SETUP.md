@@ -46,7 +46,7 @@ Sirve para el botón "Iniciar sesión con Google".
    - Tipo de usuario: **Externo**.
    - Nombre de la app: `HEAT Tournament Manager`; email de asistencia: el tuyo.
    - *Scopes*: no añadas ninguno (basta con `openid`, `email` y `profile`, que van por defecto).
-   - Página de inicio: `https://<tu-usuario-de-github>.github.io/Heat-Tournament-Manager/`. Política de privacidad: `.../privacidad.html` (la sirve la propia web, fichero `public/privacidad.html`; Google la exige para publicar). Términos de servicio y logo: déjalos vacíos (un logo obliga a verificar la app).
+   - Página de inicio: `https://<tu-usuario-de-github>.github.io/Heat-Tournament-Manager/`. Política de privacidad: `.../privacidad.html` (la sirve la propia web, fichero `public/privacidad.html`; Google la exige para publicar). Términos de servicio: `.../terminos.html` (`public/terminos.html`). Logo: déjalo vacío (obliga a verificar la app).
    - **Publica la app** (estado "En producción"). Si la dejas en "Prueba", solo podrán entrar los usuarios de prueba que añadas a mano. Con estos *scopes* básicos Google no exige verificación.
 3. **APIs y servicios → Credenciales → Crear credenciales → ID de cliente de OAuth**:
    - Tipo: **Aplicación web**.
