@@ -73,25 +73,23 @@ Sirve para el botón "Iniciar sesión con Google".
 
 Si ya creaste las carpetas con la cuenta de la liga, vale con reutilizarlas. Si las creó otra cuenta, créalas de nuevo.
 
-- [ ] 1. En el Drive de la cuenta de la liga crea **dos carpetas**: una para el entorno real (por ejemplo `HEAT imágenes`) y otra para pruebas (`HEAT imágenes (pruebas)`). No hace falta compartirlas: la API comparte cada imagen por enlace al subirla.
-- [ ] 2. Abre cada carpeta y copia su **ID**: es el último trozo de la URL (`https://drive.google.com/drive/folders/<ID>`).
+- [x] 1. En el Drive de la cuenta de la liga crea **dos carpetas**: una para el entorno real (por ejemplo `HEAT imágenes`) y otra para pruebas (`HEAT imágenes (pruebas)`). No hace falta compartirlas: la API comparte cada imagen por enlace al subirla.
+- [x] 2. Abre cada carpeta y copia su **ID**: es el último trozo de la URL (`https://drive.google.com/drive/folders/<ID>`).
 
 Los IDs se usan en el paso 6b, en la propiedad `AVATAR_FOLDER_ID`. Sin esa propiedad, subir una imagen de perfil responde "Falta configurar la carpeta de imágenes".
 
 ### 6b. Configurar las propiedades del script
 
-Los scripts nuevos empiezan sin propiedades.
+En el editor de Apps Script de cada *spreadsheet*: **Project Settings (⚙) → Script Properties → Add script property**. Pon las tres de su columna:
 
-- [ ] Script de test: `OAUTH_CLIENT_ID=170713796075-9tjp57s2bvlgms7tf8khf47edu61q50p.apps.googleusercontent.com`, `ENVIRONMENT=test` y `AVATAR_FOLDER_ID` (carpeta de pruebas) puestas.
-- [ ] Script de prod: `OAUTH_CLIENT_ID=170713796075-9tjp57s2bvlgms7tf8khf47edu61q50p.apps.googleusercontent.com`, `ENVIRONMENT=production` y `AVATAR_FOLDER_ID` (carpeta real) puestas.
-
-En el editor de Apps Script de **cada** *spreadsheet*: **Project Settings (⚙) → Script Properties → Add script property**:
-
-| Propiedad | Real | Pruebas |
+| Propiedad | Real (prod) | Pruebas (test) |
 |---|---|---|
 | `OAUTH_CLIENT_ID` | `170713796075-9tjp57s2bvlgms7tf8khf47edu61q50p.apps.googleusercontent.com` | el mismo |
 | `ENVIRONMENT` | `production` | `test` |
 | `AVATAR_FOLDER_ID` | ID de la carpeta real (paso 6) | ID de la carpeta de pruebas (paso 6) |
+
+- [ ] Script de test (`HEAT Backend API (test)`): las tres propiedades puestas.
+- [ ] Script de prod (`HEAT Backend API (prod)`): las tres propiedades puestas.
 
 La API usa `OAUTH_CLIENT_ID` para comprobar que el *ID token* es de esta web, y `ENVIRONMENT` para avisar en modo debug.
 
