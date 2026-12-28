@@ -19,7 +19,7 @@ Repite estos pasos dos veces: una para el real y otra para el de pruebas. Los *s
    - ~~Real: `HEAT Tournament Manager`~~
    - ~~Pruebas: `HEAT Tournament Manager (pruebas)`~~
 2. Menú **Extensions → Apps Script**. Se abre el editor del script ligado a ese *spreadsheet*.
-3. Renombra el proyecto (arriba a la izquierda) como `HEAT Backend API` (real) o `HEAT Backend API (test)` (pruebas).
+3. Renombra el proyecto (arriba a la izquierda) como `HEAT Backend API (prod)` (real) o `HEAT Backend API (test)` (pruebas).
 4. Deja `Code.gs` como está y crea un fichero aparte: **Files → + → Script**, llámalo `setup` (queda como `setup.gs`) y pega el contenido de [`apps-script/setup.gs`](apps-script/setup.gs). Guarda.
 5. En el desplegable de funciones elige `setupSpreadsheet` y pulsa **Run**.
 6. Google pide autorización: elige la cuenta de la liga, **Advanced → Go to HEAT Backend API (unsafe)** y acepta. El aviso sale porque el script es tuyo y no está verificado por Google.
