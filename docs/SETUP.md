@@ -15,15 +15,15 @@ Al terminar, pásame los valores de la tabla del paso 8.
 
 Repite estos pasos dos veces: una para el real y otra para el de pruebas. Los *spreadsheets* están creados en la cuenta de la liga (tabla de arriba).
 
-- [x] 1. Con la sesión de `liga.heat.bcn@gmail.com` iniciada, en [sheets.new](https://sheets.new) crea un *spreadsheet* vacío y ponle nombre:
+- [x] **1.** Con la sesión de `liga.heat.bcn@gmail.com` iniciada, en [sheets.new](https://sheets.new) crea un *spreadsheet* vacío y ponle nombre:
    - [x] Real: `HEAT Tournament Manager`
    - [x] Pruebas: `HEAT Tournament Manager (pruebas)`
-- [x] 2. Menú **Extensions → Apps Script**. Se abre el editor del script ligado a ese *spreadsheet*.
-- [x] 3. Renombra el proyecto (arriba a la izquierda) como `HEAT Backend API (prod)` (real) o `HEAT Backend API (test)` (pruebas).
-- [x] 4. No pegues nada: `setup.gs` y la API los sube `npm run push:backend:test` / `push:backend:prod` (paso 8a). Haz ese paso antes de seguir y recarga el editor: verás `Code.gs` y `setup.gs` en **Files**.
-- [x] 5. En el desplegable de funciones elige `setupSpreadsheet` y pulsa **Run**.
-- [x] 6. Google pide autorización: elige la cuenta de la liga, **Advanced → Go to HEAT Backend API (unsafe)** y acepta. El aviso sale porque el script es tuyo y no está verificado por Google.
-- [x] 7. Vuelve al *spreadsheet*: verás todas las pestañas de [DATA_MODEL.md](DATA_MODEL.md), con `Categories` y `Points` ya rellenas.
+- [x] **2.** Menú **Extensions → Apps Script**. Se abre el editor del script ligado a ese *spreadsheet*.
+- [x] **3.** Renombra el proyecto (arriba a la izquierda) como `HEAT Backend API (prod)` (real) o `HEAT Backend API (test)` (pruebas).
+- [x] **4.** No pegues nada: `setup.gs` y la API los sube `npm run push:backend:test` / `push:backend:prod` (paso 8a). Haz ese paso antes de seguir y recarga el editor: verás `Code.gs` y `setup.gs` en **Files**.
+- [x] **5.** En el desplegable de funciones elige `setupSpreadsheet` y pulsa **Run**.
+- [x] **6.** Google pide autorización: elige la cuenta de la liga, **Advanced → Go to HEAT Backend API (unsafe)** y acepta. El aviso sale porque el script es tuyo y no está verificado por Google.
+- [x] **7.** Vuelve al *spreadsheet*: verás todas las pestañas de [DATA_MODEL.md](DATA_MODEL.md), con `Categories` y `Points` ya rellenas.
 
 Puedes volver a ejecutar `setupSpreadsheet` sin miedo: no borra pestañas ni filas existentes.
 
@@ -48,8 +48,8 @@ El primer campeonato lo puedes dejar para más adelante.
 
 Sirve para el botón "Iniciar sesión con Google".
 
-- [x] 1. Entra en [console.cloud.google.com](https://console.cloud.google.com) y crea un proyecto llamado `heat-tournament-manager`.
-- [ ] 2. Pantalla de consentimiento: en la consola, **Google Auth Platform** (o **APIs & Services → OAuth consent screen**), con la cuenta de la liga. Tiene tres pestañas que usamos: **Branding**, **Audience** y **Data Access**.
+- [x] **1.** Entra en [console.cloud.google.com](https://console.cloud.google.com) y crea un proyecto llamado `heat-tournament-manager`.
+- [ ] **2.** Pantalla de consentimiento: en la consola, **Google Auth Platform** (o **APIs & Services → OAuth consent screen**), con la cuenta de la liga. Tiene tres pestañas que usamos: **Branding**, **Audience** y **Data Access**.
    - [x] Tipo de usuario (**Audience → User type**): **External**.
    - [x] **Branding → App information:**
      - [x] App name: `HEAT Tournament Manager`.
@@ -63,18 +63,18 @@ Sirve para el botón "Iniciar sesión con Google".
    - [x] **Branding → Developer contact information:** `liga.heat.bcn@gmail.com`. Pulsa **Save**.
    - [x] **Data Access:** no añadas ningún *scope* (basta con `openid`, `email` y `profile`, que van por defecto).
    - [ ] **Publicar la app** (hazlo después de guardar Branding; la comprobación de que entra cualquier cuenta está en el paso 10):
-     - [x] 1. Ve a **Audience**. En **Publishing status** verás **Testing**.
-     - [x] 2. Pulsa **Publish app** y, en el cuadro de confirmación, **Confirm**. Si el botón sale desactivado, pasa el ratón por encima: indica qué falta en Branding (nombre, correo de soporte, página de inicio o política de privacidad).
-     - [x] 3. El estado cambia a **In production**. Con estos *scopes* básicos y sin logo, Google no pide verificación.
-- [x] 3. **APIs y servicios → Credenciales → Crear credenciales → ID de cliente de OAuth**: aplicación web `HEAT web`, con los orígenes `http://localhost:5173` y `https://<tu-usuario-de-github>.github.io`, sin URI de redirección.
-- [x] 4. Copia el **ID de cliente**: `170713796075-9tjp57s2bvlgms7tf8khf47edu61q50p.apps.googleusercontent.com`. No es secreto: va en el *frontend*. Ya está en `.env` y en la variable de GitHub; no cambia con las hojas nuevas.
+     - [x] **1.** Ve a **Audience**. En **Publishing status** verás **Testing**.
+     - [x] **2.** Pulsa **Publish app** y, en el cuadro de confirmación, **Confirm**. Si el botón sale desactivado, pasa el ratón por encima: indica qué falta en Branding (nombre, correo de soporte, página de inicio o política de privacidad).
+     - [x] **3.** El estado cambia a **In production**. Con estos *scopes* básicos y sin logo, Google no pide verificación.
+- [x] **3.** **APIs y servicios → Credenciales → Crear credenciales → ID de cliente de OAuth**: aplicación web `HEAT web`, con los orígenes `http://localhost:5173` y `https://<tu-usuario-de-github>.github.io`, sin URI de redirección.
+- [x] **4.** Copia el **ID de cliente**: `170713796075-9tjp57s2bvlgms7tf8khf47edu61q50p.apps.googleusercontent.com`. No es secreto: va en el *frontend*. Ya está en `.env` y en la variable de GitHub; no cambia con las hojas nuevas.
 
 ## 6. Carpeta de Drive para las imágenes de perfil
 
 Si ya creaste las carpetas con la cuenta de la liga, vale con reutilizarlas. Si las creó otra cuenta, créalas de nuevo.
 
-- [x] 1. En el Drive de la cuenta de la liga crea **dos carpetas**: una para el entorno real (por ejemplo `HEAT imágenes`) y otra para pruebas (`HEAT imágenes (pruebas)`). No hace falta compartirlas: la API comparte cada imagen por enlace al subirla.
-- [x] 2. Abre cada carpeta y copia su **ID**: es el último trozo de la URL (`https://drive.google.com/drive/folders/<ID>`).
+- [x] **1.** En el Drive de la cuenta de la liga crea **dos carpetas**: una para el entorno real (por ejemplo `HEAT imágenes`) y otra para pruebas (`HEAT imágenes (pruebas)`). No hace falta compartirlas: la API comparte cada imagen por enlace al subirla.
+- [x] **2.** Abre cada carpeta y copia su **ID**: es el último trozo de la URL (`https://drive.google.com/drive/folders/<ID>`).
 
 Los IDs se usan en el paso 6b, en la propiedad `AVATAR_FOLDER_ID`. Sin esa propiedad, subir una imagen de perfil responde "Falta configurar la carpeta de imágenes".
 
@@ -103,20 +103,20 @@ El script de cada *spreadsheet* empieza vacío. Primero se sube el código de la
 
 ### 8a. Subir el código de la API (hecho en test y prod)
 
-- [x] 1. Copia el **Script ID** de cada script **nuevo**: Apps Script → ⚙ Project Settings. Son distintos de los anteriores.
-- [x] 2. Con `clasp login` hecho (paso 7), pon cada ID en su fichero de la raíz del repo: `.clasp.test.json` (pruebas) y `.clasp.prod.json` (real). Tienen este formato y **van en git**: el `Script ID` no da acceso por sí solo, y así cualquier persona o agente sabe a qué script sube:
+- [x] **1.** Copia el **Script ID** de cada script **nuevo**: Apps Script → ⚙ Project Settings. Son distintos de los anteriores.
+- [x] **2.** Con `clasp login` hecho (paso 7), pon cada ID en su fichero de la raíz del repo: `.clasp.test.json` (pruebas) y `.clasp.prod.json` (real). Tienen este formato y **van en git**: el `Script ID` no da acceso por sí solo, y así cualquier persona o agente sabe a qué script sube:
 
 ```json
 { "scriptId": "<Script ID>", "rootDir": "backend/dist" }
 ```
 
-- [x] 3. Compila y sube, primero a pruebas:
+- [x] **3.** Compila y sube, primero a pruebas:
 
 ```bash
 npm run push:backend:test
 ```
 
-- [x] 4. Cuando pruebas funcione, sube al real:
+- [x] **4.** Cuando pruebas funcione, sube al real:
 
 ```bash
 npm run push:backend:prod
@@ -128,13 +128,13 @@ Cada `push` sustituye los ficheros del script por los de `backend/dist`: `Code.j
 
 En el editor de Apps Script de **cada** *spreadsheet*, con la cuenta de la liga y después de 8a:
 
-- [ ] 1. **Deploy → New deployment → Type: Web app**.
-- [ ] 2. Execute as: **Me** (la cuenta de la liga). Who has access: **Anyone**.
-- [ ] 3. La primera vez que se vuelva a desplegar con la función de imágenes, Apps Script pedirá **permiso de Drive**: acéptalo (Review permissions → tu cuenta → Allow).
-- [ ] 4. Copia la **URL de la aplicación web** (termina en `/exec`):
+- [ ] **1.** **Deploy → New deployment → Type: Web app**.
+- [ ] **2.** Execute as: **Me** (la cuenta de la liga). Who has access: **Anyone**.
+- [ ] **3.** La primera vez que se vuelva a desplegar con la función de imágenes, Apps Script pedirá **permiso de Drive**: acéptalo (Review permissions → tu cuenta → Allow).
+- [ ] **4.** Copia la **URL de la aplicación web** (termina en `/exec`):
    - [ ] Test.
    - [ ] Prod.
-- [ ] 5. Si más tarde vuelves a subir código con `push:backend:test` o `push:backend:prod`, hay que crear una **nueva versión** en **Deploy → Manage deployments → Edit → Version: New version**; la URL no cambia.
+- [ ] **5.** Si más tarde vuelves a subir código con `push:backend:test` o `push:backend:prod`, hay que crear una **nueva versión** en **Deploy → Manage deployments → Edit → Version: New version**; la URL no cambia.
 
 "Anyone" es necesario para que la web pública lea sin iniciar sesión; la API filtra los datos privados y comprueba la identidad en cada escritura.
 
@@ -157,9 +157,9 @@ Ninguno es una contraseña: me los puedes pegar en el chat. **No me pases** `~/.
 
 Las variables `VITE_*` y el fichero `.env` se explican en [ARCHITECTURE.md](ARCHITECTURE.md) §6.
 
-- [x] 1. Crea el repo `Heat-Tournament-Manager` en GitHub (si no existe) y sube el primer *commit*.
-- [x] 2. **Settings → Pages → Source: GitHub Actions**.
-- [ ] 3. **Settings → Secrets and variables → Actions → Variables** y añade (`VITE_GOOGLE_CLIENT_ID` ya está hecha; faltan las dos URL de la Web App):
+- [x] **1.** Crea el repo `Heat-Tournament-Manager` en GitHub (si no existe) y sube el primer *commit*.
+- [x] **2.** **Settings → Pages → Source: GitHub Actions**.
+- [ ] **3.** **Settings → Secrets and variables → Actions → Variables** y añade (`VITE_GOOGLE_CLIENT_ID` ya está hecha; faltan las dos URL de la Web App):
 
 | Variable | Valor |
 |---|---|
