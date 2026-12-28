@@ -11,7 +11,7 @@
 - [x] Hacer el primer *commit* en el repo `Heat-Tournament-Manager`: `REQUIREMENTS.md`, `ARCHITECTURE.md`, `DATA_MODEL.md`, `TASKS.md`, `USER_STORIES.md`, `SETUP.md`, `apps-script/setup.gs`.
 - [x] Copiar el código base de `Heat-GP-Bertran` al repo nuevo y decidir qué se reutiliza del aspecto visual (`VIS-01`).
 - [x] Crear el spreadsheet real y el de pruebas en la cuenta de la liga ([SETUP.md](SETUP.md) paso 1.1).
-- [ ] En las hojas nuevas: pestañas con `setupSpreadsheet`, `Admins` y `Seasons` ([SETUP.md](SETUP.md) pasos 1.2–1.7 y 2).
+- [x] En las hojas nuevas: pestañas con `setupSpreadsheet`, `Admins` y `Seasons` ([SETUP.md](SETUP.md) pasos 1 a 3).
 - [x] Activar la API de Apps Script e instalar `clasp` con la cuenta de la liga ([SETUP.md](SETUP.md) pasos 4 y 7).
 - [ ] Configurar las propiedades de los scripts nuevos ([SETUP.md](SETUP.md) paso 6).
 - [ ] Crear una carpeta de Drive por entorno para las imágenes de perfil y poner su ID en la propiedad `AVATAR_FOLDER_ID` ([SETUP.md](SETUP.md) paso 6b).

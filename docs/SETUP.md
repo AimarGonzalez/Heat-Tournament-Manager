@@ -4,43 +4,43 @@ Pasos únicos para dejar la infraestructura lista. Hazlos con la **cuenta de la 
 
 Al terminar, pásame los valores de la tabla del paso 8.
 
-**Estado:** ~~tachado~~ = hecho; sin tachar = pendiente. El backend usa `SpreadsheetApp.getActiveSpreadsheet()`, así que cada script va **ligado a su hoja** (*container-bound*). Por eso, al migrar a las hojas nuevas hay que repetir lo que depende del script (pasos 1.2 a 1.7, 2, 6, 8a y 8b). Las hojas y scripts anteriores (creados con otra cuenta) ya no se usan: bórralos cuando termines.
+**Estado:** ~~tachado~~ = hecho (pasos 1, 2 y 3 hechos en las dos hojas); sin tachar = pendiente. El backend usa `SpreadsheetApp.getActiveSpreadsheet()`, así que cada script va **ligado a su hoja** (*container-bound*). Por eso, al migrar a las hojas nuevas había que repetir lo que depende del script (pasos 1 a 3, 6, 8a y 8b); quedan el 6 y el 8. Las hojas y scripts anteriores (creados con otra cuenta) ya no se usan: bórralos cuando termines.
 
 | Entorno | Hoja nueva (cuenta de la liga) |
 |---|---|
 | Pruebas | `1MyFvjUQVLwngwOxvfTp2D4X5qEpopqSohCRRHwlkJ8Q` |
 | Real | `1pA9ZeHNefmKFjIefFjgUFB_tSaEwp4O-5gq9iMoc6yM` |
 
-## 1. Crear los dos *spreadsheets* y su script
+## ~~1. Crear los dos *spreadsheets* y su script~~
 
-Repite estos pasos dos veces: una para el real y otra para el de pruebas. Los *spreadsheets* ya están creados en la cuenta de la liga (tabla de arriba); faltan los pasos 2 a 7 en cada uno.
+~~Repite estos pasos dos veces: una para el real y otra para el de pruebas. Los *spreadsheets* ya están creados en la cuenta de la liga (tabla de arriba); faltan los pasos 2 a 7 en cada uno.~~
 
 1. ~~Con la sesión de `liga.heat.bcn@gmail.com` iniciada, en [sheets.new](https://sheets.new) crea un *spreadsheet* vacío y ponle nombre:~~
    - ~~Real: `HEAT Tournament Manager`~~
    - ~~Pruebas: `HEAT Tournament Manager (pruebas)`~~
-2. Menú **Extensions → Apps Script**. Se abre el editor del script ligado a ese *spreadsheet*.
-3. Renombra el proyecto (arriba a la izquierda) como `HEAT Backend API (prod)` (real) o `HEAT Backend API (test)` (pruebas).
-4. No pegues nada: `setup.gs` y la API los sube `npm run push:backend:test` / `push:backend:prod` (paso 8a). Haz ese paso antes de seguir y recarga el editor: verás `Code.gs` y `setup.gs` en **Files**.
-5. En el desplegable de funciones elige `setupSpreadsheet` y pulsa **Run**.
-6. Google pide autorización: elige la cuenta de la liga, **Advanced → Go to HEAT Backend API (unsafe)** y acepta. El aviso sale porque el script es tuyo y no está verificado por Google.
-7. Vuelve al *spreadsheet*: verás todas las pestañas de [DATA_MODEL.md](DATA_MODEL.md), con `Categories` y `Points` ya rellenas.
+2. ~~Menú **Extensions → Apps Script**. Se abre el editor del script ligado a ese *spreadsheet*.~~
+3. ~~Renombra el proyecto (arriba a la izquierda) como `HEAT Backend API (prod)` (real) o `HEAT Backend API (test)` (pruebas).~~
+4. ~~No pegues nada: `setup.gs` y la API los sube `npm run push:backend:test` / `push:backend:prod` (paso 8a). Haz ese paso antes de seguir y recarga el editor: verás `Code.gs` y `setup.gs` en **Files**.~~
+5. ~~En el desplegable de funciones elige `setupSpreadsheet` y pulsa **Run**.~~
+6. ~~Google pide autorización: elige la cuenta de la liga, **Advanced → Go to HEAT Backend API (unsafe)** y acepta. El aviso sale porque el script es tuyo y no está verificado por Google.~~
+7. ~~Vuelve al *spreadsheet*: verás todas las pestañas de [DATA_MODEL.md](DATA_MODEL.md), con `Categories` y `Points` ya rellenas.~~
 
-Puedes volver a ejecutar `setupSpreadsheet` sin miedo: no borra pestañas ni filas existentes.
+~~Puedes volver a ejecutar `setupSpreadsheet` sin miedo: no borra pestañas ni filas existentes.~~
 
-## 2. Rellenar los datos mínimos
+## ~~2. Rellenar los datos mínimos~~
 
-Pendiente en las hojas nuevas (los datos de las anteriores no se migran).
+~~Pendiente en las hojas nuevas (los datos de las anteriores no se migran).~~
 
-En los **dos** *spreadsheets*:
+~~En los **dos** *spreadsheets*:~~
 
-- `Admins`: el email con el que cada admin inicia sesión en la web (el tuyo y el de cada colaborador admin), con su nombre. No hace falta añadir la cuenta de la liga, que solo es la propietaria.
-- `Seasons`: una fila, por ejemplo `2027` | `Temporada 2027` | ✔ `isCurrent`.
+- ~~`Admins`: el email con el que cada admin inicia sesión en la web (el tuyo y el de cada colaborador admin), con su nombre. No hace falta añadir la cuenta de la liga, que solo es la propietaria.~~
+- ~~`Seasons`: una fila, por ejemplo `2027` | `Temporada 2027` | ✔ `isCurrent`.~~
 
-El primer campeonato lo puedes dejar para más adelante.
+~~El primer campeonato lo puedes dejar para más adelante.~~
 
-## 3. Dar acceso a colaboradores (opcional)
+## ~~3. Dar acceso a colaboradores (opcional)~~
 
-En el *spreadsheet* real: **Share** → email del colaborador → **Editor** (ADM-02). Si además debe ser admin en la web, añade su email a `Admins`. No publiques ni compartas el *spreadsheet* por enlace (RNF-04).
+~~En el *spreadsheet* real: **Share** → email del colaborador → **Editor** (ADM-02). Si además debe ser admin en la web, añade su email a `Admins`. No publiques ni compartas el *spreadsheet* por enlace (RNF-04).~~
 
 ## 4. ~~Activar la API de Apps Script~~
 
@@ -144,6 +144,8 @@ En el editor de Apps Script de **cada** *spreadsheet*, con la cuenta de la liga 
 Ninguno es una contraseña: me los puedes pegar en el chat. **No me pases** `~/.clasprc.json` ni ninguna contraseña.
 
 ## 9. GitHub Pages
+
+Las variables `VITE_*` y el fichero `.env` se explican en [ARCHITECTURE.md](ARCHITECTURE.md) §6.
 
 1. ~~Crea el repo `Heat-Tournament-Manager` en GitHub (si no existe) y sube el primer *commit*.~~
 2. ~~**Settings → Pages → Source: GitHub Actions**.~~

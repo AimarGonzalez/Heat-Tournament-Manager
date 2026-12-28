@@ -16,7 +16,7 @@ Requisitos funcionales en [REQUIREMENTS.md](REQUIREMENTS.md). Modelo de datos en
 
 | Capa | Herramienta | Por qué |
 |---|---|---|
-| Frontend | React + Vite + TypeScript en GitHub Pages | Ya está montado y es gratis |
+| Frontend | React + Vite + TypeScript en GitHub Pages | Ya está montado y es gratis (Vite: ver §6) |
 | Backend | Google Apps Script publicado como Web App | Gratis, JSON sobre HTTP, vive junto al spreadsheet |
 | Base de datos | Google Sheets | Edición manual trivial para admin y colaboradores |
 | Login | Google Identity Services (Google Sign-In) | Gratis; el *frontend* obtiene un *ID token* que Apps Script verifica |
@@ -116,3 +116,34 @@ Si más adelante hace falta login sin cuenta de Google o más volumen, Supabase 
 ### Abiertas
 
 Ninguna.
+
+## 6. Vite y la configuración (`.env`)
+
+### Qué es Vite y qué hace aquí
+
+Vite es la herramienta que convierte el código del *frontend* (React y TypeScript, en `src/`) en una web que el navegador entiende. Hace dos trabajos:
+
+- **Servidor de desarrollo** (`npm run dev`): sirve la web en `http://localhost:5173/Heat-Tournament-Manager/` y la recarga al instante cada vez que guardas un fichero. Solo la ves tú, mientras el comando está en marcha.
+- **Compilación** (`npm run build`): junta y minimiza todo el código en ficheros estáticos en `dist/`. Es lo que GitHub Pages publica; no hay servidor propio.
+
+También copia tal cual lo que hay en `public/` (el icono, `privacidad.html`, `terminos.html`) a la raíz de la web publicada. Por eso `public/privacidad.html` se sirve como `/privacidad.html`, sin `/public/`.
+
+Su configuración está en `vite.config.ts`: el prefijo de la web (`base: '/Heat-Tournament-Manager/'`, porque GitHub Pages la sirve en esa subruta), el alias `@shared` y el puerto 5173.
+
+### Variables de entorno y `.env`
+
+El *frontend* necesita datos que cambian según dónde se ejecuta: la URL de la API, el ID de cliente de Google y si debe usar datos de mentira (*mock*). No se escriben en el código; se leen de **variables de entorno** que Vite incrusta en la web al compilar (`import.meta.env`). Solo las que empiezan por `VITE_` llegan al navegador.
+
+| Variable | Qué es |
+|---|---|
+| `VITE_API_MODE` | `mock` (datos ficticios en memoria) o `http` (API real) |
+| `VITE_API_URL` | URL `/exec` del Web App real |
+| `VITE_API_URL_TEST` | URL `/exec` del Web App de pruebas (la usa el modo debug) |
+| `VITE_GOOGLE_CLIENT_ID` | ID de cliente OAuth del botón "Iniciar sesión con Google" |
+
+Dónde se ponen, según el caso:
+
+- **En tu ordenador (`npm run dev`):** en el fichero `.env` de la raíz del repo, con líneas `NOMBRE=valor`. Se crea copiando `.env.example` (la plantilla, que sí está en git). `.env` está en `.gitignore`: es tuyo y no se sube. Si no existe, la web arranca en modo *mock*.
+- **En la web publicada:** en GitHub, **Settings → Secrets and variables → Actions → Variables**. El *workflow* `deploy.yml` las pasa al `npm run build`. Si `VITE_API_URL` está vacía, publica en modo *mock*.
+
+Ninguna de estas variables es secreta: acaban dentro del JavaScript público. Los secretos (si los hubiera) no pueden ir en `VITE_*`. Cambiar una variable exige volver a compilar: en local, reinicia `npm run dev`; en GitHub, relanza el despliegue.
