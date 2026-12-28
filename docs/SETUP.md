@@ -160,7 +160,7 @@ Las variables `VITE_*` y el fichero `.env` se explican en [ARCHITECTURE.md](ARCH
 
 - [x] **1.** Crea el repo `Heat-Tournament-Manager` en GitHub (si no existe) y sube el primer *commit*.
 - [x] **2.** **Settings → Pages → Source: GitHub Actions**.
-- [ ] **3.** **Settings → Secrets and variables → Actions → Variables** y añade (`VITE_GOOGLE_CLIENT_ID` ya está hecha; faltan las dos URL de la Web App):
+- [x] **3.** **Settings → Secrets and variables → Actions → Variables** y añade (`VITE_GOOGLE_CLIENT_ID` ya está hecha; faltan las dos URL de la Web App):
 
 | Variable | Valor |
 |---|---|
@@ -174,9 +174,9 @@ El *workflow* de despliegue lo añado yo con el código del *frontend*.
 
 Hazla cuando estén hechos los pasos 5 a 9. Hasta que `VITE_API_URL` apunte a un Web App, la web publicada está en modo *mock* y no lee tus *spreadsheets*: verás datos ficticios y el selector "Entrar como…" en lugar del botón de Google.
 
-- [ ] La web publicada (`https://<tu-usuario-de-github>.github.io/Heat-Tournament-Manager/`) se ha vuelto a desplegar tras crear `VITE_API_URL` (Actions → **Re-run all jobs** o un *push* a `main`).
-- [ ] Muestra el botón **Sign in with Google**, no el selector de usuarios de prueba.
-- [ ] Los datos coinciden con el *spreadsheet* real: temporada, categorías y jugadores.
-- [ ] Entra con una cuenta de Google que no esté en **Test users**: debe dejarte pasar (si no, la app sigue en **Testing**; mientras lo esté, solo entran los usuarios de esa lista y la sesión caduca a los 7 días).
-- [ ] La cuenta que figura en `Admins` ve las opciones de administración; una que no, no.
-- [ ] En modo debug, la web lee el *spreadsheet* de pruebas y no el real.
+- [x] La web publicada (`https://<tu-usuario-de-github>.github.io/Heat-Tournament-Manager/`) se ha vuelto a desplegar tras crear `VITE_API_URL` (Actions → **Re-run all jobs** o un *push* a `main`).
+- [x] Muestra el botón **Sign in with Google**, no el selector de usuarios de prueba.
+- [x] Los datos coinciden con el *spreadsheet* real: temporada, categorías y jugadores.
+- [x] Entra con una cuenta de Google que no esté en **Test users**: debe dejarte pasar (si no, la app sigue en **Testing**; mientras lo esté, solo entran los usuarios de esa lista y la sesión caduca a los 7 días).
+- [x] La cuenta que figura en `Admins` ve las opciones de administración; una que no, no.
+- [x] En modo debug, la web lee el *spreadsheet* de pruebas y no el real.
