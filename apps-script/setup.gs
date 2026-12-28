@@ -85,11 +85,12 @@ function applyValidation(spreadsheet, tab) {
   tab.columns.forEach((column, index) => {
     if (TIME_COLUMNS.includes(column)) {
       // Plain text: time cells come back as 1899-anchored dates with odd timezone offsets.
+      // The rule has no argument separators so it works in any spreadsheet locale.
       const timeRange = sheet.getRange(2, index + 1, sheet.getMaxRows() - 1, 1);
       timeRange.setNumberFormat('@');
       timeRange.setDataValidation(SpreadsheetApp.newDataValidation()
-        .requireFormulaSatisfied('=REGEXMATCH(TO_TEXT(' + timeRange.getCell(1, 1).getA1Notation() +
-          '), "^([01][0-9]|2[0-3]):[0-5][0-9]$")')
+        .requireFormulaSatisfied('=ISNUMBER(TIMEVALUE(' + timeRange.getCell(1, 1).getA1Notation() +
+          '))*(LEN(' + timeRange.getCell(1, 1).getA1Notation() + ')=5)')
         .setAllowInvalid(false)
         .setHelpText('Hora en formato HH:mm, por ejemplo 17:30')
         .build());
