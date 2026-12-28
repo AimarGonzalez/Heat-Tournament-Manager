@@ -96,19 +96,23 @@ El script de cada *spreadsheet* solo tiene `setup.gs`. Primero se sube el códig
 ### 8a. Subir el código de la API
 
 1. Copia el **Script ID** de cada script **nuevo**: Apps Script → ⚙ Project Settings. Son distintos de los anteriores.
-2. Con `clasp login` hecho (paso 7), desde la raíz del repo, apunta `.clasp.json` al script de **pruebas** (primero el de pruebas):
+2. Con `clasp login` hecho (paso 7), pon cada ID en su fichero de la raíz del repo: `.clasp.test.json` (pruebas) y `.clasp.prod.json` (real). Tienen este formato y **van en git**: el `Script ID` no da acceso por sí solo, y así cualquier persona o agente sabe a qué script sube:
 
-```bash
-echo '{"scriptId":"<ID-del-script-de-pruebas>","rootDir":"backend/dist"}' > .clasp.json
+```json
+{ "scriptId": "<Script ID>", "rootDir": "backend/dist" }
 ```
 
-3. Compila y sube:
+3. Compila y sube, primero a pruebas:
 
 ```bash
-npm run push:backend
+npm run push:backend:test
 ```
 
-4. Repite con el ID del script **real**. `.clasp.json` está en `.gitignore`.
+4. Cuando pruebas funcione, sube al real:
+
+```bash
+npm run push:backend:prod
+```
 
 Cada `push` sustituye los ficheros del script por los de `backend/dist` (`Code.js` y `appsscript.json`). El `setup.gs` del paso 1 desaparece del script, pero ya no hace falta: las pestañas se quedan en la hoja.
 
@@ -120,7 +124,7 @@ En el editor de Apps Script de **cada** *spreadsheet*, con la cuenta de la liga 
 2. Execute as: **Me** (la cuenta de la liga). Who has access: **Anyone**.
 3. La primera vez que se vuelva a desplegar con la función de imágenes, Apps Script pedirá **permiso de Drive**: acéptalo (Review permissions → tu cuenta → Allow).
 4. Copia la **URL de la aplicación web** (termina en `/exec`).
-5. Si más tarde vuelves a subir código con `push:backend`, hay que crear una **nueva versión** en **Deploy → Manage deployments → Edit → Version: New version**; la URL no cambia.
+5. Si más tarde vuelves a subir código con `push:backend:test` o `push:backend:prod`, hay que crear una **nueva versión** en **Deploy → Manage deployments → Edit → Version: New version**; la URL no cambia.
 
 "Anyone" es necesario para que la web pública lea sin iniciar sesión; la API filtra los datos privados y comprueba la identidad en cada escritura.
 

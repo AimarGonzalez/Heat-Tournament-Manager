@@ -20,7 +20,7 @@
 - [x] Crear el *OAuth client ID* y guardarlo en `.env` y en la variable de GitHub `VITE_GOOGLE_CLIENT_ID` ([SETUP.md](SETUP.md) paso 5, puntos 3 y 4).
 - [ ] Pantalla de consentimiento: correo de soporte de la liga, URL de privacidad y términos, y publicar la app ([SETUP.md](SETUP.md) paso 5, punto 2).
 - [ ] Configurar GitHub Pages y sus variables ([SETUP.md](SETUP.md) paso 9). Hasta que existan las variables, el despliegue publica la demo en modo *mock*.
-- [ ] Subir el *backend* a los scripts nuevos con `npm run push:backend` ([SETUP.md](SETUP.md) paso 8a), publicar los Web App (8b), poner `VITE_API_URL` y `VITE_API_URL_TEST` y probar de punta a punta con Google real.
+- [ ] Subir el *backend* a los scripts nuevos con `npm run push:backend:test` y `npm run push:backend:prod` ([SETUP.md](SETUP.md) paso 8a), publicar los Web App (8b), poner `VITE_API_URL` y `VITE_API_URL_TEST` y probar de punta a punta con Google real.
 
 ## Desarrollo
 

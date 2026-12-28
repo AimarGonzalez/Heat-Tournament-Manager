@@ -11,7 +11,7 @@ npm run dev
 
 Sin configuración arranca en modo *mock* (datos ficticios en memoria, sin *backend*). Copia `.env.example` a `.env` para cambiarlo.
 
-Otros comandos: `npm test`, `npm run lint`, `npm run build`, `npm run build:backend`, `npm run push:backend` (clasp; ver [SETUP.md](docs/SETUP.md)).
+Otros comandos: `npm test`, `npm run lint`, `npm run build`, `npm run build:backend`, `npm run push:backend:test` y `npm run push:backend:prod` (clasp; ver [SETUP.md](docs/SETUP.md)).
 
 ## Local y publicado
 

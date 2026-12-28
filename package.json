@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "lint": "eslint .",
     "build:backend": "tsx scripts/build-backend.ts",
-    "push:backend": "npm run build:backend && clasp push"
+    "push:backend:test": "npm run build:backend && clasp push --force -P .clasp.test.json",
+    "push:backend:prod": "npm run build:backend && clasp push --force -P .clasp.prod.json"
   },
   "dependencies": {
     "bootstrap": "^5.3.9",

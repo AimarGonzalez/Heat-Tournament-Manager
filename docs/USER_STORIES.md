@@ -30,7 +30,7 @@ Base sobre la que trabajan todas las historias. Sigue [ARCHITECTURE.md](ARCHITEC
 
 Plan:
 1. Vite + React 19 + TypeScript + react-bootstrap + bootstrap-icons + react-router (`HashRouter`, por GitHub Pages). `base: '/Heat-Tournament-Manager/'`.
-2. Vitest (+ Testing Library y jsdom para `src/`), ESLint como en `Heat-GP-Bertran`. *Scripts*: `dev`, `build`, `test`, `lint`, `build:backend`, `push:backend` (clasp).
+2. Vitest (+ Testing Library y jsdom para `src/`), ESLint como en `Heat-GP-Bertran`. *Scripts*: `dev`, `build`, `test`, `lint`, `build:backend`, `push:backend:test`, `push:backend:prod` (clasp).
 3. Carpetas `shared/domain`, `shared/api`, `backend/src`, `src/{app,modules,ui,api}` con alias `@shared`.
 4. `shared/domain/types.ts`: un tipo por pestaña de [DATA_MODEL.md](DATA_MODEL.md) y `displayName(player)` (alias o nombre, JUG-04).
 5. `shared/api/contract.ts`: contrato de las acciones de R1 (ver abajo) y el sobre de respuesta.
