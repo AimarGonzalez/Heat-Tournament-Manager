@@ -88,8 +88,8 @@ En el editor de Apps Script de cada *spreadsheet*: **Project Settings (⚙) → 
 | `ENVIRONMENT` | `production` | `test` |
 | `AVATAR_FOLDER_ID` | ID de la carpeta real (paso 6) | ID de la carpeta de pruebas (paso 6) |
 
-- [ ] Script de test (`HEAT Backend API (test)`): las tres propiedades puestas.
-- [ ] Script de prod (`HEAT Backend API (prod)`): las tres propiedades puestas.
+- [x] Script de test (`HEAT Backend API (test)`): las tres propiedades puestas.
+- [x] Script de prod (`HEAT Backend API (prod)`): las tres propiedades puestas.
 
 La API usa `OAUTH_CLIENT_ID` para comprobar que el *ID token* es de esta web, y `ENVIRONMENT` para avisar en modo debug.
 
@@ -101,22 +101,22 @@ La API usa `OAUTH_CLIENT_ID` para comprobar que el *ID token* es de esta web, y 
 
 El script de cada *spreadsheet* empieza vacío. Primero se sube el código de la API (8a) y después se publica (8b). Si publicas antes de subirlo, la URL no responderá a la API.
 
-### 8a. Subir el código de la API
+### 8a. Subir el código de la API (hecho en test y prod)
 
-- [ ] 1. Copia el **Script ID** de cada script **nuevo**: Apps Script → ⚙ Project Settings. Son distintos de los anteriores.
-- [ ] 2. Con `clasp login` hecho (paso 7), pon cada ID en su fichero de la raíz del repo: `.clasp.test.json` (pruebas) y `.clasp.prod.json` (real). Tienen este formato y **van en git**: el `Script ID` no da acceso por sí solo, y así cualquier persona o agente sabe a qué script sube:
+- [x] 1. Copia el **Script ID** de cada script **nuevo**: Apps Script → ⚙ Project Settings. Son distintos de los anteriores.
+- [x] 2. Con `clasp login` hecho (paso 7), pon cada ID en su fichero de la raíz del repo: `.clasp.test.json` (pruebas) y `.clasp.prod.json` (real). Tienen este formato y **van en git**: el `Script ID` no da acceso por sí solo, y así cualquier persona o agente sabe a qué script sube:
 
 ```json
 { "scriptId": "<Script ID>", "rootDir": "backend/dist" }
 ```
 
-- [ ] 3. Compila y sube, primero a pruebas:
+- [x] 3. Compila y sube, primero a pruebas:
 
 ```bash
 npm run push:backend:test
 ```
 
-- [ ] 4. Cuando pruebas funcione, sube al real:
+- [x] 4. Cuando pruebas funcione, sube al real:
 
 ```bash
 npm run push:backend:prod
