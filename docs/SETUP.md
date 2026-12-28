@@ -51,22 +51,21 @@ Sirve para el botón "Iniciar sesión con Google".
 - [x] 1. Entra en [console.cloud.google.com](https://console.cloud.google.com) y crea un proyecto llamado `heat-tournament-manager`.
 - [ ] 2. Pantalla de consentimiento: en la consola, **Google Auth Platform** (o **APIs & Services → OAuth consent screen**), con la cuenta de la liga. Tiene tres pestañas que usamos: **Branding**, **Audience** y **Data Access**.
    - [x] Tipo de usuario (**Audience → User type**): **External**.
-   - [ ] **Branding → App information:**
+   - [x] **Branding → App information:**
      - [x] App name: `HEAT Tournament Manager`.
-     - [ ] User support email: `liga.heat.bcn@gmail.com`. La lista solo ofrece la cuenta con la que has entrado en la consola y los grupos que gestionas, así que entra con la cuenta de la liga (si el proyecto lo creó otra cuenta, añade la de la liga en **IAM & Admin → IAM → Grant access** con rol **Owner**).
-   - [ ] **Branding → App domain:**
-     - [ ] Application home page: `https://<tu-usuario-de-github>.github.io/Heat-Tournament-Manager/`
-     - [ ] Application privacy policy link: `https://<tu-usuario-de-github>.github.io/Heat-Tournament-Manager/privacidad.html` (fichero `public/privacidad.html`; **Google la exige para publicar**).
+     - [x] User support email: `liga.heat.bcn@gmail.com`. La lista solo ofrece la cuenta con la que has entrado en la consola y los grupos que gestionas, así que entra con la cuenta de la liga (si el proyecto lo creó otra cuenta, añade la de la liga en **IAM & Admin → IAM → Grant access** con rol **Owner**).
+   - [x] **Branding → App domain:**
+     - [x] Application home page: `https://<tu-usuario-de-github>.github.io/Heat-Tournament-Manager/`
+     - [x] Application privacy policy link: `https://<tu-usuario-de-github>.github.io/Heat-Tournament-Manager/privacidad.html` (fichero `public/privacidad.html`; **Google la exige para publicar**).
      - [ ] Application Terms of Service link: `.../terminos.html` (fichero `public/terminos.html`; opcional).
-     - [ ] Authorised domains: `<tu-usuario-de-github>.github.io`.
-   - [ ] **Branding → App logo:** déjalo vacío (subir un logo obliga a verificar la app).
-   - [ ] **Branding → Developer contact information:** `liga.heat.bcn@gmail.com`. Pulsa **Save**.
+     - [x] Authorised domains: `<tu-usuario-de-github>.github.io`.
+   - [x] **Branding → App logo:** déjalo vacío (subir un logo obliga a verificar la app).
+   - [x] **Branding → Developer contact information:** `liga.heat.bcn@gmail.com`. Pulsa **Save**.
    - [x] **Data Access:** no añadas ningún *scope* (basta con `openid`, `email` y `profile`, que van por defecto).
-   - [ ] **Publicar la app** (hazlo después de guardar Branding):
-     - [ ] 1. Ve a **Audience**. En **Publishing status** verás **Testing**.
-     - [ ] 2. Pulsa **Publish app** y, en el cuadro de confirmación, **Confirm**. Si el botón sale desactivado, pasa el ratón por encima: indica qué falta en Branding (nombre, correo de soporte, página de inicio o política de privacidad).
-     - [ ] 3. El estado cambia a **In production**. Con estos *scopes* básicos y sin logo, Google no pide verificación.
-     - [ ] 4. Comprobación: abre la web y entra con una cuenta de Google que no esté en la lista de **Test users**. Mientras la app esté en **Testing**, solo pueden entrar los usuarios de esa lista y la sesión caduca a los 7 días.
+   - [ ] **Publicar la app** (hazlo después de guardar Branding; la comprobación de que entra cualquier cuenta está en el paso 10):
+     - [x] 1. Ve a **Audience**. En **Publishing status** verás **Testing**.
+     - [x] 2. Pulsa **Publish app** y, en el cuadro de confirmación, **Confirm**. Si el botón sale desactivado, pasa el ratón por encima: indica qué falta en Branding (nombre, correo de soporte, página de inicio o política de privacidad).
+     - [x] 3. El estado cambia a **In production**. Con estos *scopes* básicos y sin logo, Google no pide verificación.
 - [x] 3. **APIs y servicios → Credenciales → Crear credenciales → ID de cliente de OAuth**: aplicación web `HEAT web`, con los orígenes `http://localhost:5173` y `https://<tu-usuario-de-github>.github.io`, sin URI de redirección.
 - [x] 4. Copia el **ID de cliente** (termina en `.apps.googleusercontent.com`). No es secreto: va en el *frontend*. Ya está en `.env` y en la variable de GitHub; no cambia con las hojas nuevas.
 
@@ -172,3 +171,14 @@ Las variables `VITE_*` y el fichero `.env` se explican en [ARCHITECTURE.md](ARCH
 | `VITE_API_URL_TEST` | URL de la Web App de pruebas |
 
 El *workflow* de despliegue lo añado yo con el código del *frontend*.
+
+## 10. Comprobación final
+
+Hazla cuando estén hechos los pasos 5 a 9. Hasta que `VITE_API_URL` apunte a un Web App, la web publicada está en modo *mock* y no lee tus *spreadsheets*: verás datos ficticios y el selector "Entrar como…" en lugar del botón de Google.
+
+- [ ] La web publicada (`https://<tu-usuario-de-github>.github.io/Heat-Tournament-Manager/`) se ha vuelto a desplegar tras crear `VITE_API_URL` (Actions → **Re-run all jobs** o un *push* a `main`).
+- [ ] Muestra el botón **Sign in with Google**, no el selector de usuarios de prueba.
+- [ ] Los datos coinciden con el *spreadsheet* real: temporada, categorías y jugadores.
+- [ ] Entra con una cuenta de Google que no esté en **Test users**: debe dejarte pasar (si no, la app sigue en **Testing**; mientras lo esté, solo entran los usuarios de esa lista y la sesión caduca a los 7 días).
+- [ ] La cuenta que figura en `Admins` ve las opciones de administración; una que no, no.
+- [ ] En modo debug, la web lee el *spreadsheet* de pruebas y no el real.
