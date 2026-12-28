@@ -18,11 +18,11 @@ Repite estos pasos dos veces: una para el real y otra para el de pruebas. Los *s
 1. ~~Con la sesión de `liga.heat.bcn@gmail.com` iniciada, en [sheets.new](https://sheets.new) crea un *spreadsheet* vacío y ponle nombre:~~
    - ~~Real: `HEAT Tournament Manager`~~
    - ~~Pruebas: `HEAT Tournament Manager (pruebas)`~~
-2. Menú **Extensiones → Apps Script**. Se abre el editor del script ligado a ese *spreadsheet*.
-3. Renombra el proyecto (arriba a la izquierda) como `HEAT API` o `HEAT API (pruebas)`.
-4. Borra el contenido de `Código.gs` y pega el de [`apps-script/setup.gs`](apps-script/setup.gs). Guarda.
-5. En el desplegable de funciones elige `setupSpreadsheet` y pulsa **Ejecutar**.
-6. Google pide autorización: elige la cuenta de la liga, **Configuración avanzada → Ir a HEAT API (no seguro)** y acepta. El aviso sale porque el script es tuyo y no está verificado por Google.
+2. Menú **Extensions → Apps Script**. Se abre el editor del script ligado a ese *spreadsheet*.
+3. Renombra el proyecto (arriba a la izquierda) como `HEAT Backend API` (real) o `HEAT Backend API (test)` (pruebas).
+4. Deja `Code.gs` como está y crea un fichero aparte: **Files → + → Script**, llámalo `setup` (queda como `setup.gs`) y pega el contenido de [`apps-script/setup.gs`](apps-script/setup.gs). Guarda.
+5. En el desplegable de funciones elige `setupSpreadsheet` y pulsa **Run**.
+6. Google pide autorización: elige la cuenta de la liga, **Advanced → Go to HEAT Backend API (unsafe)** y acepta. El aviso sale porque el script es tuyo y no está verificado por Google.
 7. Vuelve al *spreadsheet*: verás todas las pestañas de [DATA_MODEL.md](DATA_MODEL.md), con `Categories` y `Points` ya rellenas.
 
 Puedes volver a ejecutar `setupSpreadsheet` sin miedo: no borra pestañas ni filas existentes.
@@ -40,7 +40,7 @@ El primer campeonato lo puedes dejar para más adelante.
 
 ## 3. Dar acceso a colaboradores (opcional)
 
-En el *spreadsheet* real: **Compartir** → email del colaborador → **Editor** (ADM-02). Si además debe ser admin en la web, añade su email a `Admins`. No publiques ni compartas el *spreadsheet* por enlace (RNF-04).
+En el *spreadsheet* real: **Share** → email del colaborador → **Editor** (ADM-02). Si además debe ser admin en la web, añade su email a `Admins`. No publiques ni compartas el *spreadsheet* por enlace (RNF-04).
 
 ## 4. ~~Activar la API de Apps Script~~
 
@@ -64,7 +64,7 @@ Sirve para el botón "Iniciar sesión con Google".
 
 Pendiente: los scripts nuevos empiezan sin propiedades.
 
-En el editor de Apps Script de **cada** *spreadsheet*: **Configuración del proyecto (⚙) → Propiedades del script → Añadir propiedad**:
+En el editor de Apps Script de **cada** *spreadsheet*: **Project Settings (⚙) → Script Properties → Add script property**:
 
 | Propiedad | Real | Pruebas |
 |---|---|---|
@@ -95,7 +95,7 @@ El script de cada *spreadsheet* solo tiene `setup.gs`. Primero se sube el códig
 
 ### 8a. Subir el código de la API
 
-1. Copia el **ID de secuencia de comandos** de cada script **nuevo**: Apps Script → ⚙ Configuración del proyecto. Son distintos de los anteriores.
+1. Copia el **Script ID** de cada script **nuevo**: Apps Script → ⚙ Project Settings. Son distintos de los anteriores.
 2. Con `clasp login` hecho (paso 7), desde la raíz del repo, apunta `.clasp.json` al script de **pruebas** (primero el de pruebas):
 
 ```bash
@@ -110,25 +110,25 @@ npm run push:backend
 
 4. Repite con el ID del script **real**. `.clasp.json` está en `.gitignore`.
 
-Cada `push` sustituye el contenido del script (incluido `setup.gs`, que ya no hace falta: las pestañas se quedan en la hoja).
+Cada `push` sustituye los ficheros del script por los de `backend/dist` (`Code.js` y `appsscript.json`). El `setup.gs` del paso 1 desaparece del script, pero ya no hace falta: las pestañas se quedan en la hoja.
 
 ### 8b. Publicar como Web App
 
 En el editor de Apps Script de **cada** *spreadsheet*, con la cuenta de la liga y después de 8a:
 
-1. **Implementar → Nueva implementación → Tipo: Aplicación web**.
-2. Ejecutar como: **Yo** (la cuenta de la liga). Quién tiene acceso: **Cualquier usuario**.
-3. La primera vez que se vuelva a desplegar con la función de imágenes, Apps Script pedirá **permiso de Drive**: acéptalo (Revisar permisos → tu cuenta → Permitir).
+1. **Deploy → New deployment → Type: Web app**.
+2. Execute as: **Me** (la cuenta de la liga). Who has access: **Anyone**.
+3. La primera vez que se vuelva a desplegar con la función de imágenes, Apps Script pedirá **permiso de Drive**: acéptalo (Review permissions → tu cuenta → Allow).
 4. Copia la **URL de la aplicación web** (termina en `/exec`).
-5. Si más tarde vuelves a subir código con `push:backend`, hay que crear una **nueva versión** en **Implementar → Administrar implementaciones → Editar → Nueva versión**; la URL no cambia.
+5. Si más tarde vuelves a subir código con `push:backend`, hay que crear una **nueva versión** en **Deploy → Manage deployments → Edit → Version: New version**; la URL no cambia.
 
-"Cualquier usuario" es necesario para que la web pública lea sin iniciar sesión; la API filtra los datos privados y comprueba la identidad en cada escritura.
+"Anyone" es necesario para que la web pública lea sin iniciar sesión; la API filtra los datos privados y comprueba la identidad en cada escritura.
 
 ### Valores que necesito
 
 | Valor | Dónde está | ¿Secreto? |
 |---|---|---|
-| ID del script real | Apps Script → ⚙ Configuración del proyecto → ID | No |
+| ID del script real | Apps Script → ⚙ Project Settings → ID | No |
 | ID del script de pruebas | Ídem, en el de pruebas | No |
 | ID de cliente OAuth | Paso 5 | No |
 | URL de la Web App real | Paso 8 (más adelante) | No, pero no la difundas |
