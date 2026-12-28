@@ -67,20 +67,20 @@ Sirve para el botón "Iniciar sesión con Google".
      - [x] 2. Pulsa **Publish app** y, en el cuadro de confirmación, **Confirm**. Si el botón sale desactivado, pasa el ratón por encima: indica qué falta en Branding (nombre, correo de soporte, página de inicio o política de privacidad).
      - [x] 3. El estado cambia a **In production**. Con estos *scopes* básicos y sin logo, Google no pide verificación.
 - [x] 3. **APIs y servicios → Credenciales → Crear credenciales → ID de cliente de OAuth**: aplicación web `HEAT web`, con los orígenes `http://localhost:5173` y `https://<tu-usuario-de-github>.github.io`, sin URI de redirección.
-- [x] 4. Copia el **ID de cliente** (termina en `.apps.googleusercontent.com`). No es secreto: va en el *frontend*. Ya está en `.env` y en la variable de GitHub; no cambia con las hojas nuevas.
+- [x] 4. Copia el **ID de cliente**: `170713796075-9tjp57s2bvlgms7tf8khf47edu61q50p.apps.googleusercontent.com`. No es secreto: va en el *frontend*. Ya está en `.env` y en la variable de GitHub; no cambia con las hojas nuevas.
 
 ## 6. Configurar las propiedades del script
 
 Los scripts nuevos empiezan sin propiedades.
 
-- [ ] Script de test: `OAUTH_CLIENT_ID`, `ENVIRONMENT=test` y `AVATAR_FOLDER_ID` (carpeta de pruebas) puestas.
-- [ ] Script de prod: `OAUTH_CLIENT_ID`, `ENVIRONMENT=production` y `AVATAR_FOLDER_ID` (carpeta real) puestas.
+- [ ] Script de test: `OAUTH_CLIENT_ID=170713796075-9tjp57s2bvlgms7tf8khf47edu61q50p.apps.googleusercontent.com`, `ENVIRONMENT=test` y `AVATAR_FOLDER_ID` (carpeta de pruebas) puestas.
+- [ ] Script de prod: `OAUTH_CLIENT_ID=170713796075-9tjp57s2bvlgms7tf8khf47edu61q50p.apps.googleusercontent.com`, `ENVIRONMENT=production` y `AVATAR_FOLDER_ID` (carpeta real) puestas.
 
 En el editor de Apps Script de **cada** *spreadsheet*: **Project Settings (⚙) → Script Properties → Add script property**:
 
 | Propiedad | Real | Pruebas |
 |---|---|---|
-| `OAUTH_CLIENT_ID` | el ID de cliente del paso 5 | el mismo |
+| `OAUTH_CLIENT_ID` | `170713796075-9tjp57s2bvlgms7tf8khf47edu61q50p.apps.googleusercontent.com` | el mismo |
 | `ENVIRONMENT` | `production` | `test` |
 | `AVATAR_FOLDER_ID` | ID de la carpeta de Drive del paso 6b (real) | ID de la carpeta de pruebas |
 
@@ -147,7 +147,7 @@ En el editor de Apps Script de **cada** *spreadsheet*, con la cuenta de la liga 
 |---|---|---|
 | ID del script real | Apps Script → ⚙ Project Settings → ID | No |
 | ID del script de pruebas | Ídem, en el de pruebas | No |
-| ID de cliente OAuth | Paso 5 | No |
+| ID de cliente OAuth | Paso 5: `170713796075-9tjp57s2bvlgms7tf8khf47edu61q50p.apps.googleusercontent.com` | No |
 | URL de la Web App real | Paso 8 (más adelante) | No, pero no la difundas |
 | URL de la Web App de pruebas | Paso 8 (más adelante) | No, pero no la difundas |
 | ID de la carpeta de imágenes real | Paso 6b | No |
@@ -166,7 +166,7 @@ Las variables `VITE_*` y el fichero `.env` se explican en [ARCHITECTURE.md](ARCH
 
 | Variable | Valor |
 |---|---|
-| `VITE_GOOGLE_CLIENT_ID` (hecha) | ID de cliente OAuth |
+| `VITE_GOOGLE_CLIENT_ID` (hecha) | `170713796075-9tjp57s2bvlgms7tf8khf47edu61q50p.apps.googleusercontent.com` |
 | `VITE_API_URL` | URL de la Web App real |
 | `VITE_API_URL_TEST` | URL de la Web App de pruebas |
 
