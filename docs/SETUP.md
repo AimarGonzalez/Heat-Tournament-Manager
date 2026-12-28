@@ -69,7 +69,16 @@ Sirve para el botón "Iniciar sesión con Google".
 - [x] 3. **APIs y servicios → Credenciales → Crear credenciales → ID de cliente de OAuth**: aplicación web `HEAT web`, con los orígenes `http://localhost:5173` y `https://<tu-usuario-de-github>.github.io`, sin URI de redirección.
 - [x] 4. Copia el **ID de cliente**: `170713796075-9tjp57s2bvlgms7tf8khf47edu61q50p.apps.googleusercontent.com`. No es secreto: va en el *frontend*. Ya está en `.env` y en la variable de GitHub; no cambia con las hojas nuevas.
 
-## 6. Configurar las propiedades del script
+## 6. Carpeta de Drive para las imágenes de perfil
+
+Si ya creaste las carpetas con la cuenta de la liga, vale con reutilizarlas. Si las creó otra cuenta, créalas de nuevo.
+
+- [ ] 1. En el Drive de la cuenta de la liga crea **dos carpetas**: una para el entorno real (por ejemplo `HEAT imágenes`) y otra para pruebas (`HEAT imágenes (pruebas)`). No hace falta compartirlas: la API comparte cada imagen por enlace al subirla.
+- [ ] 2. Abre cada carpeta y copia su **ID**: es el último trozo de la URL (`https://drive.google.com/drive/folders/<ID>`).
+
+Los IDs se usan en el paso 6b, en la propiedad `AVATAR_FOLDER_ID`. Sin esa propiedad, subir una imagen de perfil responde "Falta configurar la carpeta de imágenes".
+
+### 6b. Configurar las propiedades del script
 
 Los scripts nuevos empiezan sin propiedades.
 
@@ -82,19 +91,9 @@ En el editor de Apps Script de **cada** *spreadsheet*: **Project Settings (⚙) 
 |---|---|---|
 | `OAUTH_CLIENT_ID` | `170713796075-9tjp57s2bvlgms7tf8khf47edu61q50p.apps.googleusercontent.com` | el mismo |
 | `ENVIRONMENT` | `production` | `test` |
-| `AVATAR_FOLDER_ID` | ID de la carpeta de Drive del paso 6b (real) | ID de la carpeta de pruebas |
+| `AVATAR_FOLDER_ID` | ID de la carpeta real (paso 6) | ID de la carpeta de pruebas (paso 6) |
 
 La API usa `OAUTH_CLIENT_ID` para comprobar que el *ID token* es de esta web, y `ENVIRONMENT` para avisar en modo debug.
-
-### 6b. Carpeta de Drive para las imágenes de perfil
-
-Si ya creaste las carpetas con la cuenta de la liga, vale con reutilizarlas. Si las creó otra cuenta, créalas de nuevo.
-
-- [ ] 1. En el Drive de la cuenta de la liga crea **dos carpetas**: una para el entorno real (por ejemplo `HEAT imágenes`) y otra para pruebas (`HEAT imágenes (pruebas)`). No hace falta compartirlas: la API comparte cada imagen por enlace al subirla.
-- [ ] 2. Abre cada carpeta y copia su **ID**: es el último trozo de la URL (`https://drive.google.com/drive/folders/<ID>`).
-- [ ] 3. Guarda cada ID en la propiedad `AVATAR_FOLDER_ID` del script del entorno correspondiente (tabla anterior).
-
-Sin esta propiedad, subir una imagen de perfil responde "Falta configurar la carpeta de imágenes".
 
 ## 7. Instalar `clasp` (para que yo pueda subir el código)
 
@@ -150,8 +149,8 @@ En el editor de Apps Script de **cada** *spreadsheet*, con la cuenta de la liga 
 | ID de cliente OAuth | Paso 5: `170713796075-9tjp57s2bvlgms7tf8khf47edu61q50p.apps.googleusercontent.com` | No |
 | URL de la Web App real | Paso 8 (más adelante) | No, pero no la difundas |
 | URL de la Web App de pruebas | Paso 8 (más adelante) | No, pero no la difundas |
-| ID de la carpeta de imágenes real | Paso 6b | No |
-| ID de la carpeta de imágenes de pruebas | Paso 6b | No |
+| ID de la carpeta de imágenes real | Paso 6 | No |
+| ID de la carpeta de imágenes de pruebas | Paso 6 | No |
 | Usuario de GitHub | — | No |
 
 Ninguno es una contraseña: me los puedes pegar en el chat. **No me pases** `~/.clasprc.json` ni ninguna contraseña.

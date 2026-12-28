@@ -13,8 +13,8 @@
 - [x] Crear el spreadsheet real y el de pruebas en la cuenta de la liga ([SETUP.md](SETUP.md) paso 1.1).
 - [x] En las hojas nuevas: pestañas con `setupSpreadsheet`, `Admins` y `Seasons` ([SETUP.md](SETUP.md) pasos 1 a 3).
 - [x] Activar la API de Apps Script e instalar `clasp` con la cuenta de la liga ([SETUP.md](SETUP.md) pasos 4 y 7).
-- [ ] Configurar las propiedades de los scripts nuevos ([SETUP.md](SETUP.md) paso 6).
-- [ ] Crear una carpeta de Drive por entorno para las imágenes de perfil y poner su ID en la propiedad `AVATAR_FOLDER_ID` ([SETUP.md](SETUP.md) paso 6b).
+- [ ] Crear una carpeta de Drive por entorno para las imágenes de perfil ([SETUP.md](SETUP.md) paso 6).
+- [ ] Configurar las propiedades de los scripts nuevos, con el ID de la carpeta en `AVATAR_FOLDER_ID` ([SETUP.md](SETUP.md) paso 6b).
 - [ ] Publicar Apps Script como Web App cuando haya código de API ([SETUP.md](SETUP.md) paso 8).
 - [x] Crear el proyecto `heat-tournament-manager` en Google Cloud y publicar la pantalla de consentimiento de OAuth, externa y en producción ([SETUP.md](SETUP.md) paso 5, puntos 1 y 2).
 - [x] Crear el *OAuth client ID* y guardarlo en `.env` y en la variable de GitHub `VITE_GOOGLE_CLIENT_ID` ([SETUP.md](SETUP.md) paso 5, puntos 3 y 4).
