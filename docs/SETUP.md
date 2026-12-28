@@ -20,7 +20,7 @@ Repite estos pasos dos veces: una para el real y otra para el de pruebas. Los *s
    - ~~Pruebas: `HEAT Tournament Manager (pruebas)`~~
 2. Menú **Extensions → Apps Script**. Se abre el editor del script ligado a ese *spreadsheet*.
 3. Renombra el proyecto (arriba a la izquierda) como `HEAT Backend API (prod)` (real) o `HEAT Backend API (test)` (pruebas).
-4. Deja `Code.gs` como está y crea un fichero aparte: **Files → + → Script**, llámalo `setup` (queda como `setup.gs`) y pega el contenido de [`apps-script/setup.gs`](apps-script/setup.gs). Guarda.
+4. No pegues nada: `setup.gs` y la API los sube `npm run push:backend:test` / `push:backend:prod` (paso 8a). Haz ese paso antes de seguir y recarga el editor: verás `Code.gs` y `setup.gs` en **Files**.
 5. En el desplegable de funciones elige `setupSpreadsheet` y pulsa **Run**.
 6. Google pide autorización: elige la cuenta de la liga, **Advanced → Go to HEAT Backend API (unsafe)** y acepta. El aviso sale porque el script es tuyo y no está verificado por Google.
 7. Vuelve al *spreadsheet*: verás todas las pestañas de [DATA_MODEL.md](DATA_MODEL.md), con `Categories` y `Points` ya rellenas.
@@ -91,7 +91,7 @@ Sin esta propiedad, subir una imagen de perfil responde "Falta configurar la car
 
 ## 8. Subir la API y publicarla como Web App
 
-El script de cada *spreadsheet* solo tiene `setup.gs`. Primero se sube el código de la API (8a) y después se publica (8b). Si publicas antes de subirlo, la URL no responderá a la API.
+El script de cada *spreadsheet* empieza vacío. Primero se sube el código de la API (8a) y después se publica (8b). Si publicas antes de subirlo, la URL no responderá a la API.
 
 ### 8a. Subir el código de la API
 
@@ -114,7 +114,7 @@ npm run push:backend:test
 npm run push:backend:prod
 ```
 
-Cada `push` sustituye los ficheros del script por los de `backend/dist` (`Code.js` y `appsscript.json`). El `setup.gs` del paso 1 desaparece del script, pero ya no hace falta: las pestañas se quedan en la hoja.
+Cada `push` sustituye los ficheros del script por los de `backend/dist`: `Code.js` (la API), `setup.gs` (copia de `apps-script/setup.gs`) y `appsscript.json`. Así `setupSpreadsheet` siempre está disponible en el editor.
 
 ### 8b. Publicar como Web App
 

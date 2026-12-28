@@ -19,3 +19,4 @@ await build({
 })
 
 copyFileSync('backend/appsscript.json', 'backend/dist/appsscript.json')
+copyFileSync('apps-script/setup.gs', 'backend/dist/setup.gs')
