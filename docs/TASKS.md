@@ -10,14 +10,17 @@
 
 - [x] Hacer el primer *commit* en el repo `Heat-Tournament-Manager`: `REQUIREMENTS.md`, `ARCHITECTURE.md`, `DATA_MODEL.md`, `TASKS.md`, `USER_STORIES.md`, `SETUP.md`, `apps-script/setup.gs`.
 - [x] Copiar el código base de `Heat-GP-Bertran` al repo nuevo y decidir qué se reutiliza del aspecto visual (`VIS-01`).
-- [ ] Crear el spreadsheet real y el de pruebas con las pestañas definidas ([SETUP.md](SETUP.md) pasos 1–3).
-- [ ] Activar la API de Apps Script, configurar propiedades e instalar `clasp` ([SETUP.md](SETUP.md) pasos 4, 6 y 7).
+- [x] Crear el spreadsheet real y el de pruebas en la cuenta de la liga ([SETUP.md](SETUP.md) paso 1.1).
+- [ ] En las hojas nuevas: pestañas con `setupSpreadsheet`, `Admins` y `Seasons` ([SETUP.md](SETUP.md) pasos 1.2–1.7 y 2).
+- [x] Activar la API de Apps Script e instalar `clasp` con la cuenta de la liga ([SETUP.md](SETUP.md) pasos 4 y 7).
+- [ ] Configurar las propiedades de los scripts nuevos ([SETUP.md](SETUP.md) paso 6).
 - [ ] Crear una carpeta de Drive por entorno para las imágenes de perfil y poner su ID en la propiedad `AVATAR_FOLDER_ID` ([SETUP.md](SETUP.md) paso 6b).
 - [ ] Publicar Apps Script como Web App cuando haya código de API ([SETUP.md](SETUP.md) paso 8).
 - [x] Crear el proyecto `heat-tournament-manager` en Google Cloud y publicar la pantalla de consentimiento de OAuth, externa y en producción ([SETUP.md](SETUP.md) paso 5, puntos 1 y 2).
-- [ ] Crear el *OAuth client ID* (aplicación web), autorizar `http://localhost:5173` y el dominio de GitHub Pages, y copiar el ID ([SETUP.md](SETUP.md) paso 5, puntos 3 y 4).
+- [x] Crear el *OAuth client ID* y guardarlo en `.env` y en la variable de GitHub `VITE_GOOGLE_CLIENT_ID` ([SETUP.md](SETUP.md) paso 5, puntos 3 y 4).
+- [ ] Pantalla de consentimiento: correo de soporte de la liga, URL de privacidad y términos, y publicar la app ([SETUP.md](SETUP.md) paso 5, punto 2).
 - [ ] Configurar GitHub Pages y sus variables ([SETUP.md](SETUP.md) paso 9). Hasta que existan las variables, el despliegue publica la demo en modo *mock*.
-- [ ] Subir el *backend* con `npm run push:backend` (necesita `.clasp.json` con el ID del script) y probar de punta a punta con Google real.
+- [ ] Subir el *backend* a los scripts nuevos con `npm run push:backend` ([SETUP.md](SETUP.md) paso 8a), publicar los Web App (8b), poner `VITE_API_URL` y `VITE_API_URL_TEST` y probar de punta a punta con Google real.
 
 ## Desarrollo
 

@@ -4,13 +4,20 @@ Pasos únicos para dejar la infraestructura lista. Hazlos con la **cuenta de la 
 
 Al terminar, pásame los valores de la tabla del paso 8.
 
-## 1. Crear los dos *spreadsheets*
+**Estado:** ~~tachado~~ = hecho; sin tachar = pendiente. El backend usa `SpreadsheetApp.getActiveSpreadsheet()`, así que cada script va **ligado a su hoja** (*container-bound*). Por eso, al migrar a las hojas nuevas hay que repetir lo que depende del script (pasos 1.2 a 1.7, 2, 6, 8a y 8b). Las hojas y scripts anteriores (creados con otra cuenta) ya no se usan: bórralos cuando termines.
 
-Repite estos pasos dos veces: una para el real y otra para el de pruebas.
+| Entorno | Hoja nueva (cuenta de la liga) |
+|---|---|
+| Pruebas | `1MyFvjUQVLwngwOxvfTp2D4X5qEpopqSohCRRHwlkJ8Q` |
+| Real | `1pA9ZeHNefmKFjIefFjgUFB_tSaEwp4O-5gq9iMoc6yM` |
 
-1. Con la sesión de `liga.heat.bcn@gmail.com` iniciada, en [sheets.new](https://sheets.new) crea un *spreadsheet* vacío y ponle nombre:
-   - Real: `HEAT Tournament Manager`
-   - Pruebas: `HEAT Tournament Manager (pruebas)`
+## 1. Crear los dos *spreadsheets* y su script
+
+Repite estos pasos dos veces: una para el real y otra para el de pruebas. Los *spreadsheets* ya están creados en la cuenta de la liga (tabla de arriba); faltan los pasos 2 a 7 en cada uno.
+
+1. ~~Con la sesión de `liga.heat.bcn@gmail.com` iniciada, en [sheets.new](https://sheets.new) crea un *spreadsheet* vacío y ponle nombre:~~
+   - ~~Real: `HEAT Tournament Manager`~~
+   - ~~Pruebas: `HEAT Tournament Manager (pruebas)`~~
 2. Menú **Extensiones → Apps Script**. Se abre el editor del script ligado a ese *spreadsheet*.
 3. Renombra el proyecto (arriba a la izquierda) como `HEAT API` o `HEAT API (pruebas)`.
 4. Borra el contenido de `Código.gs` y pega el de [`apps-script/setup.gs`](apps-script/setup.gs). Guarda.
@@ -21,6 +28,8 @@ Repite estos pasos dos veces: una para el real y otra para el de pruebas.
 Puedes volver a ejecutar `setupSpreadsheet` sin miedo: no borra pestañas ni filas existentes.
 
 ## 2. Rellenar los datos mínimos
+
+Pendiente en las hojas nuevas (los datos de las anteriores no se migran).
 
 En los **dos** *spreadsheets*:
 
@@ -33,31 +42,27 @@ El primer campeonato lo puedes dejar para más adelante.
 
 En el *spreadsheet* real: **Compartir** → email del colaborador → **Editor** (ADM-02). Si además debe ser admin en la web, añade su email a `Admins`. No publiques ni compartas el *spreadsheet* por enlace (RNF-04).
 
-## 4. Activar la API de Apps Script
+## 4. ~~Activar la API de Apps Script~~
 
-Con la cuenta de la liga, abre [script.google.com/home/usersettings](https://script.google.com/home/usersettings) y activa **Google Apps Script API**. Permite subir el código desde el repo con `clasp` (paso 7) en vez de copiarlo a mano.
+~~Con la cuenta de la liga, abre [script.google.com/home/usersettings](https://script.google.com/home/usersettings) y activa **Google Apps Script API**. Permite subir el código desde el repo con `clasp` (paso 7) en vez de copiarlo a mano.~~ Es un ajuste de la cuenta, no de la hoja: no hay que repetirlo.
 
 ## 5. Crear el *OAuth client ID*
 
 Sirve para el botón "Iniciar sesión con Google".
 
-1. Entra en [console.cloud.google.com](https://console.cloud.google.com) y crea un proyecto llamado `heat-tournament-manager`.
+1. ~~Entra en [console.cloud.google.com](https://console.cloud.google.com) y crea un proyecto llamado `heat-tournament-manager`.~~
 2. **APIs y servicios → Pantalla de consentimiento de OAuth** (o **Google Auth Platform → Branding**):
-   - Tipo de usuario: **Externo**.
-   - Nombre de la app: `HEAT Tournament Manager`; email de asistencia: el tuyo.
-   - *Scopes*: no añadas ninguno (basta con `openid`, `email` y `profile`, que van por defecto).
-   - Página de inicio: `https://<tu-usuario-de-github>.github.io/Heat-Tournament-Manager/`. Política de privacidad: `.../privacidad.html` (la sirve la propia web, fichero `public/privacidad.html`; Google la exige para publicar). Términos de servicio: `.../terminos.html` (`public/terminos.html`). Logo: déjalo vacío (obliga a verificar la app).
+   - ~~Tipo de usuario: **Externo**.~~
+   - ~~Nombre de la app: `HEAT Tournament Manager`~~; email de asistencia: `liga.heat.bcn@gmail.com` (entra con esa cuenta; pendiente).
+   - ~~*Scopes*: no añadas ninguno (basta con `openid`, `email` y `profile`, que van por defecto).~~
+   - Página de inicio (pendiente de poner en Branding; las páginas ya están publicadas): `https://<tu-usuario-de-github>.github.io/Heat-Tournament-Manager/`. Política de privacidad: `.../privacidad.html` (la sirve la propia web, fichero `public/privacidad.html`; Google la exige para publicar). Términos de servicio: `.../terminos.html` (`public/terminos.html`). Logo: déjalo vacío (obliga a verificar la app).
    - **Publica la app** (estado "En producción"). Si la dejas en "Prueba", solo podrán entrar los usuarios de prueba que añadas a mano. Con estos *scopes* básicos Google no exige verificación.
-3. **APIs y servicios → Credenciales → Crear credenciales → ID de cliente de OAuth**:
-   - Tipo: **Aplicación web**.
-   - Nombre: `HEAT web`.
-   - **Orígenes de JavaScript autorizados**:
-     - `http://localhost:5173` (desarrollo)
-     - `https://<tu-usuario-de-github>.github.io` (producción)
-   - No hace falta ningún URI de redirección.
-4. Copia el **ID de cliente** (termina en `.apps.googleusercontent.com`). No es secreto: va en el *frontend*.
+3. ~~**APIs y servicios → Credenciales → Crear credenciales → ID de cliente de OAuth**: aplicación web `HEAT web`, con los orígenes `http://localhost:5173` y `https://<tu-usuario-de-github>.github.io`, sin URI de redirección.~~
+4. ~~Copia el **ID de cliente** (termina en `.apps.googleusercontent.com`). No es secreto: va en el *frontend*.~~ Ya está en `.env` y en la variable de GitHub; no cambia con las hojas nuevas.
 
 ## 6. Configurar las propiedades del script
+
+Pendiente: los scripts nuevos empiezan sin propiedades.
 
 En el editor de Apps Script de **cada** *spreadsheet*: **Configuración del proyecto (⚙) → Propiedades del script → Añadir propiedad**:
 
@@ -72,25 +77,17 @@ La API usa `OAUTH_CLIENT_ID` para comprobar que el *ID token* es de esta web, y 
 
 ### 6b. Carpeta de Drive para las imágenes de perfil
 
+Si ya creaste las carpetas con la cuenta de la liga, vale con reutilizarlas. Si las creó otra cuenta, créalas de nuevo.
+
 1. En el Drive de la cuenta de la liga crea **dos carpetas**: una para el entorno real (por ejemplo `HEAT imágenes`) y otra para pruebas (`HEAT imágenes (pruebas)`). No hace falta compartirlas: la API comparte cada imagen por enlace al subirla.
 2. Abre cada carpeta y copia su **ID**: es el último trozo de la URL (`https://drive.google.com/drive/folders/<ID>`).
 3. Guarda cada ID en la propiedad `AVATAR_FOLDER_ID` del script del entorno correspondiente (tabla anterior).
 
 Sin esta propiedad, subir una imagen de perfil responde "Falta configurar la carpeta de imágenes".
 
-## 7. Instalar `clasp` (para que yo pueda subir el código)
+## 7. ~~Instalar `clasp` (para que yo pueda subir el código)~~
 
-En una terminal, con Node instalado:
-
-```bash
-npm install -g @google/clasp
-```
-
-```bash
-clasp login
-```
-
-`clasp login` abre el navegador: inicia sesión con la **cuenta de la liga** y acepta (es la propietaria de los scripts). Las credenciales se quedan en tu máquina (`~/.clasprc.json`).
+~~`clasp` ya viene en las dependencias del proyecto (`npx clasp`) y `clasp login` está hecho con la cuenta de la liga. Si falla un `push` con "insufficient authentication scopes", repite `npx clasp logout && npx clasp login` y marca **Seleccionar todo** en los permisos.~~
 
 ## 8. Subir la API y publicarla como Web App
 
@@ -98,7 +95,7 @@ El script de cada *spreadsheet* solo tiene `setup.gs`. Primero se sube el códig
 
 ### 8a. Subir el código de la API
 
-1. Copia el **ID de secuencia de comandos** de cada script: Apps Script → ⚙ Configuración del proyecto.
+1. Copia el **ID de secuencia de comandos** de cada script **nuevo**: Apps Script → ⚙ Configuración del proyecto. Son distintos de los anteriores.
 2. Con `clasp login` hecho (paso 7), desde la raíz del repo, apunta `.clasp.json` al script de **pruebas** (primero el de pruebas):
 
 ```bash
@@ -144,13 +141,13 @@ Ninguno es una contraseña: me los puedes pegar en el chat. **No me pases** `~/.
 
 ## 9. GitHub Pages
 
-1. Crea el repo `Heat-Tournament-Manager` en GitHub (si no existe) y sube el primer *commit*.
-2. **Settings → Pages → Source: GitHub Actions**.
-3. **Settings → Secrets and variables → Actions → Variables** y añade:
+1. ~~Crea el repo `Heat-Tournament-Manager` en GitHub (si no existe) y sube el primer *commit*.~~
+2. ~~**Settings → Pages → Source: GitHub Actions**.~~
+3. **Settings → Secrets and variables → Actions → Variables** y añade (`VITE_GOOGLE_CLIENT_ID` ya está ~~hecha~~; faltan las dos URL de la Web App):
 
 | Variable | Valor |
 |---|---|
-| `VITE_GOOGLE_CLIENT_ID` | ID de cliente OAuth |
+| ~~`VITE_GOOGLE_CLIENT_ID`~~ | ~~ID de cliente OAuth~~ |
 | `VITE_API_URL` | URL de la Web App real |
 | `VITE_API_URL_TEST` | URL de la Web App de pruebas |
 
