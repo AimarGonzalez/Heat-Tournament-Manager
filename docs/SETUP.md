@@ -2,7 +2,7 @@
 
 Pasos únicos para dejar la infraestructura lista. Hazlos con la **cuenta de la liga** (`liga.heat.bcn@gmail.com`), no con tu cuenta personal ni con una de empresa: los *spreadsheets*, el script y las carpetas de Drive son suyos, y así el proyecto no depende de una persona. Para entrar en la web como admin sí usarás el email de cada persona (paso 2). Tiempo estimado: 20–30 minutos.
 
-Al terminar, pásame los valores de la tabla del paso 8.
+Cuando hayas hecho los pasos 6 y 8b, pásame lo que figura como *pendiente* en el "Resumen de valores" (paso 8).
 
 **Estado:** marca cada casilla `[x]` a medida que avances (ya están marcados los pasos hechos: 1, 2 y 3 en las dos hojas). El backend usa `SpreadsheetApp.getActiveSpreadsheet()`, así que cada script va **ligado a su hoja** (*container-bound*). Por eso, al migrar a las hojas nuevas había que repetir lo que depende del script (pasos 1 a 3, 6, 8a y 8b); quedan el 6 y el 8. Las hojas y scripts anteriores (creados con otra cuenta) ya no se usan: bórralos cuando termines.
 
@@ -128,30 +128,31 @@ Cada `push` sustituye los ficheros del script por los de `backend/dist`: `Code.j
 
 En el editor de Apps Script de **cada** *spreadsheet*, con la cuenta de la liga y después de 8a:
 
-- [ ] **1.** **Deploy → New deployment → Type: Web app**.
-- [ ] **2.** Execute as: **Me** (la cuenta de la liga). Who has access: **Anyone**.
-- [ ] **3.** La primera vez que se vuelva a desplegar con la función de imágenes, Apps Script pedirá **permiso de Drive**: acéptalo (Review permissions → tu cuenta → Allow).
-- [ ] **4.** Copia la **URL de la aplicación web** (termina en `/exec`):
-   - [ ] Test.
-   - [ ] Prod.
-- [ ] **5.** Si más tarde vuelves a subir código con `push:backend:test` o `push:backend:prod`, hay que crear una **nueva versión** en **Deploy → Manage deployments → Edit → Version: New version**; la URL no cambia.
+- [x] **1.** **Deploy → New deployment → Type: Web app**.
+- [x] **2.** Execute as: **Me** (la cuenta de la liga). Who has access: **Anyone**.
+- [x] **3.** La primera vez que se vuelva a desplegar con la función de imágenes, Apps Script pedirá **permiso de Drive**: acéptalo (Review permissions → tu cuenta → Allow).
+- [x] **4.** Copia la **URL de la aplicación web** (termina en `/exec`):
+   - [x] Test.
+   - [x] Prod.
+- [x] **5.** Si más tarde vuelves a subir código con `push:backend:test` o `push:backend:prod`, hay que crear una **nueva versión** en **Deploy → Manage deployments → Edit → Version: New version**; la URL no cambia.
 
 "Anyone" es necesario para que la web pública lea sin iniciar sesión; la API filtra los datos privados y comprueba la identidad en cada escritura.
 
-### Valores que necesito
+### Resumen de valores
 
-| Valor | Dónde está | ¿Secreto? |
-|---|---|---|
-| ID del script real | Apps Script → ⚙ Project Settings → ID | No |
-| ID del script de pruebas | Ídem, en el de pruebas | No |
-| ID de cliente OAuth | Paso 5: `170713796075-9tjp57s2bvlgms7tf8khf47edu61q50p.apps.googleusercontent.com` | No |
-| URL de la Web App real | Paso 8 (más adelante) | No, pero no la difundas |
-| URL de la Web App de pruebas | Paso 8 (más adelante) | No, pero no la difundas |
-| ID de la carpeta de imágenes real | Paso 6 | No |
-| ID de la carpeta de imágenes de pruebas | Paso 6 | No |
-| Usuario de GitHub | — | No |
+No tienes que rellenar nada aquí: es un resumen de los valores que se crean en los pasos anteriores y de dónde queda cada uno. Los que figuran como *pendiente* los obtienes al terminar el paso indicado; cuando los tengas, pásamelos en el chat y yo creo las variables de GitHub (paso 9) y hago las pruebas. Ninguno es una contraseña, así que puedes pegarlos tal cual. **No me pases** `~/.clasprc.json` ni ninguna contraseña.
 
-Ninguno es una contraseña: me los puedes pegar en el chat. **No me pases** `~/.clasprc.json` ni ninguna contraseña.
+| Valor | Actual | Se obtiene en | Dónde se usa |
+|---|---|---|---|
+| Script ID de test | `1-abCnc2WcvNfbJ2q-srTnS4cS4zBcbrcS_o3G893ReCcvtJIu_72uGTE` | Paso 8a (hecho) | `.clasp.test.json` |
+| Script ID de prod | `1yiGHu1FedS3mwpUdyU5aYv6nqP8XYILGffIIRVvxH1StztfULZoFM2RM` | Paso 8a (hecho) | `.clasp.prod.json` |
+| OAuth client ID | `170713796075-9tjp57s2bvlgms7tf8khf47edu61q50p.apps.googleusercontent.com` | Paso 5 (hecho) | Propiedad `OAUTH_CLIENT_ID` (6b), variable `VITE_GOOGLE_CLIENT_ID` y `.env` |
+| ID de la carpeta de imágenes de prod | *pendiente* | Paso 6 | Propiedad `AVATAR_FOLDER_ID` del script de prod (6b) |
+| ID de la carpeta de imágenes de test | *pendiente* | Paso 6 | Propiedad `AVATAR_FOLDER_ID` del script de test (6b) |
+| URL `/exec` del Web App de prod | *pendiente* | Paso 8b | Variable `VITE_API_URL` (9) |
+| URL `/exec` del Web App de test | *pendiente* | Paso 8b | Variable `VITE_API_URL_TEST` (9) |
+
+Las URL `/exec` no son secretas, pero no las difundas: cualquiera que las tenga puede llamar a la API.
 
 ## 9. GitHub Pages
 
