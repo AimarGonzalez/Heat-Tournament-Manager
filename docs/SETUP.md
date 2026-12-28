@@ -51,12 +51,24 @@ Al terminar, pásame los valores de la tabla del paso 8.
 Sirve para el botón "Iniciar sesión con Google".
 
 1. ~~Entra en [console.cloud.google.com](https://console.cloud.google.com) y crea un proyecto llamado `heat-tournament-manager`.~~
-2. **APIs y servicios → Pantalla de consentimiento de OAuth** (o **Google Auth Platform → Branding**):
-   - ~~Tipo de usuario: **Externo**.~~
-   - ~~Nombre de la app: `HEAT Tournament Manager`~~; email de asistencia: `liga.heat.bcn@gmail.com` (entra con esa cuenta; pendiente).
-   - ~~*Scopes*: no añadas ninguno (basta con `openid`, `email` y `profile`, que van por defecto).~~
-   - Página de inicio (pendiente de poner en Branding; las páginas ya están publicadas): `https://<tu-usuario-de-github>.github.io/Heat-Tournament-Manager/`. Política de privacidad: `.../privacidad.html` (la sirve la propia web, fichero `public/privacidad.html`; Google la exige para publicar). Términos de servicio: `.../terminos.html` (`public/terminos.html`). Logo: déjalo vacío (obliga a verificar la app).
-   - **Publica la app** (estado "En producción"). Si la dejas en "Prueba", solo podrán entrar los usuarios de prueba que añadas a mano. Con estos *scopes* básicos Google no exige verificación.
+2. Pantalla de consentimiento: en la consola, **Google Auth Platform** (o **APIs & Services → OAuth consent screen**), con la cuenta de la liga. Tiene tres pestañas que usamos: **Branding**, **Audience** y **Data Access**.
+   - ~~Tipo de usuario (**Audience → User type**): **External**.~~
+   - **Branding → App information:**
+     - ~~App name: `HEAT Tournament Manager`.~~
+     - User support email: `liga.heat.bcn@gmail.com`. La lista solo ofrece la cuenta con la que has entrado en la consola y los grupos que gestionas, así que entra con la cuenta de la liga (si el proyecto lo creó otra cuenta, añade la de la liga en **IAM & Admin → IAM → Grant access** con rol **Owner**).
+   - **Branding → App domain:**
+     - Application home page: `https://<tu-usuario-de-github>.github.io/Heat-Tournament-Manager/`
+     - Application privacy policy link: `https://<tu-usuario-de-github>.github.io/Heat-Tournament-Manager/privacidad.html` (fichero `public/privacidad.html`; **Google la exige para publicar**).
+     - Application Terms of Service link: `.../terminos.html` (fichero `public/terminos.html`; opcional).
+     - Authorised domains: `<tu-usuario-de-github>.github.io`.
+   - **Branding → App logo:** déjalo vacío (subir un logo obliga a verificar la app).
+   - **Branding → Developer contact information:** `liga.heat.bcn@gmail.com`. Pulsa **Save**.
+   - ~~**Data Access:** no añadas ningún *scope* (basta con `openid`, `email` y `profile`, que van por defecto).~~
+   - **Publicar la app** (hazlo después de guardar Branding):
+     1. Ve a **Audience**. En **Publishing status** verás **Testing**.
+     2. Pulsa **Publish app** y, en el cuadro de confirmación, **Confirm**. Si el botón sale desactivado, pasa el ratón por encima: indica qué falta en Branding (nombre, correo de soporte, página de inicio o política de privacidad).
+     3. El estado cambia a **In production**. Con estos *scopes* básicos y sin logo, Google no pide verificación.
+     4. Comprobación: abre la web y entra con una cuenta de Google que no esté en la lista de **Test users**. Mientras la app esté en **Testing**, solo pueden entrar los usuarios de esa lista y la sesión caduca a los 7 días.
 3. ~~**APIs y servicios → Credenciales → Crear credenciales → ID de cliente de OAuth**: aplicación web `HEAT web`, con los orígenes `http://localhost:5173` y `https://<tu-usuario-de-github>.github.io`, sin URI de redirección.~~
 4. ~~Copia el **ID de cliente** (termina en `.apps.googleusercontent.com`). No es secreto: va en el *frontend*.~~ Ya está en `.env` y en la variable de GitHub; no cambia con las hojas nuevas.
 
