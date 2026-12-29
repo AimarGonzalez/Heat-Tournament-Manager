@@ -124,16 +124,17 @@ function applyRequiredUnique(sheet, columnNumber) {
   const rowRange = sheet.getRange(2, 1, 1, sheet.getLastColumn() || 1);
   const rowFirst = rowRange.getCell(1, 1).getA1Notation();
   const rowLast = rowRange.getCell(1, rowRange.getNumColumns()).getA1Notation();
+  const absoluteRow = rowFirst.replace(/^([A-Z]+)/, '$$$1') + ':' + rowLast.replace(/^([A-Z]+)/, '$$$1');
+
+  const valid = '=AND(LEN(' + first + ')>0;COUNTIF(' + columnRange + ';' + first + ')=1)';
+  const emptyWithData = '=AND(LEN(' + first + ')=0;COUNTA(' + absoluteRow + ')>0)';
+  const duplicated = '=AND(LEN(' + first + ')>0;COUNTIF(' + columnRange + ';' + first + ')>1)';
 
   range.setDataValidation(SpreadsheetApp.newDataValidation()
-    .requireFormulaSatisfied('=AND(LEN(' + first + ')>0,COUNTIF(' + columnRange + ',' + first + ')=1)')
+    .requireFormulaSatisfied(valid)
     .setAllowInvalid(false)
     .setHelpText('Obligatorio y único. Formato sugerido: championshipId-fecha, por ejemplo 2027-01-2027-02-01')
     .build());
-
-  const emptyWithData = '=AND(LEN(' + first + ')=0,COUNTA(' + rowFirst.replace(/^([A-Z]+)/, '$$$1') +
-    ':' + rowLast.replace(/^([A-Z]+)/, '$$$1') + ')>0)';
-  const duplicated = '=AND(LEN(' + first + ')>0,COUNTIF(' + columnRange + ',' + first + ')>1)';
   addRedRules(sheet, range, [emptyWithData, duplicated]);
 }
 
