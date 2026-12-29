@@ -19,7 +19,12 @@ export const useApiQuery = <T>(
     if (!enabled) return
     let cancelled = false
     void fetcher().then((response) => {
-      if (!cancelled) setSettled({ fetcher, response })
+      if (cancelled) return
+      setSettled((prev) =>
+        prev !== null && prev.fetcher === fetcher && JSON.stringify(prev.response) === JSON.stringify(response)
+          ? prev
+          : { fetcher, response },
+      )
     })
     return () => {
       cancelled = true

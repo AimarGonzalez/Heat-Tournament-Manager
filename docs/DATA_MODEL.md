@@ -39,6 +39,7 @@ Cada módulo es dueño de sus pestañas (RNF-07). Las columnas marcadas con † 
 | `Locations` | `locationId`, `name`, `address`, `mapsUrl` |
 
 - `Seasons.isCurrent`: exactamente una temporada actual.
+- `ChampionshipDates.dateId`: obligatorio y único. Formato sugerido: `championshipId-date`, por ejemplo `2027-01-2027-02-01`. En blanco o repetido rompe la "próxima carrera" y las *keys* de la web; `setupSpreadsheet` añade validación y marca la celda en rojo.
 - `Championships.status`:
   - `draft`: en preparación, no visible.
   - `published`: visible e inscripción abierta.

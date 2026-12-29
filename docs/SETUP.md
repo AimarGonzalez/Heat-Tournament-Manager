@@ -36,6 +36,8 @@ En los **dos** *spreadsheets*:
 
 El primer campeonato lo puedes dejar para más adelante.
 
+Al rellenar `ChampionshipDates`, `dateId` es **obligatorio y único**: se marca en rojo si está vacío (en una fila con datos) o repetido. Formato sugerido: `championshipId-date`, por ejemplo `2027-01-2027-02-01`. En un *spreadsheet* ya creado, vuelve a ejecutar `setupSpreadsheet` para aplicar la regla; es seguro repetirlo.
+
 ## 3. Dar acceso a colaboradores (opcional)
 
 - [x] En el *spreadsheet* real: **Share** → email del colaborador → **Editor** (ADM-02). Si además debe ser admin en la web, añade su email a `Admins`. No publiques ni compartas el *spreadsheet* por enlace (RNF-04).
@@ -123,6 +125,8 @@ npm run push:backend:prod
 ```
 
 Cada `push` sustituye los ficheros del script por los de `backend/dist`: `Code.js` (la API), `setup.gs` (copia de `apps-script/setup.gs`) y `appsscript.json`. Así `setupSpreadsheet` siempre está disponible en el editor.
+
+**Menú HEAT:** tras el `push`, recarga el *spreadsheet* y aparece el menú **HEAT → Force publish now**. Úsalo después de editar datos a mano en el *spreadsheet*: la web los cachea 60 s y esta opción los publica al instante. Avisa con un aviso "Published".
 
 ### 8b. Publicar como Web App
 

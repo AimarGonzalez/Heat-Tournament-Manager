@@ -2,7 +2,7 @@ const GIS_SRC = 'https://accounts.google.com/gsi/client'
 
 type GoogleCredentialResponse = { readonly credential: string }
 
-type GoogleIdentity = {
+export type GoogleIdentity = {
   readonly accounts: {
     readonly id: {
       initialize: (config: {
@@ -37,13 +37,24 @@ const loadScript = (): Promise<GoogleIdentity> =>
     document.head.appendChild(script)
   })
 
-export const realGisAdapter: GisAdapter = {
-  renderButton: async (parent, clientId, onCredential) => {
-    const google = await loadScript()
-    google.accounts.id.initialize({
-      client_id: clientId,
-      callback: ({ credential }) => onCredential(credential),
-    })
-    google.accounts.id.renderButton(parent, { theme: 'outline', size: 'medium', locale: 'es' })
-  },
+export const createGisAdapter = (loadGoogle: () => Promise<GoogleIdentity>): GisAdapter => {
+  let initialized = false
+  let latestOnCredential: (idToken: string) => void = () => undefined
+
+  return {
+    renderButton: async (parent, clientId, onCredential) => {
+      const google = await loadGoogle()
+      latestOnCredential = onCredential
+      if (!initialized) {
+        initialized = true
+        google.accounts.id.initialize({
+          client_id: clientId,
+          callback: ({ credential }) => latestOnCredential(credential),
+        })
+      }
+      google.accounts.id.renderButton(parent, { theme: 'outline', size: 'medium', locale: 'es' })
+    },
+  }
 }
+
+export const realGisAdapter: GisAdapter = createGisAdapter(loadScript)

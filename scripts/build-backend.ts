@@ -4,6 +4,8 @@ import { build } from 'esbuild'
 const footer = [
   'function doGet(e) { return globalThis.doGet(e); }',
   'function doPost(e) { return globalThis.doPost(e); }',
+  'function onOpen(e) { return globalThis.onOpen(e); }',
+  'function forcePublishNow() { return globalThis.forcePublishNow(); }',
 ].join('\n')
 
 mkdirSync('backend/dist', { recursive: true })

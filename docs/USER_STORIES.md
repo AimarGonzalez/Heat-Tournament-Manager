@@ -726,3 +726,35 @@ Requisitos: PUB-09, PUB-06, VIS-02. Depende de: US-35. Ver US-25.
 - ¿"Día de carrera" empieza solo con el botón del admin, o también por fecha?
 - Número y orden de carreras: ¿salen de US-11 tal cual?
 - Texto motivacional y recordatorio de mecánica: ¿en `Config` o fijo en el código?
+
+## Correcciones (bug fixing)
+
+### BUG-01. El botón de Google se redibuja en cada refresco · Estado: hecha
+
+Síntoma: la página parpadea cada ~30 s y la consola avisa `google.accounts.id.initialize() is called multiple times`. Causa: `Navigation` pasa un `onLogin` nuevo en cada *render*, `GoogleSignInButton` lo tiene como dependencia del `useEffect` y vuelve a llamar a `renderButton` (que a su vez llama a `initialize`) tras cada *poll* de `getHome`.
+
+Plan:
+- `GoogleSignInButton`: guardar `onCredential` en un `ref` y quitarlo de las dependencias del `useEffect` (solo `adapter` y `clientId`).
+- `gisAdapter`: llamar a `google.accounts.id.initialize` una sola vez; el *callback* delega en el último `onCredential` registrado.
+- `useApiQuery`: si la respuesta nueva es idéntica (mismo JSON) a la anterior, conservar el estado y no re-renderizar.
+- Tests de regresión: el botón no se vuelve a dibujar al cambiar `onCredential` y usa siempre el último; `initialize` se llama una vez aunque haya varios `renderButton`; `useApiQuery` conserva la misma referencia de `data` ante respuestas idénticas.
+
+### BUG-02. Cambios manuales en el spreadsheet no se publican hasta 60 s después · Estado: hecha
+
+Causa: `getHome`, el historial y la sala de trofeos se sirven desde `CacheService` (TTL 60 s) y solo se invalidan con escrituras hechas desde la web.
+
+Plan:
+- Función pura `publishAllKeys`/`forcePublish` en `backend/src/competition/homeCache.ts` que invalida home, sala de trofeos, historial y el detalle de **todos** los campeonatos.
+- `main.ts`: `onOpen` crea el menú "HEAT" con la opción "Force publish now" y `forcePublishNow` ejecuta la invalidación y avisa con un *toast*. `scripts/build-backend.ts` expone ambas funciones en el *footer*.
+- Test: tras `forcePublish`, una lectura de `getHome` refleja el cambio hecho directamente en el `TableStore`.
+- `SETUP.md`: documentar el menú.
+
+### BUG-03. `dateId` en blanco o repetido en `ChampionshipDates` · Estado: hecha
+
+Efecto: *keys* duplicadas en React y la "próxima carrera" apunta a la fecha equivocada (`projection.ts` busca por `dateId`).
+
+Plan (en `apps-script/setup.gs`, sin cambios de lógica de negocio):
+- Validación de datos en la columna `dateId`: obligatorio y único (`allowInvalid false`, texto de ayuda).
+- Formato condicional en rojo: `dateId` vacío en una fila con datos, y `dateId` repetido. La validación sola no marca las celdas vacías.
+- Reglas idempotentes: volver a ejecutar `setupSpreadsheet` no las duplica.
+- `SETUP.md` y `DATA_MODEL.md`: `dateId` obligatorio y único; sugerir el formato `championshipId-date`.

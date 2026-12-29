@@ -54,6 +54,9 @@ const REFERENCES = {
   championshipId: ['Championships', 'championshipId'],
 };
 
+// Columns that must be filled in and never repeated within their tab.
+const REQUIRED_UNIQUE_COLUMNS = { ChampionshipDates: ['dateId'] };
+
 const POSITIVE_INTEGER_COLUMNS = ['raceNumber', 'tableNumber', 'position', 'raceCount', 'tableCount'];
 const DATE_COLUMNS = ['date', 'createdAt', 'registeredAt', 'paidAt', 'startedAt', 'closedAt',
   'updatedAt', 'validatedAt', 'timestamp'];
@@ -96,6 +99,10 @@ function applyValidation(spreadsheet, tab) {
         .build());
       return;
     }
+    if ((REQUIRED_UNIQUE_COLUMNS[tab.name] || []).includes(column)) {
+      applyRequiredUnique(sheet, index + 1);
+      return;
+    }
     const rule = buildRule(spreadsheet, tab.name, column);
     if (!rule) {
       return;
@@ -106,6 +113,45 @@ function applyValidation(spreadsheet, tab) {
       range.setNumberFormat(column === 'date' ? 'yyyy-mm-dd' : 'yyyy-mm-dd hh:mm');
     }
   });
+}
+
+function applyRequiredUnique(sheet, columnNumber) {
+  const rows = sheet.getMaxRows() - 1;
+  const range = sheet.getRange(2, columnNumber, rows, 1);
+  const first = range.getCell(1, 1).getA1Notation();
+  const column = first.replace(/[0-9]/g, '');
+  const columnRange = '$' + column + '$2:$' + column;
+  const rowRange = sheet.getRange(2, 1, 1, sheet.getLastColumn() || 1);
+  const rowFirst = rowRange.getCell(1, 1).getA1Notation();
+  const rowLast = rowRange.getCell(1, rowRange.getNumColumns()).getA1Notation();
+
+  range.setDataValidation(SpreadsheetApp.newDataValidation()
+    .requireFormulaSatisfied('=AND(LEN(' + first + ')>0,COUNTIF(' + columnRange + ',' + first + ')=1)')
+    .setAllowInvalid(false)
+    .setHelpText('Obligatorio y único. Formato sugerido: championshipId-fecha, por ejemplo 2027-01-2027-02-01')
+    .build());
+
+  const emptyWithData = '=AND(LEN(' + first + ')=0,COUNTA(' + rowFirst.replace(/^([A-Z]+)/, '$$$1') +
+    ':' + rowLast.replace(/^([A-Z]+)/, '$$$1') + ')>0)';
+  const duplicated = '=AND(LEN(' + first + ')>0,COUNTIF(' + columnRange + ',' + first + ')>1)';
+  addRedRules(sheet, range, [emptyWithData, duplicated]);
+}
+
+// Replaces any earlier copy of our own rules (same formula) and keeps every other rule.
+function addRedRules(sheet, range, formulas) {
+  const kept = sheet.getConditionalFormatRules().filter((rule) => {
+    const condition = rule.getBooleanCondition();
+    if (!condition || condition.getCriteriaType() !== SpreadsheetApp.BooleanCriteria.CUSTOM_FORMULA) {
+      return true;
+    }
+    return !formulas.includes(condition.getCriteriaValues()[0]);
+  });
+  const added = formulas.map((formula) => SpreadsheetApp.newConditionalFormatRule()
+    .whenFormulaSatisfied(formula)
+    .setBackground('#f4c7c3')
+    .setRanges([range])
+    .build());
+  sheet.setConditionalFormatRules(kept.concat(added));
 }
 
 function buildRule(spreadsheet, tabName, column) {

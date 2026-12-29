@@ -22,4 +22,24 @@ describe('GoogleSignInButton', () => {
 
     expect(await screen.findByText(/No se pudo cargar el inicio de sesión de Google/)).toBeInTheDocument()
   })
+
+  it('does not render the button again when onCredential changes and uses the latest callback', async () => {
+    const first = vi.fn()
+    const second = vi.fn()
+    let captured: (token: string) => void = () => undefined
+    const renderButton = vi.fn<GisAdapter['renderButton']>(async (_parent, _clientId, callback) => {
+      captured = callback
+    })
+    const adapter: GisAdapter = { renderButton }
+
+    const { rerender } = render(<GoogleSignInButton clientId="cid" adapter={adapter} onCredential={first} />)
+    await waitFor(() => expect(renderButton).toHaveBeenCalledTimes(1))
+
+    rerender(<GoogleSignInButton clientId="cid" adapter={adapter} onCredential={second} />)
+    captured('jwt-token')
+
+    expect(renderButton).toHaveBeenCalledTimes(1)
+    expect(second).toHaveBeenCalledWith('jwt-token')
+    expect(first).not.toHaveBeenCalled()
+  })
 })

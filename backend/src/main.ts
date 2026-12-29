@@ -1,3 +1,4 @@
+import { forcePublish } from './competition/homeCache'
 import { createDriveAvatarStore } from './avatar/driveAvatarStore'
 import { createScriptCache } from './cache/scriptCache'
 import { SPREADSHEET_TIME_ZONE, type Config, type Deps } from './deps'
@@ -78,4 +79,23 @@ const doGet = (e: Parameters<EntryPoints['doGet']>[0]) => respond((entry) => ent
 
 const doPost = (e: Parameters<EntryPoints['doPost']>[0]) => respond((entry) => entry.doPost(e))
 
-Object.assign(globalThis, { doGet, doPost })
+const onOpen = () => {
+  SpreadsheetApp.getUi()
+    .createMenu('HEAT')
+    .addItem('Force publish now', 'forcePublishNow')
+    .addToUi()
+}
+
+const forcePublishNow = () => {
+  const toast = (message: string) =>
+    SpreadsheetApp.getActiveSpreadsheet().toast(message, 'HEAT')
+  try {
+    forcePublish(buildDeps())
+    toast('Published')
+  } catch (error) {
+    console.error(error)
+    toast(error instanceof Error ? error.message : String(error))
+  }
+}
+
+Object.assign(globalThis, { doGet, doPost, onOpen, forcePublishNow })
