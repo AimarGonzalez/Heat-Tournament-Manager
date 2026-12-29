@@ -83,7 +83,7 @@ export const createDebugChampionship = (
       forcedClose: false,
     }
     const date: ChampionshipDate = {
-      dateId: `${championshipId}-A`,
+      eventId: `event-${today(deps)}`,
       championshipId,
       date: today(deps),
       startTime: '18:00',

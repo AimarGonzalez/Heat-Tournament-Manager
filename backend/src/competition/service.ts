@@ -26,7 +26,7 @@ export const toPublicChampionship = (
     name: championship.name,
     status: championship.status,
     dates: dates.map((d) => ({
-      dateId: d.dateId,
+      eventId: d.eventId,
       date: d.date,
       startTime: d.startTime,
       endTime: d.endTime,

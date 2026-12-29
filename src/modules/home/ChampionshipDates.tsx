@@ -6,7 +6,7 @@ type Props = { readonly dates: readonly PublicChampionshipDate[] }
 export const ChampionshipDates = ({ dates }: Props) => (
   <ListGroup className="mb-3">
     {dates.map((entry) => (
-      <ListGroup.Item key={entry.dateId}>
+      <ListGroup.Item key={entry.eventId}>
         <strong>{entry.date}</strong> · {entry.startTime}–{entry.endTime} · Circuito: {entry.circuit}
         {entry.location !== null && (
           <>

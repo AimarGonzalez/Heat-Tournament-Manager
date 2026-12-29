@@ -88,7 +88,7 @@ const date = (
   day: string,
   circuit: string,
 ): ChampionshipDate => ({
-  dateId: `${championshipId}-${suffix}`,
+  eventId: `event-${championshipId}-${suffix}`,
   championshipId,
   date: day,
   startTime: '18:00',

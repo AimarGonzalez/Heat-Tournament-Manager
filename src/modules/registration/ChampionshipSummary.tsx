@@ -7,7 +7,7 @@ export const ChampionshipSummary = ({ championship }: Props) => (
     <h2 className="h5">{championship.name}</h2>
     <ul>
       {championship.dates.map((entry) => (
-        <li key={entry.dateId}>
+        <li key={entry.eventId}>
           {entry.date} · {entry.startTime}
         </li>
       ))}

@@ -14,8 +14,8 @@ export const championshipsTable = defineTable<Championship>('Championships', {
   forcedClose: 'bool',
 })
 
-export const championshipDatesTable = defineTable<ChampionshipDate>('ChampionshipDates', {
-  dateId: 'text',
+export const championshipDatesTable = defineTable<ChampionshipDate>('Events', {
+  eventId: 'text',
   championshipId: 'text',
   date: 'date',
   startTime: 'time',

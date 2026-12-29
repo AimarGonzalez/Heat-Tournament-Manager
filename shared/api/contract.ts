@@ -38,7 +38,7 @@ export type PublicLocation = {
 }
 
 export type PublicChampionshipDate = {
-  readonly dateId: string
+  readonly eventId: string
   readonly date: string
   readonly startTime: string
   readonly endTime: string

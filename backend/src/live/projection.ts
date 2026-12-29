@@ -169,7 +169,7 @@ export const buildLiveChampionship = (input: LiveInput): LiveChampionship => {
           raceNumber: upcoming.raceNumber,
           date:
             publicChampionship.dates.find(
-              (d) => d.dateId === upcoming.date?.dateId,
+              (d) => d.eventId === upcoming.date?.eventId,
             ) ?? null,
         }
 

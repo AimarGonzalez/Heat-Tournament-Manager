@@ -31,8 +31,8 @@ const result = (raceNumber: number, playerId: string): RaceResult => ({
   updatedAt: '2026-01-01T00:00:00Z',
 })
 
-const date = (dateId: string, day: string, championshipId = 'C1'): ChampionshipDate => ({
-  dateId,
+const date = (eventId: string, day: string, championshipId = 'C1'): ChampionshipDate => ({
+  eventId,
   championshipId,
   date: day,
   startTime: '18:00',
@@ -89,8 +89,8 @@ describe('nextRace', () => {
   })
 
   it('picks the first date on or after today', () => {
-    expect(nextRace(championship, seated, [], dates, '2026-03-01')?.date?.dateId).toBe('D1')
-    expect(nextRace(championship, seated, [], dates, '2026-03-02')?.date?.dateId).toBe('D2')
+    expect(nextRace(championship, seated, [], dates, '2026-03-01')?.date?.eventId).toBe('D1')
+    expect(nextRace(championship, seated, [], dates, '2026-03-02')?.date?.eventId).toBe('D2')
   })
 
   it('returns a null date when no date is today or later', () => {

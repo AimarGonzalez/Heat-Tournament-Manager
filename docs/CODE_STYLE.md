@@ -49,4 +49,4 @@ Se prefiere programación funcional:
 - Nombres en inglés en el código; documentos y textos de la interfaz en castellano.
 - Comentarios solo para explicar un *porqué* no evidente; nada de comentarios que repitan el código.
 - Ficheros pequeños y con una responsabilidad; un módulo por área funcional en `shared/domain`, `backend/src` y `src/modules`.
-- **Fórmulas de hoja (`apps-script/setup.gs`):** los spreadsheets de la liga usan configuración regional española, así que los argumentos de las fórmulas se separan con `;` (`COUNTIF(A:A;A2)`), no con `,`. Con coma, Google rechaza la regla ("data validation rule argument is invalid").
+- **Fórmulas de hoja (`apps-script/setup.gs`):** las validaciones y reglas de formato condicional usan el separador de la configuración regional española, `;` (`COUNTIF(A:A;A2)`); con coma Google rechaza la fórmula. Vale igual para `setFormula`: todas las fórmulas de la hoja (validaciones, formatos condicionales y `setFormula`) usan `;`.

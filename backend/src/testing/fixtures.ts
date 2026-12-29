@@ -73,7 +73,7 @@ export const championshipDate = (
   date: string,
   overrides: Partial<ChampionshipDate> = {},
 ): ChampionshipDate => ({
-  dateId: `${championshipId}-${date}`,
+  eventId: `event-${date}`,
   championshipId,
   date,
   startTime: '18:00',

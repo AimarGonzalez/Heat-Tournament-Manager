@@ -54,7 +54,7 @@ export type Championship = {
 }
 
 export type ChampionshipDate = {
-  readonly dateId: string
+  readonly eventId: string
   readonly championshipId: string
   readonly date: string
   readonly startTime: string

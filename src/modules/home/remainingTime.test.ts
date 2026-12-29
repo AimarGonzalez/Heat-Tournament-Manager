@@ -1,7 +1,7 @@
 import { dateStart, nextStart, remainingTime } from './remainingTime'
 
 const dateEntry = (date: string, startTime: string) => ({
-  dateId: date,
+  eventId: date,
   date,
   startTime,
   endTime: '22:00',

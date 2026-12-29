@@ -36,7 +36,15 @@ En los **dos** *spreadsheets*:
 
 El primer campeonato lo puedes dejar para más adelante.
 
-Al rellenar `ChampionshipDates`, `dateId` es **obligatorio y único**: se marca en rojo si está vacío (en una fila con datos) o repetido. Formato sugerido: `championshipId-date`, por ejemplo `2027-01-2027-02-01`. En un *spreadsheet* ya creado, vuelve a ejecutar `setupSpreadsheet` para aplicar la regla; es seguro repetirlo.
+En `Events`, `eventId` **se genera solo** (`event-yyyy-mm-dd`, por ejemplo `event-2027-02-01`) a partir de `date`: no lo escribas.
+
+- Si falta `date`, `eventId` queda en blanco, la celda se marca en rojo y `startTime`, `endTime` y `circuit` no se pueden editar hasta que se rellenen.
+- En un *spreadsheet* ya creado, vuelve a ejecutar `setupSpreadsheet` para activarlo; es seguro repetirlo.
+- Dos eventos el mismo día repiten el id: la celda se marca en rojo como duplicada; escribe a mano un id distinto en uno de ellos (por ejemplo `event-2027-02-01-b`).
+- La pestaña antes se llamaba `ChampionshipDates` (con `dateId`). Al ejecutar `setupSpreadsheet`, si existe `ChampionshipDates` y no `Events`, se renombra a `Events` (y su cabecera a `eventId`) sin perder datos, y la fórmula antigua se sustituye por la nueva. Si existen las dos pestañas no se toca nada y sale un aviso: copia los datos a mano.
+- La fórmula solo se escribe si la columna `eventId` está vacía o `A2` ya tiene una fórmula automática. Si ya tiene ids a mano se respetan y `eventId` sigue siendo **obligatorio y único** (rojo si está vacío en una fila con datos o repetido).
+- Todas las pestañas con un id del que depende el código (`Players`: `playerId` y `email`; `Admins`: `email`; `Categories`; `Seasons`; `Championships`; `Events`; `Locations`; `Cards`) exigen id **obligatorio y único**: la celda se pone en rojo si el id falta en una fila con datos o está repetido, y al editar la fila aparece un aviso (*toast*) con el problema y la fila. Antes, sube el `setup.gs` nuevo (contiene `onEdit`) con `npm run push:backend:test` / `push:backend:prod`; después vuelve a ejecutar `setupSpreadsheet` para activar las reglas. El aviso funciona solo, sin instalar nada más.
+- Para usar ids a mano, borra la fórmula de `A2` y escribe los ids; después vuelve a ejecutar `setupSpreadsheet` para aplicar la validación.
 
 ## 3. Dar acceso a colaboradores (opcional)
 

@@ -87,7 +87,7 @@ describe('generateDebugChampionship', () => {
     expect(home.championship?.championshipId).toBe('2027-01')
     expect(home.championship?.dates[0]).toMatchObject({ date: '2027-01-10' })
     expect(home.registeredPlayers).toHaveLength(3)
-    expect(deps.store.readAll(championshipDatesTable).at(-1)!.dateId).toBe('2027-01-A')
+    expect(deps.store.readAll(championshipDatesTable).at(-1)!.eventId).toBe('event-2027-01-10')
   })
 
   it('with fillResults starts it with 3 races on 2 tables and fills every position', () => {

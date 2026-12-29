@@ -35,11 +35,12 @@ Cada módulo es dueño de sus pestañas (RNF-07). Las columnas marcadas con † 
 |---|---|
 | `Seasons` | `seasonId`, `name`, `isCurrent` |
 | `Championships` | `championshipId`, `seasonId`, `name`, `status`, `raceCount`, `tableCount`, `startedAt`, `closedAt`, `closedBy`, `forcedClose` |
-| `ChampionshipDates` | `dateId`, `championshipId`, `date`, `startTime`, `endTime`, `locationId`, `circuit` |
+| `Events` | `eventId`, `championshipId`, `date`, `startTime`, `endTime`, `locationId`, `circuit` |
 | `Locations` | `locationId`, `name`, `address`, `mapsUrl` |
 
 - `Seasons.isCurrent`: exactamente una temporada actual.
-- `ChampionshipDates.dateId`: obligatorio y único. Formato sugerido: `championshipId-date`, por ejemplo `2027-01-2027-02-01`. En blanco o repetido rompe la "próxima carrera" y las *keys* de la web; `setupSpreadsheet` añade validación y marca la celda en rojo.
+- Ids obligatorios y únicos: `Players.playerId` y `Players.email`, `Admins.email`, `Categories.category`, `Seasons.seasonId`, `Championships.championshipId`, `Events.eventId`, `Locations.locationId`, `Cards.cardId`. Vacío o repetido rompe las referencias del código. `setupSpreadsheet` añade validación y marca la celda en rojo, y al editar una fila con problema sale un aviso (*toast*) con la fila.
+- `Events.eventId`: obligatorio y único. Se genera solo con una fórmula en `A2` (`event-yyyy-mm-dd`, por ejemplo `event-2027-02-01`) a partir de `date`; queda en blanco si falta `date`. Dos eventos el mismo día repiten el id: la regla roja de duplicado lo marca y hay que escribir a mano otro id distinto. En blanco o repetido rompe la "próxima carrera" y las *keys* de la web, por eso `setupSpreadsheet` marca la celda en rojo y bloquea `startTime`, `endTime` y `circuit` mientras esté vacío. Si la columna ya tiene ids manuales no se toca la fórmula y se aplica validación de obligatorio y único. La pestaña antes se llamaba `ChampionshipDates` (columna `dateId`): `setupSpreadsheet` la renombra a `Events` conservando los datos, y sustituye la fórmula antigua por la nueva.
 - `Championships.status`:
   - `draft`: en preparación, no visible.
   - `published`: visible e inscripción abierta.
@@ -98,7 +99,7 @@ Cada módulo es dueño de sus pestañas (RNF-07). Las columnas marcadas con † 
 |---|---|---|
 | `Players` | `playerId`; `email` también único (JUG-02) | — |
 | `Championships` | `championshipId` | `seasonId` → `Seasons` |
-| `ChampionshipDates` | `dateId` | `championshipId` → `Championships`, `locationId` → `Locations` |
+| `Events` | `eventId` | `championshipId` → `Championships`, `locationId` → `Locations` |
 | `Registrations` | (`championshipId`, `playerId`) | `Championships`, `Players` |
 | `TableAssignments` | (`championshipId`, `playerId`) | `Registrations` |
 | `Results` | (`championshipId`, `raceNumber`, `playerId`) | `Registrations` |
@@ -122,7 +123,7 @@ Cada módulo es dueño de sus pestañas (RNF-07). Las columnas marcadas con † 
 | Puntos de un resultado | `position` → `Points` |
 | Carrera terminada (RES-02) | Todos los jugadores con mesa tienen `position` en esa carrera |
 | Clasificación de un campeonato | Suma de puntos; empate: mejor posición en la última carrera (TRO-05) |
-| Siguiente carrera (PUB-08) | Primer `raceNumber` sin terminar; fecha y circuito de la próxima `ChampionshipDates` |
+| Siguiente carrera (PUB-08) | Primer `raceNumber` sin terminar; fecha y circuito del próximo evento (`Events`) |
 | Próximo campeonato (PUB-01) | `published` con la fecha futura más cercana |
 | Trofeos (TRO-02) | Los 3 primeros de cada campeonato `closed` |
 | Sala de trofeos (TRO-01) | Trofeos de la temporada; orden TRO-03, empate por puntos de la temporada (TRO-04) |

@@ -16,7 +16,7 @@ const championship = (id: string, status: Championship['status'] = 'published'):
 })
 
 const dateOf = (championshipId: string, date: string): ChampionshipDate => ({
-  dateId: `${championshipId}-${date}`,
+  eventId: `event-${date}`,
   championshipId,
   date,
   startTime: '18:00',

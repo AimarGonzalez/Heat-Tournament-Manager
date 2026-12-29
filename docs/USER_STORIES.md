@@ -51,7 +51,7 @@ Contrato R1 (`shared/api/contract.ts`):
 | `getMyRegistration` | sesión | `{ championshipId }` | `{ registered: boolean, paid: boolean \| null }` |
 
 - `PublicPlayer`: `playerId`, `name`, `alias`, `displayName`, `avatarUrl`. `PrivatePlayer`: `PublicPlayer` + `email`, `category`.
-- `PublicChampionship`: `championshipId`, `seasonId`, `name`, `status`, `dates[]` con `dateId`, `date`, `startTime`, `endTime`, `circuit` y `location` (`locationId`, `name`, `address`, `mapsUrl`) o `null`.
+- `PublicChampionship`: `championshipId`, `seasonId`, `name`, `status`, `dates[]` con `eventId`, `date`, `startTime`, `endTime`, `circuit` y `location` (`locationId`, `name`, `address`, `mapsUrl`) o `null`.
 - Códigos de error: `UNAUTHENTICATED`, `FORBIDDEN`, `NOT_FOUND`, `INVALID_INPUT`, `CONFLICT`, `INTERNAL`.
 
 Hecho cuando: `npm ci && npm run lint && npm test && npm run build && npm run build:backend` pasan.
@@ -758,3 +758,35 @@ Plan (en `apps-script/setup.gs`, sin cambios de lógica de negocio):
 - Formato condicional en rojo: `dateId` vacío en una fila con datos, y `dateId` repetido. La validación sola no marca las celdas vacías.
 - Reglas idempotentes: volver a ejecutar `setupSpreadsheet` no las duplica.
 - `SETUP.md` y `DATA_MODEL.md`: `dateId` obligatorio y único; sugerir el formato `championshipId-date`.
+
+### BUG-04. `dateId` automático y filas sin id bloqueadas en la hoja · Estado: hecha
+
+Motivo: la validación de BUG-03 solo pinta de rojo; una celda que nadie edita no se valida nunca. Mejor que el editor no tenga que escribir el id.
+
+Plan (solo `apps-script/setup.gs` y docs; sin cambios de lógica de negocio; fórmulas con `;`, ver `CODE_STYLE.md` sección 5):
+- `dateId` automático: en `A2` de `ChampionshipDates` una `ARRAYFORMULA` que da `championshipId-yyyy-mm-dd` cuando hay `championshipId` y `date`, y vacío si falta alguno. No usar `TEXT` con formatos de fecha (dependen del idioma): `YEAR(..)&"-"&TEXT(MONTH(..);"00")&"-"&TEXT(DAY(..);"00")`.
+- Nunca se sobrescriben datos: la fórmula solo se escribe si `dateId` está vacío en toda la columna o `A2` ya contiene esa fórmula. Si hay ids manuales, se mantienen y se aplica la validación obligatorio+único de BUG-03.
+- Con la fórmula activa no se aplica validación a `dateId` (las fórmulas no la disparan); se mantienen las reglas rojas: duplicado, y `dateId` vacío en una fila con datos (falta `championshipId` o `date`).
+- Bloqueo: `startTime`, `endTime` y `circuit` solo se pueden editar si `dateId` no está vacío (extender la validación de hora con `*(LEN($A2)>0)`; `circuit` con validación de fórmula propia). Mensaje de ayuda: rellena antes `championshipId` y `date`. `locationId` mantiene su lista (no se combina).
+- Reglas idempotentes: repetir `setupSpreadsheet` no duplica ni sobrescribe nada.
+- `SETUP.md` y `DATA_MODEL.md`: `dateId` se genera solo; qué hacer si se quiere poner a mano.
+
+### BUG-05. Protección de ids en todas las pestañas: rojo + aviso al editar · Estado: hecha
+
+Se extiende la protección de BUG-03/04 a todas las pestañas con un id único del que depende el código: `Players.playerId` (y `email`), `Admins.email`, `Categories.category`, `Seasons.seasonId`, `Championships.championshipId`, `ChampionshipDates.dateId`, `Locations.locationId`, `Cards.cardId`.
+
+Plan (`apps-script/setup.gs` y docs):
+- Tabla única `ID_COLUMNS` (pestaña → columnas obligatorias y únicas) que sustituye a `REQUIRED_UNIQUE_COLUMNS`. Cada una: validación obligatorio+único, rojo si vacío con datos en la fila, rojo si duplicado (BUG-03).
+- `onEdit(e)` (simple *trigger* en `setup.gs`): si se edita una fila de una pestaña de `ID_COLUMNS` y su id queda vacío (con datos en la fila) o repetido, `toast` con el mensaje y la fila (ej. "Falta el id en la fila 5 de Locations"). Ignora ediciones en otras pestañas y en la fila 1; no hace nada si todo está bien. Lógica de decisión en una función pura (recibe los valores de la columna y de la fila, devuelve el mensaje o `null`), separada del acceso a `SpreadsheetApp`.
+- Todas las fórmulas (validaciones, reglas de formato y `setFormula`) usan `;` en las hojas en español (ver `CODE_STYLE.md` sección 5; corregido en BUG-06).
+- Idempotente; no cambia datos existentes salvo el `dateId` automático de BUG-04.
+
+### BUG-06. Renombrar `ChampionshipDates` a `Events`, `dateId` a `eventId` y arreglar el separador de `setFormula` · Estado: hecha
+
+Decisiones del usuario: la pestaña pasa a `Events`; la columna `dateId` pasa a `eventId` (también en tipos, API pública y tests; los nombres de tipo `ChampionshipDate` y el campo `dates[]` de la API se mantienen); el id automático es `event-yyyy-mm-dd` (palabra literal `event` + `date`); `setFormula` también necesita `;` en las hojas en español (probado en la hoja real; la norma de `CODE_STYLE.md` vuelve a ser "todas las fórmulas con `;`").
+
+Plan:
+- Código (`shared/`, `backend/src`, `src/`): renombrar tabla `ChampionshipDates` → `Events` en `tables.ts` y columna/campo `dateId` → `eventId` en tipos, contrato, servicios, `projection.ts`, depuración, *fixtures*, *mocks*, componentes y tests. Un test de regresión confirma que la tabla se lee con la pestaña `Events` y la columna `eventId`.
+- `setup.gs`: esquema con `Events`/`eventId`; `setupSpreadsheet` renombra una pestaña `ChampionshipDates` existente a `Events` (y su cabecera `dateId` → `eventId`) si `Events` no existe, sin perder datos; si ya hay datos con la fórmula automática antigua, se reconoce como propia y se sustituye por la nueva. Id automático `event-yyyy-mm-dd` (solo depende de `date`; vacío si falta). `setFormula` con `;`. Mensajes y bloqueo hablan solo de `date`.
+- Docs: `SETUP.md`, `DATA_MODEL.md`, `CODE_STYLE.md` sección 5 (todo con `;`).
+- Aviso: dos eventos el mismo día repiten el id; la regla roja de duplicados lo marca y hay que poner un id a mano.
