@@ -1,0 +1,64 @@
+<style>
+.pt-bg{padding:14px;display:flex;flex-direction:column;gap:16px}
+.pt-lab{font:700 10px var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}
+/* A */
+.pt-A{font-family:var(--f-soft);display:flex;align-items:flex-start;gap:10px}
+.pt-A h3{margin:0;font:800 22px/1.15 var(--f-soft)}
+.pt-A p{margin:2px 0 0;color:var(--ink-soft);font-size:13px}
+.pt-A .g{flex:1}
+.pt-A button{border:0;background:var(--red);color:#fff;font:700 13px var(--f-soft);border-radius:var(--r-pill);padding:8px 14px;white-space:nowrap}
+/* B */
+.pt-B{position:relative;background:var(--grad-heat);color:#fff;border-radius:14px;padding:12px 14px;border-bottom:4px solid var(--slate-dark);display:flex;align-items:center;gap:10px;overflow:hidden}
+.pt-B::before{content:"";position:absolute;inset:0;background:var(--tex-track);opacity:.55}
+.pt-B>*{position:relative}
+.pt-B .g{flex:1}
+.pt-B h3{margin:0;font:900 italic 24px/1 var(--f-display);text-transform:uppercase;letter-spacing:.01em;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.pt-B p{margin:4px 0 0;font:700 11px var(--f-label);letter-spacing:.16em;text-transform:uppercase;color:var(--cream)}
+.pt-B button{background:var(--cream);color:var(--slate-dark);border:2px solid var(--slate-dark);border-radius:8px;font:800 12px var(--f-label);letter-spacing:.12em;text-transform:uppercase;padding:6px 10px}
+/* C */
+.pt-C{display:flex;align-items:flex-end;gap:10px;border-bottom:3px solid var(--slate-dark);padding-bottom:8px;position:relative}
+.pt-C::after{content:"";position:absolute;left:0;bottom:-3px;width:64px;height:3px;background:var(--grad-heat)}
+.pt-C .g{flex:1}
+.pt-C small{font:700 10px var(--f-label);letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.pt-C h3{margin:0;font:900 italic 25px/1.05 var(--f-display);color:var(--slate-dark)}
+.pt-C p{margin:3px 0 0;font:14px var(--f-body);color:var(--ink-soft)}
+.pt-C button{background:var(--slate-dark);color:var(--cream);border:0;border-radius:8px;font:800 italic 13px var(--f-display);padding:7px 12px}
+/* D */
+.pt-D-bar{font-size:20px;min-height:2.6em;padding-right:.6em;gap:8px}
+.pt-D-bar .btn{margin-left:auto;position:relative;z-index:1;min-height:44px;font:800 13px var(--f-label);letter-spacing:.12em;text-transform:uppercase;background:var(--cream);color:var(--d-bar-dk);border:2px solid var(--d-bar-dk);border-radius:.5em;padding:0 14px;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.pt-D-sub{margin:6px 2px 0;font:600 14px var(--f-body);color:var(--ink)}
+</style>
+<section class="component" id="c-page-title-header" data-group="App shell &amp; foundations">
+  <h2>Page title header</h2>
+  <p class="c-desc">Heading of each page with subtitle and optional primary action. Shown with action (Historial / Crear carrera) and without (Trofeos).</p>
+  <div class="proposals">
+    <article class="proposal" data-id="page-title-header-A">
+      <div class="p-head"><b>A</b><span>Ludoya-led: plain bold sans title, grey subtitle, pill action to the right.</span></div>
+      <div class="stage"><div class="phone" style="background:#F1F4F9"><div class="pt-bg">
+        <div><div class="pt-lab">Con acción</div><div class="pt-A"><div class="g"><h3>Carreras</h3><p>Temporada 2027 · 12 carreras</p></div><button>+ Nueva</button></div></div>
+        <div><div class="pt-lab">Sin acción</div><div class="pt-A"><div class="g"><h3>Trofeos</h3><p>Los mejores pilotos del campeonato</p></div></div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="page-title-header-B">
+      <div class="p-head"><b>B</b><span>HEAT-led: the title IS the heading bar (red-orange, track texture, italic caps), subtitle in condensed caps.</span></div>
+      <div class="stage"><div class="phone tex-paper-warm"><div class="pt-bg">
+        <div><div class="pt-lab">Con acción</div><div class="pt-B"><div class="g"><h3>Carreras</h3><p>Temporada 2027 · 12 carreras</p></div><button>+ Nueva</button></div></div>
+        <div><div class="pt-lab">Sin acción</div><div class="pt-B"><div class="g"><h3>Trofeos</h3><p>Los mejores pilotos</p></div></div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="page-title-header-C">
+      <div class="p-head"><b>C</b><span>Hybrid: italic display title on paper with eyebrow label and a heat-colored underline stub; slate action button.</span></div>
+      <div class="stage"><div class="phone tex-paper"><div class="pt-bg">
+        <div><div class="pt-lab">Con acción</div><div class="pt-C"><div class="g"><small>Temporada 2027</small><h3>Carreras</h3><p>12 carreras disputadas</p></div><button>+ Nueva</button></div></div>
+        <div><div class="pt-lab">Sin acción</div><div class="pt-C"><div class="g"><small>Campeonato</small><h3>Trofeos</h3><p>Los mejores pilotos</p></div></div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal dt-green" data-id="page-title-header-D">
+      <div class="p-head"><b>D</b><span>Rulebook-illustration: the page title is a full manual heading bar; subtitle sits below with a red step bullet.</span></div>
+      <div class="stage"><div class="phone d-page"><div class="pt-bg">
+        <div><div class="pt-lab">Con acción</div><div class="d-bar pt-D-bar"><span class="d-title">Carreras</span><button class="btn">+ Nueva</button></div><p class="pt-D-sub"><span class="d-dot"></span>Temporada 2027 · 12 carreras</p></div>
+        <div><div class="pt-lab">Sin acción</div><div class="d-bar pt-D-bar"><span class="d-title">Trofeos</span></div><p class="pt-D-sub"><span class="d-dot"></span>Los mejores pilotos <span class="d-sticker">¡a por ellos!</span></p></div>
+      </div></div></div>
+    </article>
+  </div>
+</section>

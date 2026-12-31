@@ -1,0 +1,113 @@
+<style>
+.tb-av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font:800 11px var(--f-soft);flex:none;width:28px;height:28px}
+.tb-A-root{background:#F3F5F9;padding:12px;font-family:var(--f-soft);color:var(--ink);display:flex;flex-direction:column;gap:10px}
+.tb-A-card{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(30,40,60,.1);overflow:hidden}
+.tb-A-h{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;font:800 14px var(--f-soft)}
+.tb-A-h span{font:700 11px var(--f-soft);background:#EEF1F6;border-radius:99px;padding:2px 9px;color:var(--ink-soft)}
+.tb-A-h span.full{background:#E0F4E8;color:var(--green)}
+.tb-A-r{display:flex;align-items:center;gap:10px;padding:7px 14px;border-top:1px solid #EDF0F5;font-weight:700;font-size:14px}
+.tb-A-r .n{flex:1}
+.tb-A-mv{width:30px;height:30px;border-radius:50%;background:#EEF1F6;color:var(--slate);text-align:center;font:800 14px/30px var(--f-soft)}
+.tb-A-bench{border:2px dashed #AEB7C6;border-radius:16px;background:#E9EDF3}
+.tb-A-bench .tb-A-h{color:var(--ink-soft)}
+.tb-A-bench .tb-A-r{border-color:#D7DCE6}
+
+.tb-B-root{padding:14px;font-family:var(--f-body);color:var(--ink);display:flex;flex-direction:column;gap:14px}
+.tb-B-box{border:3px solid var(--slate);background:var(--paper-2);border-radius:6px}
+.tb-B-bar{background:var(--grad-heat);color:#fff;font:900 italic 15px var(--f-display);text-transform:uppercase;padding:6px 12px;display:flex;justify-content:space-between;align-items:baseline}
+.tb-B-bar small{font:600 12px var(--f-label);letter-spacing:.1em}
+.tb-B-r{display:flex;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px dashed #c9c3b2;font:600 16px var(--f-label);letter-spacing:.02em}
+.tb-B-r .s{width:20px;font:900 italic 14px var(--f-display);color:var(--blue)}
+.tb-B-r .n{flex:1}
+.tb-B-sel{font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--slate);border-radius:4px;padding:2px 8px;background:#fff;color:var(--slate)}
+.tb-B-note{background:var(--cream);padding:10px 12px 12px;border-radius:3px;transform:rotate(-.6deg);box-shadow:2px 3px 0 rgba(0,0,0,.15)}
+.tb-B-note h5{margin:0 0 4px;font:400 17px var(--f-marker);color:var(--red)}
+.tb-B-note .tb-B-r{border-color:#d9c88f}
+
+.tb-C-root{padding:12px;font-family:var(--f-body);color:var(--cream);display:flex;flex-direction:column;gap:10px}
+.tb-C-tabs{display:flex;gap:6px;overflow:auto}
+.tb-C-tabs span{flex:none;font:700 13px var(--f-label);letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:8px;background:var(--night-card);color:var(--pale-blue);border:1px solid #27405a}
+.tb-C-tabs span.on{background:var(--grad-heat);color:#fff;border-color:transparent}
+.tb-C-tabs span.bn{border-style:dashed}
+.tb-C-card{background:var(--night-card);border:1px solid #27405a;border-radius:14px}
+.tb-C-r{display:flex;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid #1d3347;font-size:15px;font-weight:700}
+.tb-C-r:first-child{border:0}
+.tb-C-r .n{flex:1}
+.tb-C-r.sel{background:#2b2216;box-shadow:inset 3px 0 0 var(--orange)}
+.tb-C-sheet{background:var(--cream);color:var(--ink);border-radius:16px 16px 0 0;padding:10px 14px 14px;margin:0 -12px -12px;box-shadow:0 -6px 14px rgba(0,0,0,.4)}
+.tb-C-sheet h5{margin:0 0 8px;font:900 italic 15px var(--f-display);text-transform:uppercase}
+.tb-C-sheet div{display:flex;gap:6px;flex-wrap:wrap}
+.tb-C-sheet span{font:700 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:8px;background:#fff;border:2px solid var(--slate)}
+.tb-C-sheet span.ban{background:var(--slate);color:var(--cream)}
+.tb-C-sheet span.dis{opacity:.4}
+.tb-D-root{padding:16px 14px 18px;display:flex;flex-direction:column;gap:18px;font:500 15px/1.35 var(--f-label)}
+.tb-D-bar{font-size:15px}
+.tb-D-chip{position:relative;z-index:1;margin-left:auto;font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.5);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.tb-D-pnl{background:rgba(255,255,255,.6);border:2px solid color-mix(in srgb,var(--d-bar) 45%,transparent);border-radius:.8em;padding:10px 12px;margin-top:8px;position:relative}
+.tb-D-av{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:2px solid #fff;font:800 12px var(--f-soft);color:#fff;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.tb-D-btn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:.6em;border:2px solid var(--d-bar-dk);background:linear-gradient(180deg,var(--d-accent),color-mix(in srgb,var(--d-accent) 70%,#000));color:#fff;font:900 italic 16px var(--f-display);text-transform:uppercase;letter-spacing:.03em;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.tb-D-btn.dis{background:#b9b6a8;border-color:#8c8a7e;color:#f4f0e8;box-shadow:none}
+.tb-D-lbl{font:700 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+.tb-D-r{display:flex;align-items:center;gap:10px;padding:5px 0;border-top:1px dashed color-mix(in srgb,var(--d-bar-dk) 40%,transparent);font:700 16px var(--f-label)}
+.tb-D-r:first-of-type{border:0}.tb-D-r .n{flex:1}
+.tb-D-mv{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:4px;border:2px solid var(--d-bar-dk);border-radius:.6em;background:var(--d-note);color:var(--d-bar-dk);font:800 13px var(--f-label);letter-spacing:.05em;text-transform:uppercase}
+.tb-D-r.me{background:var(--d-note);border-radius:.5em;box-shadow:inset 4px 0 0 var(--d-accent);padding-left:6px}
+.tb-D-bn{margin-top:10px;border-style:dashed;background:var(--d-note)}.tb-D-bn::before{background:rgba(255,255,255,.7)}
+.tb-D-bn .d-sticker{font-size:20px}
+</style>
+<section class="component" id="c-tables-board" data-group="Live championship, results &amp; admin">
+  <h2>Tables board (mesas)</h2>
+  <p class="c-desc">Each mesa is a group of 4-6 players; below them the "banquillo" (bench) of unassigned players. Player row has a move action. States: normal table, full table (6), bench. A/B stack all tables; C shows one table at a time with a move sheet. <code>src/modules/tables</code>.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="tables-board-A">
+      <div class="p-head"><b>A</b><span>Stacked rounded cards; bench is a dashed card; round move button per row.</span></div>
+      <div class="stage"><div class="phone"><div class="tb-A-root tex-paper">
+        <div class="tb-A-card"><div class="tb-A-h">Mesa 1 <span class="full">6/6 completa</span></div>
+          <div class="tb-A-r"><span class="tb-av" style="background:#E47404">N</span><span class="n">Nuvolari</span><span class="tb-A-mv">⇄</span></div>
+          <div class="tb-A-r"><span class="tb-av" style="background:#273777">L</span><span class="n">Lauda</span><span class="tb-A-mv">⇄</span></div>
+          <div class="tb-A-r"><span class="tb-av" style="background:#4DA1A1">C</span><span class="n">Clark</span><span class="tb-A-mv">⇄</span></div></div>
+        <div class="tb-A-card"><div class="tb-A-h">Mesa 2 <span>4/6</span></div>
+          <div class="tb-A-r"><span class="tb-av" style="background:#881A1F">F</span><span class="n">Fangio</span><span class="tb-A-mv">⇄</span></div>
+          <div class="tb-A-r"><span class="tb-av" style="background:#047C44">A</span><span class="n">Ayrton · tú</span><span class="tb-A-mv">⇄</span></div></div>
+        <div class="tb-A-bench"><div class="tb-A-h">Banquillo <span>2 sin mesa</span></div>
+          <div class="tb-A-r"><span class="tb-av" style="background:#6b7280">P</span><span class="n">Prost</span><span class="tb-A-mv">＋</span></div>
+          <div class="tb-A-r"><span class="tb-av" style="background:#6b7280">H</span><span class="n">Hunt</span><span class="tb-A-mv">＋</span></div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="tables-board-B">
+      <div class="p-head"><b>B</b><span>HEAT boxes with heading bars; move is a "Mover a ▾" select; bench is a cream sticky note.</span></div>
+      <div class="stage"><div class="phone"><div class="tb-B-root tex-paper-warm">
+        <div class="tb-B-box"><div class="tb-B-bar">Mesa 1<small>6 / 6</small></div>
+          <div class="tb-B-r"><span class="s">1</span><span class="n">Nuvolari</span><span class="tb-B-sel">Mover ▾</span></div>
+          <div class="tb-B-r"><span class="s">2</span><span class="n">Lauda</span><span class="tb-B-sel">Mover ▾</span></div>
+          <div class="tb-B-r" style="border:0"><span class="s">3</span><span class="n">Clark</span><span class="tb-B-sel">Mover ▾</span></div></div>
+        <div class="tb-B-box"><div class="tb-B-bar">Mesa 2<small>4 / 6</small></div>
+          <div class="tb-B-r"><span class="s">1</span><span class="n">Fangio</span><span class="tb-B-sel">Mover ▾</span></div>
+          <div class="tb-B-r" style="border:0"><span class="s">2</span><span class="n"><b>Ayrton ★</b></span><span class="tb-B-sel">Mover ▾</span></div></div>
+        <div class="tb-B-note"><h5>Banquillo (2)</h5>
+          <div class="tb-B-r"><span class="n">Prost</span><span class="tb-B-sel">Sentar en… ▾</span></div>
+          <div class="tb-B-r" style="border:0"><span class="n">Hunt</span><span class="tb-B-sel">Sentar en… ▾</span></div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="tables-board-C">
+      <div class="p-head"><b>C</b><span>Table tabs (incl. Banquillo) show one table at a time; tapping a player opens a bottom "move to" sheet.</span></div>
+      <div class="stage"><div class="phone"><div class="tb-C-root tex-night">
+        <div class="tb-C-tabs"><span>M1 · 6</span><span class="on">M2 · 4</span><span>M3 · 5</span><span class="bn">Banquillo · 2</span></div>
+        <div class="tb-C-card">
+          <div class="tb-C-r"><span class="tb-av" style="background:#881A1F">F</span><span class="n">Fangio</span><span style="color:var(--pale-blue)">⋮</span></div>
+          <div class="tb-C-r sel"><span class="tb-av" style="background:#047C44">A</span><span class="n">Ayrton · tú</span><span style="color:var(--orange)">⋮</span></div>
+          <div class="tb-C-r"><span class="tb-av" style="background:#273777">E</span><span class="n">Prost</span><span style="color:var(--pale-blue)">⋮</span></div>
+          <div class="tb-C-r"><span class="tb-av" style="background:#4DA1A1">S</span><span class="n">Senna</span><span style="color:var(--pale-blue)">⋮</span></div></div>
+        <div class="tb-C-sheet"><h5>Mover a Ayrton a…</h5><div><span class="dis">Mesa 1 (llena)</span><span>Mesa 3</span><span class="ban">Banquillo</span></div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="tables-board-D">
+      <div class="p-head"><b>D</b><span>One heading bar per mesa (stacked, mobile); move as outlined tap buttons; bench is a taped note with a marker title.</span></div>
+      <div class="stage"><div class="phone"><div class="tb-D-root d-page dt-orange">
+<div><div class="d-bar tb-D-bar"><span class="d-title">Mesa 1</span><span class="tb-D-chip">6 / 6 completa</span></div><div class="tb-D-pnl"><div class="tb-D-r"><span class="tb-D-av" style="background:#E47404">N</span><span class="n">Nuvolari</span><span class="tb-D-mv">⇄ Mover</span></div><div class="tb-D-r"><span class="tb-D-av" style="background:#273777">L</span><span class="n">Lauda</span><span class="tb-D-mv">⇄ Mover</span></div><div class="tb-D-r"><span class="tb-D-av" style="background:#4DA1A1">C</span><span class="n">Clark</span><span class="tb-D-mv">⇄ Mover</span></div></div></div>
+<div><div class="d-bar tb-D-bar"><span class="d-title">Mesa 2</span><span class="tb-D-chip">4 / 6</span></div><div class="tb-D-pnl"><div class="tb-D-r"><span class="tb-D-av" style="background:#881A1F">F</span><span class="n">Fangio</span><span class="tb-D-mv">⇄ Mover</span></div><div class="tb-D-r me"><span class="tb-D-av" style="background:#047C44">A</span><span class="n">Ayrton · tú</span><span class="tb-D-mv">⇄ Mover</span></div></div></div>
+<div class="d-note tb-D-bn"><div class="d-sticker">Banquillo · 2 sin mesa</div><div class="tb-D-r"><span class="tb-D-av" style="background:#6b7280">P</span><span class="n">Prost</span><span class="tb-D-mv">＋ Sentar</span></div><div class="tb-D-r"><span class="tb-D-av" style="background:#6b7280">H</span><span class="n">Hunt</span><span class="tb-D-mv">＋ Sentar</span></div></div>
+      </div></div></div>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,86 @@
+<style>
+.bt-bg{padding:14px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.bt-r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bt-lab{font:700 10px var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:#6b7280;margin-top:4px}
+.bt-bg button{cursor:pointer}
+/* A */
+.bt-A{font:700 14px var(--f-soft);border-radius:var(--r-pill);padding:10px 18px;border:2px solid transparent}
+.bt-A.p{background:var(--red);color:#fff}
+.bt-A.s{background:#fff;color:var(--ink);border-color:#d9dfe8}
+.bt-A.g{background:transparent;color:var(--red)}
+.bt-A.d{background:#fde8e6;color:var(--warn)}
+.bt-A.x{background:#e3e8ef;color:#9aa3b2}
+.bt-A.sm{padding:5px 12px;font-size:12px}
+.bt-A.i{width:40px;height:40px;padding:0;border-radius:50%;background:#fff;border-color:#d9dfe8;font-size:18px}
+/* B */
+.bt-B{font:800 13px var(--f-label);letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;border-radius:8px;border:2px solid var(--slate-dark);box-shadow:0 3px 0 var(--slate-dark);transition:none}
+.bt-B.p{background:var(--grad-heat);color:#fff;font-style:italic;font-family:var(--f-display);font-weight:900;font-size:14px;letter-spacing:.04em}
+.bt-B.s{background:var(--slate-dark);color:var(--cream)}
+.bt-B.g{background:transparent;color:var(--slate-dark);box-shadow:none}
+.bt-B.d{background:var(--warn);color:#fff}
+.bt-B.x{background:#d8d4c8;color:#8d8a80;border-color:#b0ac9f;box-shadow:none}
+.bt-B.sm{padding:5px 10px;font-size:11px;box-shadow:0 2px 0 var(--slate-dark)}
+.bt-B.i{width:40px;height:40px;padding:0;background:var(--cream);color:var(--slate-dark);font-size:16px}
+/* C */
+.bt-C{font:800 italic 14px var(--f-display);border-radius:10px;padding:10px 16px;border:2px solid transparent}
+.bt-C.p{background:var(--grad-heat);color:#fff;box-shadow:0 2px 6px rgba(172,20,4,.35)}
+.bt-C.s{background:var(--slate-dark);color:var(--cream)}
+.bt-C.g{background:rgba(255,255,255,.6);color:var(--slate-dark);border-color:var(--slate)}
+.bt-C.d{background:#fff;color:var(--warn);border-color:var(--warn)}
+.bt-C.x{background:#dde2ea;color:#a0a8b6}
+.bt-C.sm{padding:5px 11px;font-size:12px;border-radius:8px}
+.bt-C.i{width:40px;height:40px;padding:0;background:#fff;color:var(--slate-dark);border-color:#d0d7e2;border-radius:50%;font-style:normal}
+/* D */
+.bt-D{position:relative;min-height:44px;padding:0 16px 0 22px;border-radius:.5em;border:2px solid var(--d-bar-dk);font:900 italic 14px var(--f-display);box-shadow:0 3px 0 rgba(0,0,0,.3);overflow:hidden}
+.bt-D::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:linear-gradient(180deg,var(--d-title1),var(--d-accent))}
+.bt-D.p{background:linear-gradient(180deg,var(--d-bar),var(--d-bar-dk));color:var(--d-title1)}
+.bt-D.s{background:var(--d-note);color:var(--d-bar-dk);border-color:var(--d-bar);font:800 14px var(--f-label);letter-spacing:.1em;text-transform:uppercase}
+.bt-D.s::before{background:var(--d-bar)}
+.bt-D.g{background:transparent;color:var(--d-bar-dk);border:2px dashed var(--d-bar);box-shadow:none;font:800 14px var(--f-label);letter-spacing:.1em;text-transform:uppercase}
+.bt-D.g::before{display:none}.bt-D.g{padding-left:16px}
+.bt-D.d{background:var(--d-accent);color:#fff;border-color:#4a0b0e}
+.bt-D.d::before{background:#fff;opacity:.6}
+.bt-D.x{background:#d6dadb;color:#7b8486;border-color:#b2b9ba;box-shadow:none}
+.bt-D.x::before{background:#b2b9ba}
+.bt-D.i{width:44px;padding:0;border-radius:50%;background:var(--d-note);color:var(--d-accent);border-color:var(--d-bar);font-style:normal;font-size:18px}
+.bt-D.i::before{display:none}
+.bt-D.sm{min-height:38px;padding:0 12px 0 18px;font-size:12px}
+</style>
+<section class="component" id="c-buttons" data-group="App shell &amp; foundations">
+  <h2>Buttons</h2>
+  <p class="c-desc">Primary, secondary, ghost/outline, danger, disabled, icon button and small size.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="buttons-A">
+      <div class="p-head"><b>A</b><span>Ludoya-led: full pill shapes, soft tints for secondary/danger, flat.</span></div>
+      <div class="stage"><div class="phone" style="background:#F1F4F9"><div class="bt-bg">
+        <div class="bt-r"><button class="bt-A p">Apuntarme</button><button class="bt-A s">Compartir</button><button class="bt-A g">Cancelar</button></div>
+        <div class="bt-r"><button class="bt-A d">Eliminar</button><button class="bt-A x" disabled>Completa</button><button class="bt-A i">♥</button></div>
+        <div class="bt-lab">Pequeños</div><div class="bt-r"><button class="bt-A p sm">Confirmar</button><button class="bt-A s sm">Editar</button></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="buttons-B">
+      <div class="p-head"><b>B</b><span>HEAT-led: chunky outlined buttons with hard bottom shadow, caps condensed labels, italic heat primary.</span></div>
+      <div class="stage"><div class="phone tex-paper-warm"><div class="bt-bg">
+        <div class="bt-r"><button class="bt-B p">Apuntarme</button><button class="bt-B s">Compartir</button><button class="bt-B g">Cancelar</button></div>
+        <div class="bt-r"><button class="bt-B d">Eliminar</button><button class="bt-B x" disabled>Completa</button><button class="bt-B i">♥</button></div>
+        <div class="bt-lab">Pequeños</div><div class="bt-r"><button class="bt-B p sm">Confirmar</button><button class="bt-B s sm">Editar</button></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="buttons-C">
+      <div class="p-head"><b>C</b><span>Hybrid: rounded-rect italic display labels, heat gradient primary, outlined ghost/danger, circular icon button.</span></div>
+      <div class="stage"><div class="phone tex-paper"><div class="bt-bg">
+        <div class="bt-r"><button class="bt-C p">Apuntarme</button><button class="bt-C s">Compartir</button><button class="bt-C g">Cancelar</button></div>
+        <div class="bt-r"><button class="bt-C d">Eliminar</button><button class="bt-C x" disabled>Completa</button><button class="bt-C i">♥</button></div>
+        <div class="bt-lab">Pequeños</div><div class="bt-r"><button class="bt-C p sm">Confirmar</button><button class="bt-C s sm">Editar</button></div>
+      </div></div></div>
+    </article>
+    <article class="proposal dt-blue" data-id="buttons-D">
+      <div class="p-head"><b>D</b><span>Rulebook-illustration: buttons cut like mini heading bars (coloured left tab, gold italic label), paper-note secondary.</span></div>
+      <div class="stage"><div class="phone d-page"><div class="bt-bg">
+        <div class="bt-r"><button class="bt-D p">Apuntarme</button><button class="bt-D s">Compartir</button><button class="bt-D g">Cancelar</button></div>
+        <div class="bt-r"><button class="bt-D d">Eliminar</button><button class="bt-D x" disabled>Completa</button><button class="bt-D i">♥</button></div>
+        <div class="bt-lab">Pequeños</div><div class="bt-r"><button class="bt-D p sm">Confirmar</button><button class="bt-D s sm">Editar</button></div>
+      </div></div></div>
+    </article>
+  </div>
+</section>

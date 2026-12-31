@@ -1,0 +1,82 @@
+<style>
+@keyframes lee-sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes lee-sp{to{transform:rotate(360deg)}}
+.lee-A,.lee-B,.lee-C{min-height:560px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.lee-lbl{font:700 11px var(--f-label);letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.lee-A{background:#F3F5F8;font-family:var(--f-soft)}
+.lee-A-sk{background:#fff;border-radius:var(--r-lg);padding:14px;display:grid;gap:8px}
+.lee-A-sk i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#e8ecf1 25%,#f6f8fa 50%,#e8ecf1 75%);background-size:200% 100%;animation:lee-sh 1.6s linear infinite}
+.lee-A-box{background:#fff;border-radius:var(--r-lg);padding:20px;text-align:center}
+.lee-A-box .ic{font-size:38px}.lee-A-box h4{margin:6px 0 2px;font:800 16px var(--f-soft)}.lee-A-box p{margin:0 0 12px;font-size:13px;color:var(--ink-soft)}
+.lee-btn{display:inline-block;border-radius:var(--r-pill);padding:8px 18px;font:800 14px var(--f-soft);background:var(--orange);color:#fff}
+.lee-B{font-family:var(--f-body)}
+.lee-B-sp{width:40px;height:40px;border-radius:50%;border:5px solid var(--slate);border-top-color:var(--orange);border-right-color:var(--red);animation:lee-sp 1s linear infinite;margin:0 auto 6px}
+.lee-B-load{text-align:center;font:900 italic 15px var(--f-display);text-transform:uppercase;color:var(--slate-dark);padding:8px}
+.lee-B-box{background:var(--slate-dark);color:var(--cream);border:3px solid var(--slate);border-radius:var(--r-md);padding:26px 16px 16px;position:relative;text-align:center}
+.lee-B-bar{position:absolute;top:-13px;left:14px;right:14px;background-image:var(--tex-track),var(--grad-heat);color:#fff;border-radius:var(--r-pill);font:900 italic 14px var(--f-display);text-transform:uppercase;padding:4px 14px;text-align:left}
+.lee-B-box p{margin:0 0 12px;font-size:14px}
+.lee-B-box .lee-btn{background:var(--red);border-radius:8px;font:900 italic 14px var(--f-display);text-transform:uppercase;box-shadow:0 3px 0 #6d0c02}
+.lee-B-note{background:var(--cream);color:var(--ink);padding:12px;border-radius:6px;font:400 17px var(--f-marker);text-align:center;transform:rotate(-1.2deg);box-shadow:2px 3px 0 rgba(0,0,0,.15)}
+.lee-C{background:var(--night);color:#fff;font-family:var(--f-soft)}
+.lee-C-sk{display:flex;gap:10px;align-items:center;background:var(--night-card);border-radius:var(--r-md);padding:12px}
+.lee-C-sk i{display:block;border-radius:6px;background:linear-gradient(90deg,#1b3445 25%,#27465c 50%,#1b3445 75%);background-size:200% 100%;animation:lee-sh 1.6s linear infinite}
+.lee-C-empty{border:2px dashed #34505f;border-radius:var(--r-lg);padding:22px 16px;text-align:center}
+.lee-C-empty svg{width:70px;height:34px}
+.lee-C-empty h4{margin:8px 0 2px;font:900 italic 16px var(--f-display);text-transform:uppercase}
+.lee-C-empty p{margin:0 0 12px;font-size:13px;color:#9fb0c0}
+.lee-C-err{background:rgba(136,26,31,.3);border:1px solid var(--warn);border-left:5px solid var(--red);border-radius:var(--r-md);padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:14px}
+.lee-C-err .lee-btn{margin-left:auto;background:transparent;border:2px solid var(--orange);color:var(--orange);padding:5px 12px}
+.lee-D{min-height:560px;padding:16px;display:flex;flex-direction:column;gap:12px;font-family:var(--f-body)}
+.lee-D .d-bar{font-size:12px;border-radius:0}
+.lee-D-sp{width:40px;height:40px;border-radius:50%;border:5px solid var(--d-bar-dk);border-top-color:var(--d-title1);border-right-color:var(--d-accent);animation:lee-sp 1s linear infinite;margin:6px auto}
+.lee-D-load{text-align:center;font:900 italic 15px var(--f-display);text-transform:uppercase;color:var(--d-bar-dk)}
+.lee-D-sk{display:grid;gap:8px;padding:12px}
+.lee-D-sk i{display:block;height:11px;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.15) 25%,rgba(255,255,255,.35) 50%,rgba(255,255,255,.15) 75%);background-size:200% 100%;animation:lee-sh 1.6s linear infinite}
+.lee-D-box{padding:14px;text-align:center;font-size:14px}
+.lee-D-box p{margin:0 0 10px}
+.lee-D .lee-btn{display:inline-grid;place-items:center;min-height:44px;background:var(--d-accent);border-radius:8px;font:900 italic 14px var(--f-display);text-transform:uppercase;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+</style>
+<section class="component" id="c-loading-empty-error" data-group="Identity, profile &amp; feedback">
+  <h2>Loading, empty &amp; error states</h2>
+  <p class="c-desc">Loading (skeleton / spinner), empty state ("Aún no hay campeonatos") and error state with retry. Each proposal shows the three states stacked.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="loading-empty-error-A">
+      <div class="p-head"><b>A</b><span>Shimmer card skeletons; friendly emoji empty and error cards.</span></div>
+      <div class="stage"><div class="phone lee-A">
+        <div class="lee-lbl">Cargando</div><div class="lee-A-sk"><i style="width:60%"></i><i></i><i style="width:80%"></i></div>
+        <div class="lee-lbl">Vacío</div><div class="lee-A-box"><div class="ic">&#127937;</div><h4>Aún no hay campeonatos</h4><p>Cuando se publique uno aparecerá aquí.</p><span class="lee-btn">Actualizar</span></div>
+        <div class="lee-lbl">Error</div><div class="lee-A-box"><div class="ic">&#128533;</div><h4>No se pudo cargar</h4><p>Revisa tu conexión.</p><span class="lee-btn">Reintentar</span></div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="loading-empty-error-B">
+      <div class="p-head"><b>B</b><span>Track-coloured spinner, framed boxes with heading bars, handwritten empty note.</span></div>
+      <div class="stage"><div class="phone lee-B tex-paper">
+        <div class="lee-lbl">Cargando</div><div><div class="lee-B-sp"></div><div class="lee-B-load">Calentando motores…</div></div>
+        <div class="lee-lbl">Vacío</div><div class="lee-B-note">Parrilla vacía, ¡todavía no hay carreras!</div>
+        <div class="lee-lbl">Error</div><div class="lee-B-box"><div class="lee-B-bar">Fallo en boxes</div><p>No se pudieron cargar los datos.</p><span class="lee-btn">Reintentar</span></div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="loading-empty-error-C">
+      <div class="p-head"><b>C</b><span>Dark skeleton rows, dashed track-line empty state, compact inline error bar.</span></div>
+      <div class="stage"><div class="phone lee-C">
+        <div class="lee-lbl">Cargando</div>
+        <div class="lee-C-sk"><i style="width:44px;height:44px;border-radius:50%"></i><div style="flex:1;display:grid;gap:7px"><i style="height:11px;width:55%"></i><i style="height:9px"></i></div></div>
+        <div class="lee-C-sk"><i style="width:44px;height:44px;border-radius:50%"></i><div style="flex:1;display:grid;gap:7px"><i style="height:11px;width:40%"></i><i style="height:9px"></i></div></div>
+        <div class="lee-lbl">Vacío</div>
+        <div class="lee-C-empty"><svg viewBox="0 0 70 34"><path d="M3 28 C20 28 20 6 38 6 S54 28 67 28" fill="none" stroke="#E47404" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round"/></svg><h4>Sin campeonatos</h4><p>Vuelve pronto: la próxima temporada aún no está abierta.</p></div>
+        <div class="lee-lbl">Error</div>
+        <div class="lee-C-err"><span>No se pudo cargar la clasificación.</span><span class="lee-btn">Reintentar</span></div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="loading-empty-error-D">
+      <div class="p-head"><b>D</b><span>Every state gets a manual bar; marker-pen empty note on a taped sheet; track-coloured spinner on warm paper.</span></div>
+      <div class="stage"><div class="phone d-page dt-orange lee-D">
+        <div class="d-frame"><div class="d-bar"><span class="d-title">Cargando</span></div><div class="lee-D-sk"><i style="width:60%"></i><i></i><i style="width:80%"></i></div></div>
+        <div class="d-bar"><span class="d-title">Vacío</span></div>
+        <div class="d-note" style="text-align:center"><span class="d-sticker" style="font-size:18px">Parrilla vacía, ¡todavía no hay carreras!</span></div>
+        <div class="d-frame"><div class="d-bar"><span class="d-title">Fallo en boxes</span></div><div class="lee-D-box"><p>No se pudieron cargar los datos.</p><span class="lee-btn">Reintentar</span></div></div>
+        <div><div class="lee-D-sp"></div><div class="lee-D-load">Calentando motores…</div></div>
+      </div></div>
+    </article>
+  </div>
+</section>

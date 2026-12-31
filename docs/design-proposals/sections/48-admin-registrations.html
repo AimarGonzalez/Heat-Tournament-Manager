@@ -1,0 +1,106 @@
+<style>
+.ar-av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font:800 11px var(--f-soft);flex:none;width:30px;height:30px}
+.ar-tg{width:40px;height:22px;border-radius:99px;background:#C6CCD6;position:relative;flex:none}
+.ar-tg::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.ar-tg.on{background:var(--green)}.ar-tg.on::after{left:21px}
+.ar-A-root{background:#F3F5F9;padding:12px;font-family:var(--f-soft);color:var(--ink);display:flex;flex-direction:column;gap:10px}
+.ar-A-search{background:#fff;border-radius:12px;padding:9px 14px;font-size:14px;color:#98A1B0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.ar-A-f{display:flex;gap:6px;overflow:auto}
+.ar-A-f span{flex:none;font:800 12px var(--f-soft);padding:5px 12px;border-radius:99px;background:#fff;color:var(--ink-soft)}
+.ar-A-f span.on{background:var(--slate);color:#fff}
+.ar-A-card{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(30,40,60,.1);padding:10px 12px;display:flex;align-items:center;gap:10px}
+.ar-A-card .n{flex:1;font:800 14px var(--f-soft)}
+.ar-A-card .n small{display:block;font:600 11px var(--f-soft);color:var(--ink-soft)}
+.ar-A-card .st{font:800 10px var(--f-soft);border-radius:99px;padding:2px 8px;margin-right:4px}
+.ar-A-card .st.p{background:#E0F4E8;color:var(--green)}.ar-A-card .st.n{background:#FFF1E0;color:#B35A00}
+
+.ar-B-root{padding:14px;font-family:var(--f-body);color:var(--ink)}
+.ar-B-box{border:3px solid var(--slate);background:var(--paper-2);border-radius:6px;overflow:hidden}
+.ar-B-bar{background:var(--grad-heat);color:#fff;font:900 italic 15px var(--f-display);text-transform:uppercase;padding:6px 12px;display:flex;justify-content:space-between}
+.ar-B-f{display:flex;gap:6px;padding:8px 10px;background:#e6e0d0;border-bottom:2px solid var(--slate);font:700 12px var(--f-label);letter-spacing:.1em;text-transform:uppercase}
+.ar-B-f span{padding:3px 10px;border:2px solid var(--slate);border-radius:4px;background:#fff}.ar-B-f span.on{background:var(--slate);color:var(--cream)}
+.ar-B-t{width:100%;border-collapse:collapse;font:600 15px var(--f-label)}
+.ar-B-t th{background:var(--slate);color:var(--cream);font:700 11px var(--f-label);letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;text-align:left}
+.ar-B-t td{padding:6px 8px;border-bottom:1px dashed #c9c3b2;vertical-align:middle}
+.ar-B-t td small{display:block;font:600 11px var(--f-body);color:var(--ink-soft)}
+.ar-B-t tr.np td{background:#FFF0C2}
+.ar-B-t .num{font:900 italic 14px var(--f-display);color:var(--blue);width:26px}
+
+.ar-C-root{padding:12px;font-family:var(--f-body);color:var(--cream);display:flex;flex-direction:column;gap:8px}
+.ar-C-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ar-C-sum div{background:var(--night-card);border:1px solid #27405a;border-radius:10px;padding:6px 4px;text-align:center}
+.ar-C-sum b{display:block;font:400 20px var(--f-sub)}.ar-C-sum small{font:700 10px var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:var(--pale-blue)}
+.ar-C-sum .w b{color:var(--orange)}
+.ar-C-f{display:flex;gap:6px;font:700 12px var(--f-label);letter-spacing:.1em;text-transform:uppercase}
+.ar-C-f span{flex:1;text-align:center;padding:6px;border-radius:8px;background:var(--night-card);border:1px solid #27405a;color:var(--pale-blue)}
+.ar-C-f span.on{background:var(--grad-heat);color:#fff;border-color:transparent}
+.ar-C-r{display:flex;align-items:center;gap:10px;background:var(--night-card);border:1px solid #1d3347;border-radius:10px;padding:7px 10px;font-weight:700;font-size:14px}
+.ar-C-r .n{flex:1;min-width:0}.ar-C-r .n small{display:block;font-size:11px;color:var(--pale-blue);font-weight:600}
+.ar-C-r.np{border-color:#7a3a05}
+.ar-C-r .ar-tg{background:#274560}.ar-C-r .ar-tg.on{background:var(--teal)}
+.ar-D-root{padding:16px 14px 18px;display:flex;flex-direction:column;gap:18px;font:500 15px/1.35 var(--f-label)}
+.ar-D-bar{font-size:15px}
+.ar-D-chip{position:relative;z-index:1;margin-left:auto;font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.5);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.ar-D-pnl{background:rgba(255,255,255,.6);border:2px solid color-mix(in srgb,var(--d-bar) 45%,transparent);border-radius:.8em;padding:10px 12px;margin-top:8px;position:relative}
+.ar-D-av{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:2px solid #fff;font:800 12px var(--f-soft);color:#fff;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.ar-D-btn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:.6em;border:2px solid var(--d-bar-dk);background:linear-gradient(180deg,var(--d-accent),color-mix(in srgb,var(--d-accent) 70%,#000));color:#fff;font:900 italic 16px var(--f-display);text-transform:uppercase;letter-spacing:.03em;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.ar-D-btn.dis{background:#b9b6a8;border-color:#8c8a7e;color:#f4f0e8;box-shadow:none}
+.ar-D-lbl{font:700 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+.ar-D-f{display:flex;gap:6px;margin-top:8px}
+.ar-D-f span{flex:1;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--d-bar-dk);border-radius:.6em;background:var(--d-note);font:800 13px var(--f-label);letter-spacing:.05em;text-transform:uppercase;color:var(--d-bar-dk)}
+.ar-D-f span b{font:900 italic 17px var(--f-display);line-height:1}
+.ar-D-f span.on{background:var(--d-bar-dk);color:var(--d-title1)}
+.ar-D-srch{margin-top:8px;min-height:44px;display:flex;align-items:center;padding:0 12px;border:2px solid var(--d-bar-dk);border-radius:.6em;background:#fff;color:#777}
+.ar-D-t{width:100%;border-collapse:collapse;font:600 15px var(--f-label)}
+.ar-D-t th{font:700 12px var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:var(--d-title1);background:var(--d-bar-dk);padding:6px 6px;text-align:left}
+.ar-D-t td{padding:6px;border-bottom:1px dashed color-mix(in srgb,var(--d-bar-dk) 40%,transparent);vertical-align:middle}
+.ar-D-t td:first-child{font:900 italic 16px var(--f-display);color:var(--d-accent);width:26px}
+.ar-D-t td small{display:block;font:500 12px var(--f-label);color:var(--ink-soft)}
+.ar-D-t tr.np td{background:#FFF0B8}
+.ar-D-tg{display:inline-block;width:52px;height:30px;border-radius:99px;background:#9aa3a8;border:2px solid var(--d-bar-dk);position:relative;vertical-align:middle}
+.ar-D-tg::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff}
+.ar-D-tg.on{background:#047C44}.ar-D-tg.on::after{left:24px}
+.ar-D-tgw{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
+</style>
+<section class="component" id="c-admin-registrations" data-group="Live championship, results &amp; admin">
+  <h2>Admin registrations</h2>
+  <p class="c-desc">Admin list of registrations: player, payment toggle, filters (todos / pagados / pendientes) and search. Mobile-width mocks only, one strategy each: cards, true table (compact 3 columns), dense dark rows with counters. <code>admin/RegistrationsAdmin.tsx</code>.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="admin-registrations-A">
+      <div class="p-head"><b>A</b><span>Ludoya cards: search, filter pills, one card per registration with status chip + switch.</span></div>
+      <div class="stage"><div class="phone"><div class="ar-A-root tex-paper">
+        <div class="ar-A-search">🔍 Buscar jugador…</div><div class="ar-A-f"><span class="on">Todos 18</span><span>Pagados 14</span><span>Pendientes 4</span></div>
+        <div class="ar-A-card"><span class="ar-av" style="background:#E47404">N</span><span class="n">Nuvolari<small>Reg. 02 abr 2027</small></span><span class="st p">Pagado</span><span class="ar-tg on"></span></div>
+        <div class="ar-A-card"><span class="ar-av" style="background:#047C44">A</span><span class="n">Ayrton<small>Reg. 03 abr 2027</small></span><span class="st n">Pendiente</span><span class="ar-tg"></span></div>
+        <div class="ar-A-card"><span class="ar-av" style="background:#273777">L</span><span class="n">Lauda<small>Reg. 05 abr 2027</small></span><span class="st p">Pagado</span><span class="ar-tg on"></span></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="admin-registrations-B">
+      <div class="p-head"><b>B</b><span>HEAT scoresheet table at 390px: #, player, paid checkbox; unpaid rows highlighted in yellow.</span></div>
+      <div class="stage"><div class="phone"><div class="ar-B-root tex-paper-warm"><div class="ar-B-box"><div class="ar-B-bar">Inscripciones<small style="font:600 12px var(--f-label)">18 JUGADORES</small></div>
+        <div class="ar-B-f"><span class="on">Todos</span><span>Pagados</span><span>Pendientes</span></div>
+        <table class="ar-B-t"><thead><tr><th>#</th><th>Jugador</th><th>Alta</th><th>Pagado</th></tr></thead><tbody>
+          <tr><td class="num">1</td><td>Nuvolari<small>nuvo@mail.com</small></td><td>02/04</td><td><span class="ar-tg on"></span></td></tr>
+          <tr class="np"><td class="num">2</td><td>Ayrton<small>ayr@mail.com</small></td><td>03/04</td><td><span class="ar-tg"></span></td></tr>
+          <tr><td class="num">3</td><td>Lauda<small>lauda@mail.com</small></td><td>05/04</td><td><span class="ar-tg on"></span></td></tr>
+          <tr class="np"><td class="num">4</td><td>Fangio<small>fan@mail.com</small></td><td>06/04</td><td><span class="ar-tg"></span></td></tr></tbody></table></div></div></div></div>
+    </article>
+    <article class="proposal" data-id="admin-registrations-C">
+      <div class="p-head"><b>C</b><span>Dark dense list with summary counters on top acting as quick filters.</span></div>
+      <div class="stage"><div class="phone"><div class="ar-C-root tex-night">
+        <div class="ar-C-sum"><div><b>18</b><small>Total</small></div><div><b>14</b><small>Pagados</small></div><div class="w"><b>4</b><small>Pendientes</small></div></div>
+        <div class="ar-C-f"><span>Todos</span><span>Pagados</span><span class="on">Pendientes</span></div>
+        <div class="ar-C-r np"><span class="ar-av" style="background:#047C44">A</span><span class="n">Ayrton<small>Pago pendiente · 3 abr</small></span><span class="ar-tg"></span></div>
+        <div class="ar-C-r np"><span class="ar-av" style="background:#881A1F">F</span><span class="n">Fangio<small>Pago pendiente · 6 abr</small></span><span class="ar-tg"></span></div>
+        <div class="ar-C-r"><span class="ar-av" style="background:#4DA1A1">C</span><span class="n">Clark<small>Pagado · 7 abr</small></span><span class="ar-tg on"></span></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="admin-registrations-D">
+      <div class="p-head"><b>D</b><span>True table at 390px in a bar-headed paper panel: counters double as filters, unpaid rows highlighted, 44px payment toggles.</span></div>
+      <div class="stage"><div class="phone"><div class="ar-D-root d-page dt-blue">
+<div><div class="d-bar ar-D-bar"><span class="d-title">Inscripciones</span><span class="ar-D-chip">18 jugadores</span></div><div class="ar-D-pnl"><div class="ar-D-srch" style="margin-top:0">🔍 Buscar jugador…</div><div class="ar-D-f"><span class="on"><b>18</b>Todos</span><span><b>14</b>Pagados</span><span><b>4</b>Pend.</span></div>
+<table class="ar-D-t" style="margin-top:10px"><thead><tr><th>#</th><th>Jugador</th><th>Alta</th><th>Pagado</th></tr></thead><tbody><tr class=""><td>1</td><td>Nuvolari<small>nuvo@mail.com</small></td><td>02/04</td><td><span class="ar-D-tgw"><span class="ar-D-tg on"></span></span></td></tr><tr class="np"><td>2</td><td>Ayrton<small>ayr@mail.com</small></td><td>03/04</td><td><span class="ar-D-tgw"><span class="ar-D-tg"></span></span></td></tr><tr class=""><td>3</td><td>Lauda<small>lauda@mail.com</small></td><td>05/04</td><td><span class="ar-D-tgw"><span class="ar-D-tg on"></span></span></td></tr><tr class="np"><td>4</td><td>Fangio<small>fan@mail.com</small></td><td>06/04</td><td><span class="ar-D-tgw"><span class="ar-D-tg"></span></span></td></tr></tbody></table></div></div>
+      </div></div></div>
+    </article>
+  </div>
+</section>

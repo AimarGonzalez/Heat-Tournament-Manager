@@ -1,0 +1,134 @@
+<style>
+.cc-A-ph{background:#08151E;padding:14px;display:flex;flex-direction:column;gap:12px;font-family:var(--f-soft);color:#E8EEF2}
+.cc-A-card{background:var(--night-card);border-radius:var(--r-md);padding:12px;display:grid;grid-template-columns:84px 1fr;gap:12px}
+.cc-A-cover{width:84px;height:84px;border-radius:10px;background:repeating-conic-gradient(#1A1919 0 25%,#F4F0E8 0 50%) 0 0/14px 14px;position:relative;overflow:hidden}
+.cc-A-cover::after{content:"HEAT";position:absolute;inset:auto 0 0 0;background:var(--grad-heat);color:#fff;font:italic 900 13px var(--f-display);text-align:center;padding:3px 0}
+.cc-A-date{font-weight:700;font-size:13px;color:#7fd6a0}
+.cc-A-title{font-weight:800;font-size:16px;line-height:1.2;margin:2px 0 4px}
+.cc-A-meta{font-size:13px;color:#a9b7c2;display:flex;justify-content:space-between;gap:6px}
+.cc-A-foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cc-A-chip{font-weight:800;font-size:12px;border-radius:var(--r-pill);padding:4px 12px}
+.cc-A-open{background:rgba(4,124,68,.3);color:#7fd6a0}
+.cc-A-reg{background:rgba(77,161,161,.25);color:#7fd6d6}
+.cc-A-live{background:rgba(228,116,4,.28);color:#ffb866}
+.cc-A-cnt{font-size:13px;color:#a9b7c2}
+.cc-A-btn{grid-column:1/-1;border:0;border-radius:var(--r-pill);padding:11px;font:800 15px var(--f-soft);background:var(--teal);color:#08151E}
+.cc-A-btn.ghost{background:transparent;border:2px solid var(--teal);color:var(--teal)}
+
+.cc-B-ph{padding:16px 14px;display:flex;flex-direction:column;gap:18px;font-family:var(--f-body);color:var(--ink)}
+.cc-B-box{border:3px solid var(--slate);border-radius:var(--r-md);background:var(--paper-2);position:relative;padding:30px 12px 12px;box-shadow:4px 4px 0 rgba(44,52,68,.25)}
+.cc-B-bar{position:absolute;top:-14px;left:10px;right:10px;border-radius:var(--r-pill);background:var(--grad-heat);padding:5px 16px;font:italic 900 17px var(--f-display);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);display:flex;justify-content:space-between;align-items:center;overflow:hidden}
+.cc-B-bar::before{content:"";position:absolute;inset:0;background:var(--tex-track);opacity:.6}
+.cc-B-bar>*{position:relative}
+.cc-B-bar small{font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+.cc-B-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.cc-B-stat{background:var(--slate-dark);color:var(--cream);border-radius:10px;text-align:center;padding:6px 2px}
+.cc-B-stat b{display:block;font:400 20px var(--f-sub)}
+.cc-B-stat span{font:600 11px var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:var(--pale-blue)}
+.cc-B-line{font:600 14px var(--f-label);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+.cc-B-btn{display:block;width:100%;border:0;border-radius:10px;padding:10px;background:var(--red);color:#fff;font:italic 900 17px var(--f-display);box-shadow:0 4px 0 #6d0d02}
+.cc-B-btn.ok{background:var(--green);box-shadow:0 4px 0 #025a31}
+.cc-B-btn.live{background:var(--orange);box-shadow:0 4px 0 #a45200}
+.cc-B-note{position:absolute;right:-6px;top:34px;transform:rotate(6deg);background:var(--cream);padding:2px 10px;font:14px var(--f-marker);color:var(--red);border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+
+.cc-C-ph{padding:14px;display:flex;flex-direction:column;gap:14px;font-family:var(--f-body);color:var(--ink)}
+.cc-C-card{background:#fff;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 3px 12px rgba(44,52,68,.18)}
+.cc-C-hero{height:96px;background:linear-gradient(135deg,var(--slate-dark),var(--blue)),var(--tex-track);position:relative;padding:10px 14px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.cc-C-hero::before{content:"";position:absolute;inset:0;background:var(--tex-track);opacity:.5}
+.cc-C-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--grad-heat)}
+.cc-C-hero>*{position:relative}
+.cc-C-season{font:700 12px var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--cream)}
+.cc-C-title{font:italic 900 24px/1 var(--f-display)}
+.cc-C-chip{position:absolute;top:10px;right:10px;font:700 12px var(--f-label);letter-spacing:.1em;text-transform:uppercase;border-radius:var(--r-pill);padding:3px 11px;background:var(--green);color:#fff}
+.cc-C-chip.reg{background:var(--teal-dark)}
+.cc-C-chip.live{background:var(--orange)}
+.cc-C-body{padding:12px 14px;display:grid;gap:5px;font-family:var(--f-soft);font-size:14px}
+.cc-C-row{display:flex;gap:8px;align-items:center}
+.cc-C-row b{color:var(--blue)}
+.cc-C-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px 14px}
+.cc-C-count{font:700 13px var(--f-label);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.cc-C-count b{font:400 22px var(--f-sub);color:var(--red)}
+.cc-C-btn{border:0;border-radius:var(--r-pill);padding:10px 20px;font:800 14px var(--f-soft);background:var(--red);color:#fff}
+.cc-C-btn.ok{background:#E3F2EA;color:var(--green)}
+.cc-C-btn.live{background:var(--orange)}
+.cc-D-ph{padding:18px 14px 22px;display:flex;flex-direction:column;gap:20px;font:15px/1.35 var(--f-body)}
+.cc-D-btn{display:block;width:100%;min-height:46px;border:0;border-radius:.6em;font:900 italic 16px var(--f-display);color:#fff;text-transform:uppercase;background:linear-gradient(180deg,#d93a22,var(--red));box-shadow:0 3px 0 #6d0d02}
+.cc-D-btn.ok{background:linear-gradient(180deg,#0a9a56,var(--green));box-shadow:0 3px 0 #025a31}
+.cc-D-btn.live{background:linear-gradient(180deg,#f08a1c,var(--orange));box-shadow:0 3px 0 #a45200}
+.cc-D-chip{display:inline-block;font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:3px 12px;background:var(--green);color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.cc-D-chip.reg{background:var(--teal-dark)}.cc-D-chip.live{background:var(--orange)}.cc-D-chip.pe{background:var(--orange)}
+.cc-D-card{border-radius:14px;overflow:hidden;background:var(--d-note);border:3px solid var(--d-frame);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.cc-D-card .d-bar{border-radius:0;font-size:15px}
+.cc-D-cover{position:relative;height:72px;overflow:hidden;background:linear-gradient(120deg,var(--d-bar-dk),var(--d-bar) 65%,var(--d-title1) 170%)}
+.cc-D-cover svg{position:absolute;inset:0;width:100%;height:100%}
+.cc-D-cover .cc-D-chip{position:absolute;top:10px;right:10px}
+.cc-D-cover .d-sticker{position:absolute;left:12px;bottom:6px;color:var(--d-title2);font-size:17px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.cc-D-body{padding:10px 14px 4px;display:grid;gap:4px;font:500 14px var(--f-label)}
+.cc-D-body b{font-family:var(--f-label);font-weight:700}
+.cc-D-foot{display:flex;align-items:center;gap:10px;padding:8px 14px 14px}
+.cc-D-count{font:700 13px var(--f-label);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.cc-D-count b{font:400 24px var(--f-sub);color:var(--d-accent)}
+.cc-D-foot .cc-D-btn{flex:1}
+</style>
+<section class="component" id="c-championship-card" data-group="Championship, registration & history">
+  <h2>Championship card (home hero)</h2>
+  <p class="c-desc">Current championship on the home screen: name, season, status, dates summary, registered count and main CTA. Three states per proposal: open for registration, registered, in progress.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="championship-card-A">
+      <div class="p-head"><b>A</b><span>Ludoya event-card list: square cover, green date line, status chip, count bottom-right.</span></div>
+      <div class="stage"><div class="phone"><div class="cc-A-ph">
+        <div class="cc-A-card"><div class="cc-A-cover"></div><div><div class="cc-A-date">Sáb 9 ene 2027 · 16:00</div><div class="cc-A-title">Campeonato HEAT Temporada 3 · Ronda 4</div><div class="cc-A-meta"><span>📍 Bar Monza, Sants</span><span>4 fechas</span></div></div>
+          <div class="cc-A-foot"><span class="cc-A-chip cc-A-open">Inscripción abierta</span><span class="cc-A-cnt">👥 18/24</span></div><button class="cc-A-btn">Inscribirme</button></div>
+        <div class="cc-A-card"><div class="cc-A-cover"></div><div><div class="cc-A-date">Sáb 9 ene 2027 · 16:00</div><div class="cc-A-title">Campeonato HEAT Temporada 3 · Ronda 4</div><div class="cc-A-meta"><span>📍 Bar Monza, Sants</span><span>4 fechas</span></div></div>
+          <div class="cc-A-foot"><span class="cc-A-chip cc-A-reg">Inscrito ✓</span><span class="cc-A-cnt">👥 19/24</span></div><button class="cc-A-btn ghost">Ver mi inscripción</button></div>
+        <div class="cc-A-card"><div class="cc-A-cover"></div><div><div class="cc-A-date">Hoy 16:00 - 21:30</div><div class="cc-A-title">Campeonato HEAT Temporada 3 · Ronda 4</div><div class="cc-A-meta"><span>📍 Bar Monza, Sants</span><span>Carrera 2/3</span></div></div>
+          <div class="cc-A-foot"><span class="cc-A-chip cc-A-live">En progreso</span><span class="cc-A-cnt">👥 22/24</span></div><button class="cc-A-btn">Seguir en directo</button></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="championship-card-B">
+      <div class="p-head"><b>B</b><span>Rulebook framed box with red-orange heading bar, slate stat tiles and chunky button.</span></div>
+      <div class="stage"><div class="phone tex-paper"><div class="cc-B-ph">
+        <div class="cc-B-box"><div class="cc-B-bar">Campeonato Monza '27 <small>Temp. 3</small></div><div class="cc-B-note">¡quedan 6 plazas!</div>
+          <div class="cc-B-stats"><div class="cc-B-stat"><b>4</b><span>Fechas</span></div><div class="cc-B-stat"><b>18/24</b><span>Pilotos</span></div><div class="cc-B-stat"><b>2 €</b><span>Cuota</span></div></div>
+          <div class="cc-B-line">Del 9 ene al 30 ene · Bar Monza</div><button class="cc-B-btn">¡INSCRIBIRME!</button></div>
+        <div class="cc-B-box"><div class="cc-B-bar">Campeonato Monza '27 <small>Inscrito</small></div>
+          <div class="cc-B-stats"><div class="cc-B-stat"><b>4</b><span>Fechas</span></div><div class="cc-B-stat"><b>19/24</b><span>Pilotos</span></div><div class="cc-B-stat"><b>Pend.</b><span>Pago</span></div></div>
+          <div class="cc-B-line">Del 9 ene al 30 ene · Bar Monza</div><button class="cc-B-btn ok">ESTÁS DENTRO ✓</button></div>
+        <div class="cc-B-box"><div class="cc-B-bar">Campeonato Monza '27 <small>En juego</small></div>
+          <div class="cc-B-stats"><div class="cc-B-stat"><b>2/4</b><span>Fechas</span></div><div class="cc-B-stat"><b>22</b><span>Pilotos</span></div><div class="cc-B-stat"><b>1º</b><span>Nuvolari</span></div></div>
+          <div class="cc-B-line">Hoy · Suzuka · Carrera 2 de 3</div><button class="cc-B-btn live">VER CARRERA EN VIVO</button></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="championship-card-C">
+      <div class="p-head"><b>C</b><span>Cover banner with track texture and italic title, then Ludoya info rows and count + CTA footer.</span></div>
+      <div class="stage"><div class="phone tex-paper"><div class="cc-C-ph">
+        <div class="cc-C-card"><div class="cc-C-hero"><span class="cc-C-chip">Abierta</span><span class="cc-C-season">Temporada 3 · 2027</span><span class="cc-C-title">Campeonato Monza</span></div>
+          <div class="cc-C-body"><div class="cc-C-row">📅 <b>Sáb 9 ene</b> · 16:00 · 4 fechas</div><div class="cc-C-row">📍 Bar Monza, Sants</div><div class="cc-C-row">🏁 Circuito: Monza, Suzuka</div></div>
+          <div class="cc-C-foot"><span class="cc-C-count"><b>18</b>/24 pilotos</span><button class="cc-C-btn">Inscribirme</button></div></div>
+        <div class="cc-C-card"><div class="cc-C-hero"><span class="cc-C-chip reg">Inscrito</span><span class="cc-C-season">Temporada 3 · 2027</span><span class="cc-C-title">Campeonato Monza</span></div>
+          <div class="cc-C-body"><div class="cc-C-row">📅 <b>Sáb 9 ene</b> · 16:00 · 4 fechas</div><div class="cc-C-row">📍 Bar Monza, Sants</div></div>
+          <div class="cc-C-foot"><span class="cc-C-count"><b>19</b>/24 pilotos</span><button class="cc-C-btn ok">Pago pendiente</button></div></div>
+        <div class="cc-C-card"><div class="cc-C-hero"><span class="cc-C-chip live">En progreso</span><span class="cc-C-season">Fecha 2 de 4 · Suzuka</span><span class="cc-C-title">Campeonato Monza</span></div>
+          <div class="cc-C-body"><div class="cc-C-row">📅 <b>Hoy</b> · 16:00 - 21:30</div><div class="cc-C-row">🏁 Carrera 2 de 3 · 22 pilotos</div></div>
+          <div class="cc-C-foot"><span class="cc-C-count">Líder <b>Nuvolari</b></span><button class="cc-C-btn live">En directo</button></div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="championship-card-D">
+      <div class="p-head"><b>D</b><span>Rulebook illustration: title on a tyre-track bar, painted cover strip, taped info on gouache paper.</span></div>
+      <div class="stage"><div class="phone d-page dt-green"><div class="cc-D-ph">
+        <div class="cc-D-card"><div class="d-bar"><span class="d-title">Campeonato Monza '27</span></div>
+          <div class="cc-D-cover"><svg viewBox="0 0 300 72" preserveAspectRatio="none"><path d="M-10 60 C60 20 120 70 190 34 S290 20 320 40" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="10" stroke-dasharray="14 10"/></svg><i class="d-halftone"></i><i class="d-speed"></i><span class="cc-D-chip ">Abierta</span><span class="d-sticker">¡quedan 6 plazas!</span></div>
+          <div class="cc-D-body"><div><i class="d-dot"></i><b>Sáb 9 ene</b> · 16:00 · 4 fechas</div><div><i class="d-dot"></i>Bar Monza, Sants</div><div><i class="d-dot"></i>Circuitos: Monza, Suzuka</div></div>
+          <div class="cc-D-foot"><span class="cc-D-count"><b>18</b>/24 pilotos</span><button class="cc-D-btn ">Inscribirme</button></div></div>
+        <div class="cc-D-card"><div class="d-bar"><span class="d-title">Campeonato Monza '27</span></div>
+          <div class="cc-D-cover"><svg viewBox="0 0 300 72" preserveAspectRatio="none"><path d="M-10 60 C60 20 120 70 190 34 S290 20 320 40" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="10" stroke-dasharray="14 10"/></svg><i class="d-halftone"></i><i class="d-speed"></i><span class="cc-D-chip reg">Inscrito</span></div>
+          <div class="cc-D-body"><div><i class="d-dot"></i><b>Sáb 9 ene</b> · 16:00 · 4 fechas</div><div><i class="d-dot"></i>Bar Monza, Sants</div><div><i class="d-dot"></i>Circuitos: Monza, Suzuka</div></div>
+          <div class="cc-D-foot"><span class="cc-D-count"><b>19</b>/24 pilotos</span><button class="cc-D-btn ok">Pago pendiente</button></div></div>
+        <div class="cc-D-card"><div class="d-bar"><span class="d-title">Campeonato Monza '27</span></div>
+          <div class="cc-D-cover"><svg viewBox="0 0 300 72" preserveAspectRatio="none"><path d="M-10 60 C60 20 120 70 190 34 S290 20 320 40" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="10" stroke-dasharray="14 10"/></svg><i class="d-halftone"></i><i class="d-speed"></i><span class="cc-D-chip live">En progreso</span></div>
+          <div class="cc-D-body"><div><i class="d-dot"></i><b>Hoy</b> · 16:00 - 21:30</div><div><i class="d-dot"></i>Suzuka · Carrera 2 de 3</div><div><i class="d-dot"></i>Líder: Nuvolari</div></div>
+          <div class="cc-D-foot"><span class="cc-D-count"><b>22</b> pilotos</span><button class="cc-D-btn live">En directo</button></div></div>
+      </div></div></div>
+    </article>
+  </div>
+</section>

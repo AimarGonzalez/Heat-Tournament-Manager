@@ -1,0 +1,126 @@
+<style>
+.fc-A-ph{background:#08151E;padding:14px;font-family:var(--f-soft);color:#E8EEF2;display:flex;flex-direction:column;gap:12px}
+.fc-A-hd{background:var(--night-card);border-radius:var(--r-md);padding:12px}
+.fc-A-chip{display:inline-block;font-weight:800;font-size:12px;border-radius:var(--r-pill);padding:3px 12px;background:rgba(168,176,188,.2);color:#cfd6de}
+.fc-A-hd h3{margin:6px 0 2px;font-size:18px}
+.fc-A-hd small{color:#a9b7c2}
+.fc-A-pod{display:flex;flex-direction:column;gap:6px}
+.fc-A-p{display:flex;align-items:center;gap:12px;background:var(--night-card);border-radius:var(--r-md);padding:10px 12px}
+.fc-A-m{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#08151E}
+.fc-A-p b{flex:1;font-size:15px}
+.fc-A-p span{color:#a9b7c2;font-size:13px}
+.fc-A-btn{border:0;border-radius:var(--r-pill);padding:11px;font:800 14px var(--f-soft);background:var(--teal);color:#08151E}
+.fc-A-tb{width:100%;font-size:13px;border-collapse:collapse}
+.fc-A-tb td{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.07)}
+.fc-A-tb td:last-child{text-align:right;color:var(--teal);font-weight:800}
+
+.fc-B-ph{padding:16px 14px;font-family:var(--f-body);color:var(--ink);display:flex;flex-direction:column;gap:20px}
+.fc-B-hero{background:var(--slate-dark);border-radius:var(--r-md);border:3px solid var(--slate);text-align:center;padding:14px 10px 18px;color:var(--cream);position:relative;box-shadow:4px 4px 0 rgba(44,52,68,.25)}
+.fc-B-hero small{font:700 12px var(--f-label);letter-spacing:.2em;text-transform:uppercase;color:#FFB800}
+.fc-B-hero h3{margin:2px 0 12px;font:italic 900 26px/1 var(--f-display);color:#fff}
+.fc-B-pod{display:flex;align-items:flex-end;justify-content:center;gap:6px}
+.fc-B-col{width:30%;text-align:center}
+.fc-B-col b{display:block;font:italic 800 14px var(--f-display);margin-bottom:3px}
+.fc-B-blk{border-radius:8px 8px 0 0;display:grid;place-items:center;font:400 28px var(--f-sub);color:#2C3444}
+.fc-B-col.g .fc-B-blk{height:76px;background:var(--gold)}
+.fc-B-col.s .fc-B-blk{height:56px;background:var(--silver)}
+.fc-B-col.b .fc-B-blk{height:42px;background:var(--bronze)}
+.fc-B-note{position:absolute;right:-4px;top:-12px;transform:rotate(6deg);background:var(--cream);padding:2px 10px;font:14px var(--f-marker);color:var(--red);box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.fc-B-box{border:3px solid var(--slate);border-radius:var(--r-md);background:var(--paper-2);padding:28px 0 4px;position:relative;box-shadow:4px 4px 0 rgba(44,52,68,.25)}
+.fc-B-bar{position:absolute;top:-14px;left:10px;right:10px;border-radius:var(--r-pill);background:var(--grad-heat);padding:5px 16px;font:italic 900 16px var(--f-display);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);overflow:hidden}
+.fc-B-bar::before{content:"";position:absolute;inset:0;background:var(--tex-track);opacity:.6}
+.fc-B-bar span{position:relative}
+.fc-B-t{width:100%;border-collapse:collapse;font:600 15px var(--f-label)}
+.fc-B-t td{padding:4px 12px;border-bottom:1px solid rgba(60,68,84,.18)}
+.fc-B-t td:first-child{font:400 15px var(--f-sub);color:var(--red);width:30px}
+.fc-B-t td:last-child{text-align:right;font:400 15px var(--f-sub)}
+.fc-B-link{text-align:center;font:italic 900 16px var(--f-display);color:var(--red);padding:8px}
+
+.fc-C-ph{padding:14px;font-family:var(--f-soft);display:flex;flex-direction:column;gap:14px}
+.fc-C-card{background:#fff;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 3px 12px rgba(44,52,68,.18)}
+.fc-C-hero{background:linear-gradient(135deg,var(--slate-dark),var(--blue));color:#fff;padding:12px 14px 14px;position:relative}
+.fc-C-hero::before{content:"";position:absolute;inset:0;background:var(--tex-track);opacity:.4}
+.fc-C-hero>*{position:relative}
+.fc-C-chip{font:700 12px var(--f-label);letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:var(--r-pill);padding:2px 10px}
+.fc-C-hero h3{margin:6px 0 0;font:italic 900 22px var(--f-display)}
+.fc-C-pods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px}
+.fc-C-pd{border-radius:var(--r-md);text-align:center;padding:8px 4px;background:var(--paper)}
+.fc-C-pd .m{width:30px;height:30px;border-radius:50%;margin:0 auto 4px;display:grid;place-items:center;font:400 14px var(--f-sub);color:#2C3444}
+.fc-C-pd b{display:block;font:italic 800 14px var(--f-display);color:var(--slate-dark)}
+.fc-C-pd span{font:600 11px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.fc-C-pd.g{background:#FFF4CC}
+.fc-C-rows{padding:0 14px 6px;font-size:13px}
+.fc-C-rows div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #eef0f4}
+.fc-C-rows b{color:var(--red);font-family:var(--f-sub);font-weight:400}
+.fc-C-btn{display:block;margin:6px 14px 14px;text-align:center;background:var(--red);color:#fff;border-radius:var(--r-pill);padding:10px;font:800 14px var(--f-soft)}
+.fc-D-ph{padding:18px 14px 22px;display:flex;flex-direction:column;gap:20px;font:15px/1.35 var(--f-body)}
+.fc-D-btn{display:block;width:100%;min-height:46px;border:0;border-radius:.6em;font:900 italic 16px var(--f-display);color:#fff;text-transform:uppercase;background:linear-gradient(180deg,#d93a22,var(--red));box-shadow:0 3px 0 #6d0d02}
+.fc-D-btn.ok{background:linear-gradient(180deg,#0a9a56,var(--green));box-shadow:0 3px 0 #025a31}
+.fc-D-btn.live{background:linear-gradient(180deg,#f08a1c,var(--orange));box-shadow:0 3px 0 #a45200}
+.fc-D-chip{display:inline-block;font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:3px 12px;background:var(--green);color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.fc-D-chip.reg{background:var(--teal-dark)}.fc-D-chip.live{background:var(--orange)}.fc-D-chip.pe{background:var(--orange)}
+.fc-D-hero{position:relative;border-radius:14px;overflow:hidden;border:3px solid var(--d-frame);padding:0 0 0;background:var(--d-panel-dk)}
+.fc-D-hero .d-bar{border-radius:0;font-size:16px}
+.fc-D-hero .d-sticker{position:absolute;right:10px;top:46px;color:var(--d-title1);z-index:2}
+.fc-D-sub{position:relative;text-align:center;padding:8px 10px 0;font:600 12px var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:var(--d-title2)}
+.fc-D-pod{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:6px;padding:8px 12px 0}
+.fc-D-col{flex:1;text-align:center;font:700 14px var(--f-label);color:var(--cream)}
+.fc-D-col small{display:block;font:500 12px var(--f-label);color:var(--d-title2)}
+.fc-D-blk{margin-top:4px;border-radius:6px 6px 0 0;display:grid;place-items:center;font:900 italic 28px var(--f-display);color:#1A1919;border:2px solid rgba(0,0,0,.4);border-bottom:0}
+.fc-D-col.g .fc-D-blk{height:70px;background:linear-gradient(180deg,#FFE27A,var(--gold))}
+.fc-D-col.s .fc-D-blk{height:50px;background:linear-gradient(180deg,#E3E7EC,var(--silver))}
+.fc-D-col.b .fc-D-blk{height:36px;background:linear-gradient(180deg,#D9955A,var(--bronze))}
+.fc-D-box{border-radius:14px;overflow:hidden;border:3px solid var(--d-frame);background:var(--d-note);color:var(--ink)}
+.fc-D-box .d-bar{border-radius:0;font-size:14px}
+.fc-D-r{display:flex;justify-content:space-between;padding:8px 14px;min-height:40px;align-items:center;border-bottom:1px dashed rgba(132,52,36,.4);font:600 15px var(--f-label)}
+.fc-D-r b{font:400 20px var(--f-sub);color:var(--d-accent)}
+</style>
+<section class="component" id="c-finished-championship" data-group="Championship, registration & history">
+  <h2>Finished championship (home after closing)</h2>
+  <p class="c-desc">Home view once the championship is closed: podium (gold/silver/bronze), summary of the final standings and a link to the trophy room (US-25).</p>
+  <div class="proposals">
+    <article class="proposal" data-id="finished-championship-A">
+      <div class="p-head"><b>A</b><span>Ludoya list style: status chip header, podium as three medal rows, standings list, teal CTA.</span></div>
+      <div class="stage"><div class="phone"><div class="fc-A-ph">
+        <div class="fc-A-hd"><span class="fc-A-chip">Terminado</span><h3>Campeonato Monza · Temp. 3</h3><small>9 - 30 ene 2027 · 24 pilotos</small></div>
+        <div class="fc-A-pod">
+          <div class="fc-A-p"><span class="fc-A-m" style="background:var(--gold)">1</span><b>Nuvolari</b><span>86 pts</span></div>
+          <div class="fc-A-p"><span class="fc-A-m" style="background:var(--silver)">2</span><b>Ayrton</b><span>81 pts</span></div>
+          <div class="fc-A-p"><span class="fc-A-m" style="background:var(--bronze)">3</span><b>Lauda</b><span>77 pts</span></div>
+        </div>
+        <div class="fc-A-hd"><table class="fc-A-tb"><tr><td>4. Fangio</td><td>70</td></tr><tr><td>5. Senna</td><td>66</td></tr><tr><td>6. Hunt</td><td>61</td></tr></table></div>
+        <button class="fc-A-btn">Ir a la sala de trofeos</button>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="finished-championship-B">
+      <div class="p-head"><b>B</b><span>Slate poster with italic title and a real podium (stepped blocks), then scorepad box.</span></div>
+      <div class="stage"><div class="phone tex-paper"><div class="fc-B-ph">
+        <div class="fc-B-hero"><span class="fc-B-note">¡bandera a cuadros!</span><small>Campeonato terminado</small><h3>MONZA '27</h3>
+          <div class="fc-B-pod"><div class="fc-B-col s"><b>Ayrton</b><div class="fc-B-blk">2</div></div><div class="fc-B-col g"><b>Nuvolari</b><div class="fc-B-blk">1</div></div><div class="fc-B-col b"><b>Lauda</b><div class="fc-B-blk">3</div></div></div></div>
+        <div class="fc-B-box"><div class="fc-B-bar"><span>Clasificación final</span></div>
+          <table class="fc-B-t"><tr><td>4</td><td>Fangio</td><td>70</td></tr><tr><td>5</td><td>Senna</td><td>66</td></tr><tr><td>6</td><td>Hunt</td><td>61</td></tr></table>
+          <div class="fc-B-link">Ver sala de trofeos ›</div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="finished-championship-C">
+      <div class="p-head"><b>C</b><span>Gradient cover card, three podium tiles in a row, compact standings and red CTA.</span></div>
+      <div class="stage"><div class="phone tex-paper"><div class="fc-C-ph"><div class="fc-C-card">
+        <div class="fc-C-hero"><span class="fc-C-chip">Terminado</span><h3>Campeonato Monza</h3></div>
+        <div class="fc-C-pods"><div class="fc-C-pd"><div class="m" style="background:var(--silver)">2</div><b>Ayrton</b><span>81 pts</span></div><div class="fc-C-pd g"><div class="m" style="background:var(--gold)">1</div><b>Nuvolari</b><span>86 pts</span></div><div class="fc-C-pd"><div class="m" style="background:var(--bronze)">3</div><b>Lauda</b><span>77 pts</span></div></div>
+        <div class="fc-C-rows"><div><span>4. Fangio</span><b>70</b></div><div><span>5. Senna</span><b>66</b></div><div><span>6. Hunt</span><b>61</b></div></div>
+        <a class="fc-C-btn">🏆 Sala de trofeos</a>
+      </div></div></div></div>
+    </article>
+    <article class="proposal" data-id="finished-championship-D">
+      <div class="p-head"><b>D</b><span>Night-scene poster: title bar, stepped podium on halftone, final standings on a cream sheet, red CTA.</span></div>
+      <div class="stage"><div class="phone d-night dt-orange"><div class="fc-D-ph">
+        <div class="fc-D-hero"><div class="d-bar"><span class="d-title">Campeonato Monza '27</span></div><span class="d-sticker">¡bandera a cuadros!</span><i class="d-halftone"></i>
+          <div class="fc-D-sub">Terminado · 9 - 30 ene · 24 pilotos</div>
+          <div class="fc-D-pod"><div class="fc-D-col s">Ayrton<small>81 pts</small><div class="fc-D-blk">2</div></div><div class="fc-D-col g">Nuvolari<small>86 pts</small><div class="fc-D-blk">1</div></div><div class="fc-D-col b">Lauda<small>77 pts</small><div class="fc-D-blk">3</div></div></div></div>
+        <div class="fc-D-box"><div class="d-bar"><span class="d-title">Clasificación final</span></div>
+          <div class="fc-D-r"><span>4. Fangio</span><b>70</b></div><div class="fc-D-r"><span>5. Senna</span><b>66</b></div><div class="fc-D-r"><span>6. Hunt</span><b>61</b></div></div>
+        <button class="fc-D-btn">🏆 Ir a la sala de trofeos</button>
+      </div></div></div>
+    </article>
+  </div>
+</section>

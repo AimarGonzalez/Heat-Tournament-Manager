@@ -1,0 +1,113 @@
+<style>
+.rp-A-ph{background:#08151E;padding:14px;font-family:var(--f-soft);color:#E8EEF2}
+.rp-A-h{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:6px}
+.rp-A-h span{color:var(--teal)}
+.rp-A-r{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.rp-A-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#08151E}
+.rp-A-n{flex:1;font-weight:700;font-size:15px}
+.rp-A-n small{display:block;font-weight:600;font-size:12px;color:#a9b7c2}
+.rp-A-p{font-size:11px;font-weight:800;border-radius:var(--r-pill);padding:3px 10px}
+.rp-A-ok{background:rgba(4,124,68,.3);color:#7fd6a0}
+.rp-A-pe{background:rgba(228,116,4,.25);color:#ffb866}
+.rp-A-r.me{background:rgba(77,161,161,.14);margin:0 -8px;padding:8px;border-radius:10px;border:0}
+
+.rp-B-ph{padding:16px 14px;font-family:var(--f-body);color:var(--ink)}
+.rp-B-box{border:3px solid var(--slate);border-radius:var(--r-md);background:var(--paper-2);padding:30px 0 6px;position:relative;box-shadow:4px 4px 0 rgba(44,52,68,.25)}
+.rp-B-bar{position:absolute;top:-14px;left:10px;right:10px;border-radius:var(--r-pill);background:var(--grad-heat);padding:5px 16px;font:italic 900 17px var(--f-display);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);display:flex;justify-content:space-between;overflow:hidden}
+.rp-B-bar::before{content:"";position:absolute;inset:0;background:var(--tex-track);opacity:.6}
+.rp-B-bar>*{position:relative}
+.rp-B-t{width:100%;border-collapse:collapse;font:600 15px var(--f-label);letter-spacing:.03em}
+.rp-B-t th{background:var(--slate-dark);color:var(--cream);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;text-align:left}
+.rp-B-t td{padding:5px 8px;border-bottom:1px solid rgba(60,68,84,.18)}
+.rp-B-t tr:nth-child(even) td{background:rgba(60,68,84,.06)}
+.rp-B-t .no{font:400 15px var(--f-sub);color:var(--red);width:28px}
+.rp-B-t .nm{font:italic 800 16px var(--f-display);color:var(--slate-dark)}
+.rp-B-t tr.me td{background:var(--cream)}
+.rp-B-st{font:700 11px var(--f-label);letter-spacing:.1em;text-transform:uppercase;border-radius:5px;padding:1px 7px;color:#fff}
+.rp-B-st.ok{background:var(--green)}
+.rp-B-st.pe{background:var(--orange)}
+
+.rp-C-ph{padding:14px;font-family:var(--f-soft)}
+.rp-C-c{background:#fff;border-radius:var(--r-lg);box-shadow:0 2px 10px rgba(44,52,68,.15);overflow:hidden}
+.rp-C-top{background:var(--slate-dark);color:var(--cream);padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+.rp-C-top b{font:italic 900 18px var(--f-display)}
+.rp-C-top span{font:700 12px var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:var(--pale-blue)}
+.rp-C-r{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid #eef0f4}
+.rp-C-av{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:italic 900 14px var(--f-display);color:#fff}
+.rp-C-n{font-weight:800;font-size:14px;color:var(--slate-dark)}
+.rp-C-n small{display:block;font:600 12px var(--f-label);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.rp-C-d{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}
+.rp-C-pay{font:700 12px var(--f-label);letter-spacing:.06em;text-transform:uppercase}
+.rp-C-r.me{background:#FFF3DC;box-shadow:inset 4px 0 0 var(--orange)}
+.rp-C-foot{text-align:center;padding:8px;font:700 13px var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.rp-D-ph{padding:18px 14px 22px;display:flex;flex-direction:column;gap:20px;font:15px/1.35 var(--f-body)}
+.rp-D-btn{display:block;width:100%;min-height:46px;border:0;border-radius:.6em;font:900 italic 16px var(--f-display);color:#fff;text-transform:uppercase;background:linear-gradient(180deg,#d93a22,var(--red));box-shadow:0 3px 0 #6d0d02}
+.rp-D-btn.ok{background:linear-gradient(180deg,#0a9a56,var(--green));box-shadow:0 3px 0 #025a31}
+.rp-D-btn.live{background:linear-gradient(180deg,#f08a1c,var(--orange));box-shadow:0 3px 0 #a45200}
+.rp-D-chip{display:inline-block;font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:3px 12px;background:var(--green);color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.rp-D-chip.reg{background:var(--teal-dark)}.rp-D-chip.live{background:var(--orange)}.rp-D-chip.pe{background:var(--orange)}
+.rp-D-box{border-radius:14px;overflow:hidden;border:3px solid var(--d-frame);background:var(--d-note);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.rp-D-box .d-bar{border-radius:0;font-size:16px}
+.rp-D-bar2{display:flex;justify-content:space-between;align-items:center;width:100%}
+.rp-D-bar2 em{font:400 italic 14px var(--f-sub);color:#fff;position:relative;z-index:1;-webkit-text-fill-color:#fff}
+.rp-D-r{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:7px 12px;min-height:50px;border-bottom:1px dashed rgba(60,68,84,.35)}
+.rp-D-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:900 italic 16px var(--f-display);color:#fff;border:2px solid var(--d-frame)}
+.rp-D-n{font:700 16px var(--f-label)}.rp-D-n small{display:block;font:500 12px var(--f-label);color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em}
+.rp-D-pay{font:700 11px var(--f-label);letter-spacing:.08em;text-transform:uppercase;border:2px solid;border-radius:6px;padding:2px 8px;transform:rotate(-3deg)}
+.rp-D-pay.ok{color:var(--green)}.rp-D-pay.pe{color:var(--d-accent)}
+.rp-D-r.me{background:rgba(255,211,78,.45);box-shadow:inset 4px 0 0 var(--d-accent)}
+</style>
+<section class="component" id="c-registered-players" data-group="Championship, registration & history">
+  <h2>Registered players</h2>
+  <p class="c-desc">Public list of registered players: avatar, alias, payment state and category. Rows shown: normal, me (highlighted), paid / pending.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="registered-players-A">
+      <div class="p-head"><b>A</b><span>Ludoya people list: round avatars, name with category subline, soft payment chip.</span></div>
+      <div class="stage"><div class="phone"><div class="rp-A-ph">
+        <div class="rp-A-h">Inscritos <span>19/24</span></div>
+        <div class="rp-A-r"><span class="rp-A-av" style="background:#E8B923">N</span><span class="rp-A-n">Nuvolari<small>Experto</small></span><span class="rp-A-p rp-A-ok">Pagado</span></div>
+        <div class="rp-A-r"><span class="rp-A-av" style="background:#4DA1A1">A</span><span class="rp-A-n">Ayrton<small>Experto</small></span><span class="rp-A-p rp-A-ok">Pagado</span></div>
+        <div class="rp-A-r me"><span class="rp-A-av" style="background:#E47404">Y</span><span class="rp-A-n">Yo · Lauda<small>Intermedio</small></span><span class="rp-A-p rp-A-pe">Pendiente</span></div>
+        <div class="rp-A-r"><span class="rp-A-av" style="background:#CAE8F3">F</span><span class="rp-A-n">Fangio<small>Intermedio</small></span><span class="rp-A-p rp-A-ok">Pagado</span></div>
+        <div class="rp-A-r"><span class="rp-A-av" style="background:#A8B0BC">S</span><span class="rp-A-n">Senna<small>Novato</small></span><span class="rp-A-p rp-A-pe">Pendiente</span></div>
+        <div class="rp-A-r"><span class="rp-A-av" style="background:#7fd6a0">H</span><span class="rp-A-n">Hunt<small>Novato</small></span><span class="rp-A-p rp-A-ok">Pagado</span></div>
+        <div class="rp-A-r"><span class="rp-A-av" style="background:#ffb866">P</span><span class="rp-A-n">Prost<small>Intermedio</small></span><span class="rp-A-p rp-A-ok">Pagado</span></div>
+        <div class="rp-A-r"><span class="rp-A-av" style="background:#B8733A">C</span><span class="rp-A-n">Clark<small>Experto</small></span><span class="rp-A-p rp-A-ok">Pagado</span></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="registered-players-B">
+      <div class="p-head"><b>B</b><span>Scorepad table inside a framed box: numbered rows, italic aliases, stamp-like payment tags.</span></div>
+      <div class="stage"><div class="phone tex-paper"><div class="rp-B-ph"><div class="rp-B-box"><div class="rp-B-bar"><span>Pilotos inscritos</span><span>19/24</span></div>
+        <table class="rp-B-t"><tr><th></th><th>Piloto</th><th>Cat.</th><th>Pago</th></tr>
+        <tr><td class="no">1</td><td class="nm">Nuvolari</td><td>Experto</td><td><span class="rp-B-st ok">Pagado</span></td></tr>
+        <tr><td class="no">2</td><td class="nm">Ayrton</td><td>Experto</td><td><span class="rp-B-st ok">Pagado</span></td></tr>
+        <tr class="me"><td class="no">3</td><td class="nm">Lauda (tú)</td><td>Interm.</td><td><span class="rp-B-st pe">Pendiente</span></td></tr>
+        <tr><td class="no">4</td><td class="nm">Fangio</td><td>Interm.</td><td><span class="rp-B-st ok">Pagado</span></td></tr>
+        <tr><td class="no">5</td><td class="nm">Senna</td><td>Novato</td><td><span class="rp-B-st pe">Pendiente</span></td></tr>
+        <tr><td class="no">6</td><td class="nm">Hunt</td><td>Novato</td><td><span class="rp-B-st ok">Pagado</span></td></tr>
+        <tr><td class="no">7</td><td class="nm">Prost</td><td>Interm.</td><td><span class="rp-B-st ok">Pagado</span></td></tr>
+        <tr><td class="no">8</td><td class="nm">Clark</td><td>Experto</td><td><span class="rp-B-st ok">Pagado</span></td></tr>
+        </table></div></div></div></div>
+    </article>
+    <article class="proposal" data-id="registered-players-C">
+      <div class="p-head"><b>C</b><span>White list card with slate header, rounded-square initials, category subline and payment dot.</span></div>
+      <div class="stage"><div class="phone tex-paper"><div class="rp-C-ph"><div class="rp-C-c">
+        <div class="rp-C-top"><b>Pilotos inscritos</b><span>19 de 24 plazas</span></div>
+        <div class="rp-C-r"><span class="rp-C-av" style="background:var(--red)">N</span><span class="rp-C-n">Nuvolari<small>Experto</small></span><span class="rp-C-pay" style="color:var(--green)"><i class="rp-C-d" style="background:var(--green)"></i>Pagado</span></div>
+        <div class="rp-C-r"><span class="rp-C-av" style="background:var(--blue)">A</span><span class="rp-C-n">Ayrton<small>Experto</small></span><span class="rp-C-pay" style="color:var(--green)"><i class="rp-C-d" style="background:var(--green)"></i>Pagado</span></div>
+        <div class="rp-C-r me"><span class="rp-C-av" style="background:var(--orange)">L</span><span class="rp-C-n">Lauda · tú<small>Intermedio</small></span><span class="rp-C-pay" style="color:var(--orange)"><i class="rp-C-d" style="background:var(--orange)"></i>Pendiente</span></div>
+        <div class="rp-C-r"><span class="rp-C-av" style="background:var(--teal-dark)">F</span><span class="rp-C-n">Fangio<small>Intermedio</small></span><span class="rp-C-pay" style="color:var(--green)"><i class="rp-C-d" style="background:var(--green)"></i>Pagado</span></div>
+        <div class="rp-C-r"><span class="rp-C-av" style="background:var(--slate)">S</span><span class="rp-C-n">Senna<small>Novato</small></span><span class="rp-C-pay" style="color:var(--orange)"><i class="rp-C-d" style="background:var(--orange)"></i>Pendiente</span></div>
+        <div class="rp-C-r"><span class="rp-C-av" style="background:var(--warn)">H</span><span class="rp-C-n">Hunt<small>Novato</small></span><span class="rp-C-pay" style="color:var(--green)"><i class="rp-C-d" style="background:var(--green)"></i>Pagado</span></div>
+        <div class="rp-C-r"><span class="rp-C-av" style="background:var(--bronze)">P</span><span class="rp-C-n">Prost<small>Intermedio</small></span><span class="rp-C-pay" style="color:var(--green)"><i class="rp-C-d" style="background:var(--green)"></i>Pagado</span></div>
+        <div class="rp-C-foot">Ver los 19 pilotos ›</div>
+      </div></div></div></div>
+    </article>
+    <article class="proposal" data-id="registered-players-D">
+      <div class="p-head"><b>D</b><span>Steel-red heading bar with count, cream paper roll-call, round initials and rubber-stamp payment tags.</span></div>
+      <div class="stage"><div class="phone d-page dt-steel"><div class="rp-D-ph"><div class="rp-D-box"><div class="d-bar"><div class="rp-D-bar2"><span class="d-title">Pilotos inscritos</span><em>19/24</em></div></div>
+        <div class="rp-D-r"><span class="rp-D-av" style="background:#AC1404">N</span><span class="rp-D-n">Nuvolari<small>Experto</small></span><span class="rp-D-pay ok">Pagado</span></div><div class="rp-D-r"><span class="rp-D-av" style="background:#047C9C">A</span><span class="rp-D-n">Ayrton<small>Experto</small></span><span class="rp-D-pay ok">Pagado</span></div><div class="rp-D-r me"><span class="rp-D-av" style="background:#E47404">L</span><span class="rp-D-n">Lauda · tú<small>Intermedio</small></span><span class="rp-D-pay pe">Pendiente</span></div><div class="rp-D-r"><span class="rp-D-av" style="background:#1A6B6B">F</span><span class="rp-D-n">Fangio<small>Intermedio</small></span><span class="rp-D-pay ok">Pagado</span></div><div class="rp-D-r"><span class="rp-D-av" style="background:#3C4454">S</span><span class="rp-D-n">Senna<small>Novato</small></span><span class="rp-D-pay pe">Pendiente</span></div><div class="rp-D-r"><span class="rp-D-av" style="background:#881A1F">H</span><span class="rp-D-n">Hunt<small>Novato</small></span><span class="rp-D-pay ok">Pagado</span></div><div class="rp-D-r"><span class="rp-D-av" style="background:#B8733A">P</span><span class="rp-D-n">Prost<small>Intermedio</small></span><span class="rp-D-pay ok">Pagado</span></div><div class="rp-D-r"><span class="rp-D-av" style="background:#047C44">C</span><span class="rp-D-n">Clark<small>Experto</small></span><span class="rp-D-pay ok">Pagado</span></div>
+      </div></div></div></div>
+    </article>
+  </div>
+</section>

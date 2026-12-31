@@ -1,0 +1,86 @@
+<style>
+.ab-ph{min-height:520px;display:flex;flex-direction:column;position:relative}
+.ab-body{flex:1;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.ab-row{height:46px;border-radius:10px;background:rgba(120,130,150,.18)}
+.ab-stack{position:sticky;bottom:0}
+.ab-nav{height:56px;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;text-align:center;font-size:11px}
+.ab-nav span{display:grid;gap:2px}.ab-nav span i{font-style:normal;font-size:18px}
+.ab-nav .on{font-weight:800}
+.ab-lock{display:inline-block;margin-right:6px}
+/* A */
+.ab-A{background:#F3F5F8;font-family:var(--f-soft)}
+.ab-A .ab-bar{background:#fff;padding:10px 12px;box-shadow:0 -4px 14px rgba(30,40,60,.1);display:flex;gap:8px}
+.ab-A .p{flex:1;background:var(--orange);color:#fff;border-radius:var(--r-pill);text-align:center;padding:12px;font-weight:800;font-size:15px}
+.ab-A .s{border:2px solid #d3d9e1;border-radius:var(--r-pill);padding:10px 14px;font-weight:700;font-size:14px;color:var(--ink-soft)}
+.ab-A .dis{opacity:.55}
+.ab-A .ab-nav{background:#fff;border-top:1px solid #e4e8ee;color:var(--ink-soft)}.ab-A .ab-nav .on{color:var(--orange)}
+.ab-A-msg{background:#FFF4D6;color:#6b4e00;padding:8px 12px;font-size:13px;display:flex;justify-content:space-between}
+/* B */
+.ab-B .ab-bar{background:var(--slate-dark);padding:12px;border-top:4px solid var(--orange);display:grid;gap:8px}
+.ab-B .p{background:var(--red);color:#fff;border-radius:8px;text-align:center;padding:12px;font:900 italic 17px var(--f-display);text-transform:uppercase;box-shadow:0 4px 0 #6d0c02}
+.ab-B .ss{display:flex;gap:8px}
+.ab-B .s{flex:1;background:var(--cream);color:var(--ink);border-radius:6px;text-align:center;padding:8px;font:700 14px var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+.ab-B .dis{opacity:.55}
+.ab-B .ab-nav{background:var(--slate);color:var(--cream);font:700 11px var(--f-label);letter-spacing:.08em;text-transform:uppercase}.ab-B .ab-nav .on{color:var(--orange)}
+.ab-B-msg{background:var(--cream);color:var(--ink);padding:8px 12px;font:600 13px var(--f-body);border-left:6px solid var(--orange)}
+/* C */
+.ab-C{background:var(--night);color:#fff;font-family:var(--f-soft)}
+.ab-C .ab-bar{margin:0 10px 8px;background:var(--night-card);border:1px solid #2c4455;border-radius:var(--r-lg);padding:8px;display:flex;gap:6px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.ab-C .p{flex:1;background-image:var(--grad-heat);border-radius:var(--r-md);text-align:center;padding:11px;font:800 italic 14px var(--f-display);text-transform:uppercase}
+.ab-C .s{border-radius:var(--r-md);padding:11px 12px;font-weight:700;font-size:13px;background:#1d3342}
+.ab-C .dis{opacity:.5}
+.ab-C .ab-nav{background:var(--night-card);color:#9fb0c0}.ab-C .ab-nav .on{color:var(--orange)}
+.ab-C-msg{margin:0 10px 6px;background:rgba(228,116,4,.18);border:1px solid var(--orange);border-radius:var(--r-md);padding:7px 12px;font-size:12px}
+.ab-D .ab-body{font-family:var(--f-label)}
+.ab-D .ab-row{background:rgba(0,0,0,.1)}
+.ab-D-msg{background:var(--d-note);color:var(--ink);padding:8px 12px;font:600 13px var(--f-body);border-top:3px solid var(--d-bar);border-left:8px solid var(--d-accent)}
+.ab-D .ab-bar{background:var(--d-panel-dk);padding:12px;border-top:4px solid var(--d-title1);display:grid;gap:8px;position:relative}
+.ab-D .p{min-height:48px;display:grid;place-items:center;background:var(--d-accent);color:#fff;border-radius:8px;font:900 italic 17px var(--f-display);text-transform:uppercase;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.ab-D .ss{display:flex;gap:8px}
+.ab-D .s{flex:1;min-height:44px;display:grid;place-items:center;background:var(--cream);color:var(--ink);border-radius:6px;font:700 14px var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+.ab-D .dis{opacity:.55}
+.ab-D .ab-nav{background:var(--d-bar-dk);color:var(--cream);font:700 11px var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+.ab-D .ab-nav .on{color:var(--d-title1)}
+</style>
+<section class="component" id="c-action-bar" data-group="Identity, profile &amp; feedback">
+  <h2>Action bar</h2>
+  <p class="c-desc">Sticky bottom bar with 1 primary + secondary actions, stacked above the bottom nav (56px). Shows an admin-only action blocked (lock) and the "Solo un administrador..." message.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="action-bar-A">
+      <div class="p-head"><b>A</b><span>White flush bar: wide pill primary + outlined pill secondary.</span></div>
+      <div class="stage"><div class="phone ab-ph ab-A">
+        <div class="ab-body"><b>Gran Premio de Monza</b><div class="ab-row"></div><div class="ab-row"></div><div class="ab-row"></div></div>
+        <div class="ab-stack"><div class="ab-A-msg"><span>Solo un administrador puede realizar esta acción</span><span>&#10005;</span></div>
+          <div class="ab-bar"><span class="p">Apuntarme</span><span class="s dis"><span class="ab-lock">&#128274;</span>Editar</span><span class="s">Compartir</span></div>
+          <div class="ab-nav"><span class="on"><i>&#127968;</i>Inicio</span><span><i>&#127942;</i>Eventos</span><span><i>&#128202;</i>Ranking</span><span><i>&#128100;</i>Perfil</span></div></div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="action-bar-B">
+      <div class="p-head"><b>B</b><span>Slate panel with orange top rule: big stacked primary, cream secondary row.</span></div>
+      <div class="stage"><div class="phone ab-ph ab-B tex-paper">
+        <div class="ab-body"><b>Gran Premio de Monza</b><div class="ab-row"></div><div class="ab-row"></div><div class="ab-row"></div></div>
+        <div class="ab-stack"><div class="ab-B-msg">Solo un administrador puede realizar esta acción</div>
+          <div class="ab-bar"><div class="p">Apuntarme</div><div class="ss"><span class="s dis"><span class="ab-lock">&#128274;</span>Editar</span><span class="s">Compartir</span></div></div>
+          <div class="ab-nav"><span class="on"><i>&#127968;</i>Inicio</span><span><i>&#127942;</i>Eventos</span><span><i>&#128202;</i>Ranking</span><span><i>&#128100;</i>Perfil</span></div></div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="action-bar-C">
+      <div class="p-head"><b>C</b><span>Floating dark capsule with gradient primary, detached above the nav.</span></div>
+      <div class="stage"><div class="phone ab-ph ab-C">
+        <div class="ab-body"><b>Gran Premio de Monza</b><div class="ab-row"></div><div class="ab-row"></div><div class="ab-row"></div></div>
+        <div class="ab-stack"><div class="ab-C-msg">Solo un administrador puede realizar esta acción</div>
+          <div class="ab-bar"><span class="p">Apuntarme</span><span class="s dis">&#128274; Editar</span><span class="s">Compartir</span></div>
+          <div class="ab-nav"><span class="on"><i>&#127968;</i>Inicio</span><span><i>&#127942;</i>Eventos</span><span><i>&#128202;</i>Ranking</span><span><i>&#128100;</i>Perfil</span></div></div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="action-bar-D">
+      <div class="p-head"><b>D</b><span>Dark torn-paper style panel with yellow top rule, chunky red primary and cream secondary tabs over a steel illustrated page.</span></div>
+      <div class="stage"><div class="phone d-page dt-steel ab-ph ab-D">
+        <div class="ab-body"><div class="d-bar" style="font-size:13px"><span class="d-title">Gran Premio de Monza</span></div><div class="ab-row"></div><div class="ab-row"></div><div class="ab-row"></div></div>
+        <div class="ab-stack"><div class="ab-D-msg">Solo un administrador puede realizar esta acción</div>
+          <div class="ab-bar"><div class="p">Apuntarme</div><div class="ss"><span class="s dis"><span class="ab-lock">&#128274;</span>Editar</span><span class="s">Compartir</span></div></div>
+          <div class="ab-nav"><span class="on"><i>&#127968;</i>Inicio</span><span><i>&#127942;</i>Eventos</span><span><i>&#128202;</i>Ranking</span><span><i>&#128100;</i>Perfil</span></div></div>
+      </div></div>
+    </article>
+  </div>
+</section>

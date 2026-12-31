@@ -1,0 +1,120 @@
+<style>
+.fc-bg{padding:14px;display:flex;flex-direction:column;gap:12px}
+.fc-f{display:flex;flex-direction:column;gap:3px}
+.fc-r{display:flex;gap:10px;align-items:center;font-size:13px}
+.fc-sw{width:40px;height:22px;border-radius:12px;position:relative;flex:none}
+.fc-sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:none}
+.fc-sw.on::after{left:21px}
+.fc-cb{width:20px;height:20px;flex:none;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900}
+/* A */
+.fc-A{font-family:var(--f-soft)}
+.fc-A label{font-weight:700;font-size:13px}
+.fc-A .in{height:42px;border-radius:12px;background:#fff;border:1.5px solid #d9dfe8;padding:0 12px;display:flex;align-items:center;font-size:14px;justify-content:space-between}
+.fc-A .in.err{border-color:var(--red)}
+.fc-A small{color:var(--ink-soft);font-size:12px}.fc-A small.e{color:var(--red)}
+.fc-A .sw{background:#cfd5de}.fc-A .sw.on{background:var(--green)}
+.fc-A .cb{border-radius:6px;background:var(--red)}
+.fc-A .seg{display:flex;background:#e3e8ef;border-radius:var(--r-pill);padding:3px}
+.fc-A .seg span{flex:1;text-align:center;padding:6px;font-weight:700;font-size:13px;border-radius:var(--r-pill);color:var(--ink-soft)}
+.fc-A .seg .on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.fc-A .tabs{display:flex;border-bottom:2px solid #d9dfe8}
+.fc-A .tabs span{padding:8px 14px;font-weight:700;font-size:13px;color:#8a93a3;margin-bottom:-2px;border-bottom:3px solid transparent}
+.fc-A .tabs .on{color:var(--red);border-color:var(--red)}
+/* B */
+.fc-B{font-family:var(--f-body)}
+.fc-B label{font:700 12px var(--f-label);letter-spacing:.16em;text-transform:uppercase;color:var(--slate-dark)}
+.fc-B .in{height:42px;border:2px solid var(--slate);background:var(--paper-2);border-radius:6px;padding:0 10px;display:flex;align-items:center;font-size:14px;justify-content:space-between;box-shadow:inset 0 2px 0 rgba(0,0,0,.08)}
+.fc-B .in.err{border-color:var(--warn);background:#fbe9e4}
+.fc-B small{font-size:12px;color:var(--ink-soft)}.fc-B small.e{color:var(--warn);font-weight:700}
+.fc-B .sw{background:var(--slate);border:2px solid var(--slate-dark);border-radius:4px}.fc-B .sw.on{background:var(--orange)}
+.fc-B .sw::after{border-radius:2px;background:var(--cream)}
+.fc-B .cb{border:2px solid var(--slate-dark);background:var(--orange);border-radius:3px}
+.fc-B .seg{display:flex;border:2px solid var(--slate-dark);border-radius:6px;overflow:hidden}
+.fc-B .seg span{flex:1;text-align:center;padding:6px;font:800 12px var(--f-label);letter-spacing:.14em;text-transform:uppercase;border-right:2px solid var(--slate-dark);background:var(--paper-2)}
+.fc-B .seg span:last-child{border:0}.fc-B .seg .on{background:var(--slate-dark);color:var(--cream)}
+.fc-B .tabs{display:flex;gap:4px;border-bottom:4px solid var(--slate-dark)}
+.fc-B .tabs span{padding:6px 14px;font:800 12px var(--f-label);letter-spacing:.14em;text-transform:uppercase;background:#d9d4c4;border-radius:8px 8px 0 0}
+.fc-B .tabs .on{background:var(--grad-heat);color:#fff;font-style:italic}
+/* C */
+.fc-C{font-family:var(--f-body)}
+.fc-C label{font:700 11px var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.fc-C .in{height:42px;border-radius:10px;background:#fff;border:2px solid #cdd4df;border-left:5px solid var(--slate);padding:0 10px;display:flex;align-items:center;font-size:14px;justify-content:space-between}
+.fc-C .in.err{border-color:var(--red);border-left-color:var(--red)}
+.fc-C small{color:var(--ink-soft);font-size:12px}.fc-C small.e{color:var(--red);font-weight:700}
+.fc-C .sw{background:#b7bfcc}.fc-C .sw.on{background:var(--grad-heat)}
+.fc-C .cb{border-radius:5px;background:var(--slate-dark)}
+.fc-C .seg{display:flex;gap:4px}
+.fc-C .seg span{flex:1;text-align:center;padding:7px;font:800 italic 13px var(--f-display);border-radius:10px;background:#fff;border:2px solid #cdd4df;color:var(--slate)}
+.fc-C .seg .on{background:var(--slate-dark);color:var(--cream);border-color:var(--slate-dark)}
+.fc-C .tabs{display:flex;background:var(--slate-dark);border-radius:10px;padding:3px}
+.fc-C .tabs span{flex:1;text-align:center;padding:6px;font:700 12px var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:#b8c0cf;border-radius:8px}
+.fc-C .tabs .on{background:var(--orange);color:#fff}
+/* D */
+.fc-D{font-family:var(--f-body)}
+.fc-D .d-bar{font-size:13px;padding-right:.8em}
+.fc-D label{font:800 12px var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--d-frame)}
+.fc-D label::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--d-accent);margin-right:.5em}
+.fc-D .in{min-height:44px;border:2px solid var(--d-frame);background:#fffdf5;border-radius:.5em;padding:0 10px;display:flex;align-items:center;justify-content:space-between;font-size:14px;box-shadow:inset 0 2px 0 rgba(0,0,0,.07)}
+.fc-D .in.err{border-color:var(--d-accent);background:#fde9e2}
+.fc-D small{font-size:12px;color:var(--ink-soft)}.fc-D small.e{color:#a3200d;font-weight:700}
+.fc-D .sw{background:#9aa59f;border:2px solid var(--d-frame);border-radius:12px}.fc-D .sw.on{background:var(--d-bar)}
+.fc-D .sw::after{background:var(--cream)}
+.fc-D .cb{border:2px solid var(--d-frame);background:var(--d-bar);color:var(--d-title1);border-radius:4px}
+.fc-D .seg{display:flex;gap:4px}
+.fc-D .seg span{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;font:800 12px var(--f-label);letter-spacing:.12em;text-transform:uppercase;border:2px solid var(--d-frame);border-radius:.5em;background:var(--d-note)}
+.fc-D .seg .on{background:linear-gradient(180deg,var(--d-bar),var(--d-bar-dk));color:var(--d-title1);border-left:6px solid var(--d-accent)}
+.fc-D .tabs{display:flex;gap:3px;background:var(--d-panel-dk);border-radius:.5em;padding:3px}
+.fc-D .tabs span{flex:1;min-height:40px;display:flex;align-items:center;justify-content:center;font:800 12px var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:var(--cream);border-radius:.4em}
+.fc-D .tabs .on{background:linear-gradient(180deg,var(--d-bar),var(--d-bar-dk));color:var(--d-title1);border-left:5px solid var(--d-accent)}
+</style>
+<section class="component" id="c-form-controls" data-group="App shell &amp; foundations">
+  <h2>Form controls</h2>
+  <p class="c-desc">Text input (normal and error with hint), select, checkbox, switch, segmented control and tabs.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="form-controls-A">
+      <div class="p-head"><b>A</b><span>Ludoya-led: rounded white inputs, pill segmented control, underline tabs.</span></div>
+      <div class="stage"><div class="phone" style="background:#F1F4F9"><div class="fc-bg fc-A">
+        <div class="fc-f"><label>Nombre de piloto</label><div class="in">Nuvolari</div><small>Visible para el resto de jugadores</small></div>
+        <div class="fc-f"><label>Email</label><div class="in err">ayrton@</div><small class="e">Introduce un email válido</small></div>
+        <div class="fc-f"><label>Circuito</label><div class="in">Monza <span>▾</span></div></div>
+        <div class="fc-r"><span class="fc-cb cb">✓</span>Acepto las normas <span style="flex:1"></span><span class="fc-sw sw on"></span>Avisos</div>
+        <div class="seg"><span class="on">Presencial</span><span>Online</span></div>
+        <div class="tabs"><span class="on">Clasificación</span><span>Carreras</span><span>Reglas</span></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="form-controls-B">
+      <div class="p-head"><b>B</b><span>HEAT-led: square-ish framed fields on paper, caps condensed labels, boxed segmented control, folder-tab tabs.</span></div>
+      <div class="stage"><div class="phone tex-paper-warm"><div class="fc-bg fc-B">
+        <div class="fc-f"><label>Nombre de piloto</label><div class="in">Nuvolari</div><small>Visible para el resto de jugadores</small></div>
+        <div class="fc-f"><label>Email</label><div class="in err">ayrton@</div><small class="e">Introduce un email válido</small></div>
+        <div class="fc-f"><label>Circuito</label><div class="in">Monza <span>▾</span></div></div>
+        <div class="fc-r"><span class="fc-cb cb">✓</span>Acepto las normas <span style="flex:1"></span><span class="fc-sw sw on"></span>Avisos</div>
+        <div class="seg"><span class="on">Presencial</span><span>Online</span></div>
+        <div class="tabs"><span class="on">Clasificación</span><span>Carreras</span><span>Reglas</span></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="form-controls-C">
+      <div class="p-head"><b>C</b><span>Hybrid: rounded inputs with a slate left edge, italic segmented buttons, dark slate tab strip with orange active.</span></div>
+      <div class="stage"><div class="phone tex-paper"><div class="fc-bg fc-C">
+        <div class="fc-f"><label>Nombre de piloto</label><div class="in">Nuvolari</div><small>Visible para el resto de jugadores</small></div>
+        <div class="fc-f"><label>Email</label><div class="in err">ayrton@</div><small class="e">Introduce un email válido</small></div>
+        <div class="fc-f"><label>Circuito</label><div class="in">Monza <span>▾</span></div></div>
+        <div class="fc-r"><span class="fc-cb cb">✓</span>Acepto las normas <span style="flex:1"></span><span class="fc-sw sw on"></span>Avisos</div>
+        <div class="seg"><span class="on">Presencial</span><span>Online</span></div>
+        <div class="tabs"><span class="on">Clasificación</span><span>Carreras</span><span>Reglas</span></div>
+      </div></div></div>
+    </article>
+    <article class="proposal dt-green" data-id="form-controls-D">
+      <div class="p-head"><b>D</b><span>Rulebook-illustration: a heading bar opens the form; fields are framed like board photos, dot-bulleted labels, bar-style tabs and toggles.</span></div>
+      <div class="stage"><div class="phone d-page"><div class="fc-bg fc-D">
+        <div class="d-bar"><span class="d-title">Datos del piloto</span></div>
+        <div class="fc-f"><label>Nombre de piloto</label><div class="in">Nuvolari</div><small>Visible para el resto de jugadores</small></div>
+        <div class="fc-f"><label>Email</label><div class="in err">ayrton@</div><small class="e">Introduce un email válido</small></div>
+        <div class="fc-f"><label>Circuito</label><div class="in">Monza <span>▾</span></div></div>
+        <div class="fc-r"><span class="fc-cb cb">✓</span>Acepto las normas <span style="flex:1"></span><span class="fc-sw sw on"></span>Avisos</div>
+        <div class="seg"><span class="on">Presencial</span><span>Online</span></div>
+        <div class="tabs"><span class="on">Clasificación</span><span>Carreras</span><span>Reglas</span></div>
+      </div></div></div>
+    </article>
+  </div>
+</section>

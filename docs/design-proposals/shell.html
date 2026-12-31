@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEAT Tournament Manager · UI proposals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Exo+2:ital,wght@0,600;0,800;1,700;1,800;1,900&family=Nunito:wght@400;600;700;800&family=Rubik:ital,wght@1,700;1,800&family=Permanent+Marker&family=Russo+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+</head><body>
+<div class="g-top"><h1>HEAT Tournament Manager · UI proposals</h1><span class="g-count" id="g-count"></span><button id="g-export">Copy my picks</button></div>
+<div class="g-wrap">
+<nav class="g-nav"><!--NAV--></nav>
+<main class="g-main">
+<div class="g-intro"><b>How to read this.</b> Every component has 4 proposals. <b>A</b> = Ludoya-led (app layout, rounded cards, event-card structure), <b>B</b> = HEAT-manual-led (italic display headings, section boxes with heading bars, paper texture), <b>C</b> = hybrid of both, <b>D</b> = closest to the rulebook pages: tyre-track section header bars and mottled vintage-illustration backgrounds (halftone, grain, paint blotches). Tick <i>Pick</i> on one (or none), and write feedback in the notes box. <b>Copy my picks</b> (top right) gives you a text to paste back to me. Picks are stored in this browser. Data shown is fake. Fonts load from Google Fonts (needs internet).</div>
+<!--BODY-->
+</main></div>
+<div class="g-panel" id="g-panel"><header><b>My picks</b><a href="#" id="g-close" style="color:#fff">close</a></header><pre id="g-out"></pre></div>
+<script>
+(function(){
+  const KEY="heat-proposals-v1", st=JSON.parse(localStorage.getItem(KEY)||"{}");
+  const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+  document.querySelectorAll("section.component").forEach(sec=>{
+    const cid=sec.id; st[cid]=st[cid]||{pick:null,note:""};
+    sec.querySelectorAll("article.proposal").forEach(a=>{
+      const head=a.querySelector(".p-head"); const letter=a.dataset.id.split("-").pop();
+      const lab=document.createElement("label");
+      lab.innerHTML=`<input type="radio" name="pick-${cid}"> Pick`; head.appendChild(lab);
+      const inp=lab.querySelector("input"); inp.checked=st[cid].pick===letter; a.classList.toggle("picked",inp.checked);
+      inp.addEventListener("change",()=>{st[cid].pick=letter;save();refresh()});
+    });
+    const n=document.createElement("div"); n.className="c-notes";
+    n.innerHTML=`<textarea placeholder="Feedback for ${cid} (e.g. 'A layout, B colors, bigger buttons')"></textarea>`;
+    const ta=n.querySelector("textarea"); ta.value=st[cid].note||"";
+    ta.addEventListener("input",()=>{st[cid].note=ta.value;save();refresh()});
+    sec.appendChild(n);
+  });
+  function refresh(){
+    let picked=0,total=0;
+    document.querySelectorAll("section.component").forEach(sec=>{
+      total++; const s=st[sec.id]; const done=!!(s.pick||s.note); if(done)picked++;
+      sec.querySelectorAll("article.proposal").forEach(a=>a.classList.toggle("picked",s.pick===a.dataset.id.split("-").pop()));
+      const l=document.querySelector(`[data-nav="${sec.id}"]`); if(l)l.classList.toggle("done",done);
+    });
+    document.getElementById("g-count").textContent=`${picked} / ${total} components answered`;
+  }
+  document.getElementById("g-export").addEventListener("click",()=>{
+    const lines=["# My picks (HEAT UI proposals)",""];
+    document.querySelectorAll("section.component").forEach(sec=>{
+      const s=st[sec.id]; if(!s.pick&&!s.note)return;
+      lines.push(`- **${sec.querySelector("h2").textContent}** (${sec.id}): ${s.pick?"pick "+s.pick:"no pick"}${s.note?" — "+s.note.replace(/\n/g," "):""}`);
+    });
+    const t=lines.join("\n"); document.getElementById("g-out").textContent=t;
+    document.getElementById("g-panel").classList.add("open");
+    if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});
+  });
+  document.getElementById("g-close").addEventListener("click",e=>{e.preventDefault();document.getElementById("g-panel").classList.remove("open")});
+  refresh();
+})();
+</script></body></html>

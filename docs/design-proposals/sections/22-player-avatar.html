@@ -1,0 +1,76 @@
+<style>
+.pa-av{border-radius:50%;display:inline-grid;place-items:center;font-weight:800;color:#fff;flex:none;position:relative}
+.pa-s24{width:24px;height:24px;font-size:10px}.pa-s32{width:32px;height:32px;font-size:12px}.pa-s48{width:48px;height:48px;font-size:16px}.pa-s72{width:72px;height:72px;font-size:24px}
+.pa-A,.pa-B,.pa-C{padding:16px;min-height:340px;display:flex;flex-direction:column;gap:14px}
+.pa-lbl{font:700 11px var(--f-label);letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:6px}
+.pa-row{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.pa-A{background:#fff;font-family:var(--f-soft)}
+.pa-A .pa-av{background:#6b7a99}
+.pa-A .me{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--orange)}
+.pa-A .lead::after{content:"★";position:absolute;right:-4px;bottom:-4px;width:40%;height:40%;min-width:14px;min-height:14px;border-radius:50%;background:var(--gold);color:#fff;font-size:9px;display:grid;place-items:center;border:2px solid #fff}
+.pa-A-lock{display:flex;align-items:center;gap:10px;padding:10px;border-radius:var(--r-md);background:#F3F5F8}
+.pa-A-lock b{display:block;font-size:14px}.pa-A-lock span{font-size:12px;color:var(--ink-soft)}
+.pa-B .pa-av{border-radius:8px;background:var(--slate);border:3px solid var(--cream);box-shadow:2px 2px 0 rgba(0,0,0,.25);font-family:var(--f-display);font-style:italic}
+.pa-B .me{border-color:var(--orange)}
+.pa-B .lead{border-color:var(--gold);background:var(--red)}
+.pa-B .lead::after{content:"1º";position:absolute;top:-9px;right:-9px;background:var(--gold);color:var(--ink);font:900 italic 11px var(--f-display);border-radius:var(--r-pill);padding:1px 6px}
+.pa-B-lock{background:var(--cream);color:var(--ink);padding:8px 12px 8px 8px;border-radius:6px;display:flex;gap:10px;align-items:center;transform:rotate(-.6deg);box-shadow:2px 3px 0 rgba(0,0,0,.15)}
+.pa-B-lock b{display:block;font:800 italic 15px var(--f-display);text-transform:uppercase}.pa-B-lock span{font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.pa-C{background:var(--night);color:#fff;font-family:var(--f-soft)}
+.pa-C .pa-av{background:var(--blue-bright)}
+.pa-C .me{background:var(--grad-heat);box-shadow:0 0 0 2px var(--night),0 0 0 4px var(--orange)}
+.pa-C .lead{box-shadow:0 0 0 2px var(--night),0 0 0 4px var(--gold)}
+.pa-C .lead::after{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:16px;height:10px;background:var(--gold);clip-path:polygon(0 100%,0 20%,25% 55%,50% 0,75% 55%,100% 20%,100% 100%)}
+.pa-C-lock{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-md);background:var(--night-card);border-left:4px solid var(--orange)}
+.pa-C-lock b{display:block;font:800 15px var(--f-soft)}.pa-C-lock span{font:700 11px var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:#9fb0c0}
+.pa-D{padding:16px;min-height:340px;display:flex;flex-direction:column;gap:14px;font-family:var(--f-label)}
+.pa-D .d-bar{font-size:12px;margin-bottom:8px}
+.pa-D .pa-av{background:var(--d-bar-dk);border:3px solid var(--d-note);box-shadow:2px 2px 0 rgba(0,0,0,.3);font-family:var(--f-display);font-style:italic}
+.pa-D .me{border-color:var(--d-title1);background:var(--d-accent)}
+.pa-D .lead{border-color:var(--d-title1)}
+.pa-D .lead::after{content:"1";position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;background:var(--d-accent);color:#fff;font:900 12px/20px var(--f-display);text-align:center;border:2px solid var(--d-note)}
+.pa-D-lock{display:flex;gap:12px;align-items:center}
+.pa-D-lock b{display:block;font:900 italic 16px var(--f-display);text-transform:uppercase}
+.pa-D-lock span{font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+</style>
+<section class="component" id="c-player-avatar" data-group="Identity, profile &amp; feedback">
+  <h2>Player avatar</h2>
+  <p class="c-desc">Sizes 24/32/48/72, fallback initials, ring for "me" and "leader" (corona), and the avatar + alias + name lockup.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="player-avatar-A">
+      <div class="p-head"><b>A</b><span>Round, offset ring for me, gold star badge for leader.</span></div>
+      <div class="stage"><div class="phone pa-A">
+        <div><div class="pa-lbl">Tamaños</div><div class="pa-row"><span class="pa-av pa-s24">AY</span><span class="pa-av pa-s32">LA</span><span class="pa-av pa-s48">NU</span><span class="pa-av pa-s72" style="background:var(--teal-dark)">SU</span></div></div>
+        <div><div class="pa-lbl">Yo / líder</div><div class="pa-row"><span class="pa-av pa-s48 me">NU</span><span class="pa-av pa-s48 lead" style="background:var(--blue)">LA</span></div></div>
+        <div><div class="pa-lbl">Lockup</div>
+          <div class="pa-A-lock"><span class="pa-av pa-s48 me">NU</span><div><b>Nuvolari</b><span>Tazio Nuvolari</span></div></div></div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="player-avatar-B">
+      <div class="p-head"><b>B</b><span>Rounded-square "driver tag" with cream border and display-italic initials; 1º sticker.</span></div>
+      <div class="stage"><div class="phone pa-B tex-paper">
+        <div><div class="pa-lbl">Tamaños</div><div class="pa-row"><span class="pa-av pa-s24" style="border-width:2px">AY</span><span class="pa-av pa-s32">LA</span><span class="pa-av pa-s48">NU</span><span class="pa-av pa-s72" style="background:var(--teal-dark)">SU</span></div></div>
+        <div><div class="pa-lbl">Yo / líder</div><div class="pa-row"><span class="pa-av pa-s48 me">NU</span><span class="pa-av pa-s48 lead">LA</span></div></div>
+        <div><div class="pa-lbl">Lockup</div>
+          <div class="pa-B-lock"><span class="pa-av pa-s48 me">NU</span><div><b>Nuvolari</b><span>Tazio Nuvolari · Piloto</span></div></div></div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="player-avatar-C">
+      <div class="p-head"><b>C</b><span>Dark round avatar; heat-gradient fill for me, gold ring + crown for leader.</span></div>
+      <div class="stage"><div class="phone pa-C">
+        <div><div class="pa-lbl">Tamaños</div><div class="pa-row"><span class="pa-av pa-s24">AY</span><span class="pa-av pa-s32">LA</span><span class="pa-av pa-s48">NU</span><span class="pa-av pa-s72" style="background:var(--teal-dark)">SU</span></div></div>
+        <div><div class="pa-lbl">Yo / líder</div><div class="pa-row" style="padding-top:8px"><span class="pa-av pa-s48 me">NU</span><span class="pa-av pa-s48 lead">LA</span></div></div>
+        <div><div class="pa-lbl">Lockup</div>
+          <div class="pa-C-lock"><span class="pa-av pa-s48 me">NU</span><div><b>Nuvolari</b><span>Tazio Nuvolari</span></div></div></div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="player-avatar-D">
+      <div class="p-head"><b>D</b><span>Driver tag with cream border and italic initials; each group gets its own manual heading bar, steel gouache page.</span></div>
+      <div class="stage"><div class="phone d-page dt-steel pa-D">
+        <div><div class="d-bar"><span class="d-title">Tamaños</span></div><div class="pa-row"><span class="pa-av pa-s24" style="border-width:2px">AY</span><span class="pa-av pa-s32">LA</span><span class="pa-av pa-s48">NU</span><span class="pa-av pa-s72">SU</span></div></div>
+        <div><div class="d-bar"><span class="d-title">Yo / líder</span></div><div class="pa-row" style="padding-top:6px"><span class="pa-av pa-s48 me">NU</span><span class="pa-av pa-s48 lead">LA</span></div></div>
+        <div><div class="d-bar"><span class="d-title">Lockup</span></div><div class="d-note pa-D-lock"><span class="pa-av pa-s48 me">NU</span><div><b>Nuvolari</b><span>Tazio Nuvolari · Piloto</span></div></div></div>
+      </div></div>
+    </article>
+  </div>
+</section>

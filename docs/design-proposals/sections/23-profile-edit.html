@@ -1,0 +1,83 @@
+<style>
+.pe-av{border-radius:50%;display:inline-grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.pe-A{background:#F3F5F8;padding:16px;min-height:480px;font-family:var(--f-soft);display:flex;flex-direction:column;gap:14px}
+.pe-A-hero{background:#fff;border-radius:var(--r-lg);padding:20px;text-align:center;box-shadow:0 2px 10px rgba(30,40,60,.08)}
+.pe-A-hero .pe-av{width:96px;height:96px;font-size:32px;background:var(--blue);position:relative}
+.pe-A-hero .cam{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-size:14px;border:3px solid #fff}
+.pe-A-hero .rm{display:block;margin-top:10px;color:var(--red);font-size:13px;font-weight:700}
+.pe-A-field{background:#fff;border-radius:var(--r-md);padding:12px 14px}
+.pe-A-field label{font-size:12px;font-weight:700;color:var(--ink-soft)}
+.pe-A-field input{width:100%;border:0;border-bottom:2px solid var(--orange);font:700 17px var(--f-soft);padding:4px 0;outline:0;background:none}
+.pe-A-field small{color:var(--ink-soft);font-size:12px}
+.pe-btn{border:0;border-radius:var(--r-pill);background:var(--orange);color:#fff;font:800 15px var(--f-soft);padding:12px;text-align:center}
+.pe-B{padding:16px;min-height:480px;display:flex;flex-direction:column;gap:18px}
+.pe-B-box{background:var(--slate-dark);color:var(--cream);border:3px solid var(--slate);border-radius:var(--r-md);padding:26px 16px 16px;position:relative}
+.pe-B-bar{position:absolute;top:-13px;left:14px;right:14px;background-image:var(--tex-track),var(--grad-heat);color:#fff;border-radius:var(--r-pill);font:900 italic 15px var(--f-display);text-transform:uppercase;padding:4px 14px}
+.pe-B-box .row{display:flex;gap:14px;align-items:center}
+.pe-B-box .pe-av{width:84px;height:84px;border-radius:10px;border:4px solid var(--cream);background:var(--red);font:900 italic 28px var(--f-display)}
+.pe-B-box .lnk{font:700 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase;display:block;padding:3px 0}
+.pe-B-box input{width:100%;background:var(--cream);border:0;border-radius:6px;padding:10px;font:700 17px var(--f-body);color:var(--ink)}
+.pe-B-box label{font:700 12px var(--f-label);letter-spacing:.12em;text-transform:uppercase}
+.pe-B-btn{background:var(--red);color:#fff;border-radius:8px;text-align:center;padding:12px;font:900 italic 17px var(--f-display);text-transform:uppercase;box-shadow:0 4px 0 #6d0c02}
+.pe-C{background:var(--night);color:#fff;min-height:480px;font-family:var(--f-soft)}
+.pe-C-head{padding:26px 16px 52px;background:linear-gradient(180deg,rgba(172,20,4,.55),transparent),var(--night);background-image:var(--tex-paper);text-align:center}
+.pe-C-head h3{margin:0;font:900 italic 20px var(--f-display);text-transform:uppercase}
+.pe-C-card{margin:-34px 14px 0;background:var(--night-card);border-radius:var(--r-lg);padding:0 16px 16px;text-align:center}
+.pe-C-card .pe-av{width:88px;height:88px;font-size:28px;background:var(--grad-heat);margin-top:-44px;border:4px solid var(--night-card)}
+.pe-C-card .acts{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.pe-C-card .acts span{font:700 12px var(--f-label);letter-spacing:.1em;text-transform:uppercase;border:1px solid #3a5163;border-radius:var(--r-pill);padding:6px 12px}
+.pe-C-card input{width:100%;background:var(--night);border:1px solid #3a5163;border-left:4px solid var(--orange);border-radius:var(--r-sm);padding:11px;color:#fff;font:700 16px var(--f-soft);text-align:left}
+.pe-C-card label{display:block;text-align:left;font:700 11px var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:#9fb0c0;margin-bottom:4px}
+.pe-C-ok{margin:12px 14px 0;background:rgba(4,124,68,.2);border:1px solid var(--green);color:#9fe3bf;border-radius:var(--r-md);padding:9px 12px;font-size:13px}
+.pe-C .pe-btn{margin:14px 14px 14px;background-image:var(--grad-heat);background-color:transparent}
+.pe-D{padding:16px;min-height:480px;display:flex;flex-direction:column;gap:16px;font-family:var(--f-label)}
+.pe-D .d-bar{font-size:14px;border-radius:0}
+.pe-D-fr .in{padding:14px;display:flex;gap:14px;align-items:center}
+.pe-D .pe-av{width:84px;height:84px;border-radius:12px;border:4px solid var(--cream);background:var(--d-accent);font:900 italic 28px var(--f-display);box-shadow:2px 3px 0 rgba(0,0,0,.35)}
+.pe-D-lnk{display:flex;align-items:center;min-height:44px;font:700 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+.pe-D-fr label{display:block;font:700 12px var(--f-label);letter-spacing:.12em;text-transform:uppercase;margin:12px 14px 4px}
+.pe-D-fr input{display:block;width:calc(100% - 28px);margin:0 14px 14px;min-height:44px;background:var(--cream);border:0;border-radius:6px;padding:10px;font:700 17px var(--f-body);color:var(--ink)}
+.pe-D-ok{font:600 14px var(--f-label)}
+.pe-D-btn{min-height:48px;display:grid;place-items:center;background:var(--d-accent);color:#fff;border-radius:8px;font:900 italic 17px var(--f-display);text-transform:uppercase;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+</style>
+<section class="component" id="c-profile-edit" data-group="Identity, profile &amp; feedback">
+  <h2>Profile edit page</h2>
+  <p class="c-desc">Alias field and avatar picker (upload / remove image), with save feedback. Shows the saved-success state.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="profile-edit-A">
+      <div class="p-head"><b>A</b><span>Centered avatar hero with camera badge, then separate field cards.</span></div>
+      <div class="stage"><div class="phone pe-A">
+        <div class="pe-A-hero"><span class="pe-av" style="position:relative;display:inline-grid">NU<span class="cam">&#128247;</span></span><span class="rm">Quitar imagen</span></div>
+        <div class="pe-A-field"><label>Alias</label><input value="Nuvolari" readonly><small>Es el nombre que verán los demás jugadores.</small></div>
+        <div class="pe-A-field" style="background:#E3F5EA;color:#0b5c33;font-size:14px;font-weight:700">Perfil guardado.</div>
+        <div class="pe-btn">Guardar cambios</div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="profile-edit-B">
+      <div class="p-head"><b>B</b><span>Two framed slate boxes with heading bars: "Imagen de perfil" and "Alias"; chunky red button.</span></div>
+      <div class="stage"><div class="phone pe-B tex-paper">
+        <div class="pe-B-box"><div class="pe-B-bar">Imagen de perfil</div><div class="row"><span class="pe-av">NU</span><div><span class="lnk">&#8679; Subir imagen</span><span class="lnk" style="color:#ff8a78">&#10005; Quitar imagen</span></div></div></div>
+        <div class="pe-B-box"><div class="pe-B-bar">Alias</div><label>Nombre en pista</label><input value="Nuvolari" readonly></div>
+        <div class="pe-B-btn">Guardar perfil</div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="profile-edit-C">
+      <div class="p-head"><b>C</b><span>Dark card overlapping a red banner; avatar pill actions; inline success note.</span></div>
+      <div class="stage"><div class="phone pe-C">
+        <div class="pe-C-head"><h3>Mi perfil</h3></div>
+        <div class="pe-C-card"><span class="pe-av" style="display:inline-grid">NU</span><div class="acts"><span>Cambiar foto</span><span>Quitar</span></div><label>Alias</label><input value="Nuvolari" readonly></div>
+        <div class="pe-C-ok">Perfil guardado.</div>
+        <div class="pe-btn">Guardar</div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="profile-edit-D">
+      <div class="p-head"><b>D</b><span>Two dark frames, each headed by a manual bar; success as a taped note; blue illustrated page.</span></div>
+      <div class="stage"><div class="phone d-page dt-blue pe-D">
+        <div class="d-frame pe-D-fr"><div class="d-bar"><span class="d-title">Imagen de perfil</span></div><div class="in"><span class="pe-av">NU</span><div><span class="pe-D-lnk">&#8679; Subir imagen</span><span class="pe-D-lnk" style="color:#FFB09E">&#10005; Quitar imagen</span></div></div></div>
+        <div class="d-frame pe-D-fr"><div class="d-bar"><span class="d-title">Alias</span></div><label>Nombre en pista</label><input value="Nuvolari" readonly></div>
+        <div class="d-note pe-D-ok"><span class="d-dot"></span>Perfil guardado.</div>
+        <div class="pe-D-btn">Guardar perfil</div>
+      </div></div>
+    </article>
+  </div>
+</section>

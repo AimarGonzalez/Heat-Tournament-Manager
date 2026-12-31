@@ -1,0 +1,85 @@
+<style>
+.td-A,.td-B,.td-C{min-height:520px;padding:16px;position:relative;display:flex;flex-direction:column;gap:12px}
+.td-A{background:#F3F5F8;font-family:var(--f-soft)}
+.td-A-t{background:#fff;border-radius:var(--r-md);box-shadow:0 6px 18px rgba(30,40,60,.15);padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:14px}
+.td-A-t i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.td-A-t b{display:block}.td-A-t span{color:var(--ink-soft);font-size:13px}
+.td-A-dim{flex:1;background:rgba(20,28,40,.45);border-radius:var(--r-md);display:grid;place-items:center;padding:14px}
+.td-A-dlg{background:#fff;border-radius:var(--r-lg);padding:20px;width:100%}
+.td-A-dlg h4{margin:0 0 6px;font:800 18px var(--f-soft)}.td-A-dlg p{margin:0 0 16px;color:var(--ink-soft);font-size:14px}
+.td-A-dlg .b{display:flex;gap:8px;justify-content:flex-end}
+.td-btn{border-radius:var(--r-pill);padding:9px 16px;font:800 14px var(--f-soft)}
+.td-B{font-family:var(--f-body)}
+.td-B-t{background:var(--cream);color:var(--ink);border-left:8px solid var(--orange);border-radius:4px 10px 10px 4px;padding:10px 14px;box-shadow:3px 3px 0 rgba(0,0,0,.2);transform:rotate(-.5deg)}
+.td-B-t b{font:900 italic 15px var(--f-display);text-transform:uppercase;display:block}
+.td-B-t span{font-size:14px}
+.td-B-dim{flex:1;background:rgba(8,21,30,.55);border-radius:var(--r-md);display:grid;place-items:center;padding:12px}
+.td-B-dlg{background:var(--slate-dark);color:var(--cream);border:3px solid var(--cream);border-radius:var(--r-md);width:100%;overflow:hidden}
+.td-B-dlg h4{margin:0;background-image:var(--tex-track),var(--grad-heat);color:#fff;font:900 italic 17px var(--f-display);text-transform:uppercase;padding:8px 16px}
+.td-B-dlg p{margin:0;padding:14px 16px;font-size:15px}
+.td-B-dlg .b{display:flex;gap:8px;padding:0 16px 16px}
+.td-B-dlg .b span{flex:1;text-align:center;border-radius:6px;padding:9px;font:700 15px var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+.td-C{background:var(--night);color:#fff;font-family:var(--f-soft)}
+.td-C-t{background:var(--night-card);border-radius:var(--r-md);padding:12px 14px;display:flex;gap:12px;align-items:center;border:1px solid #284050;position:relative;overflow:hidden}
+.td-C-t::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:60%;background:var(--grad-heat)}
+.td-C-t i{font-style:normal;font-size:20px}
+.td-C-t b{font:800 italic 13px var(--f-display);text-transform:uppercase;display:block;letter-spacing:.02em}
+.td-C-t span{font-size:13px;color:#b8c4d0}
+.td-C-sheet{margin-top:auto;background:var(--night-card);border-radius:var(--r-lg) var(--r-lg) 0 0;padding:18px 16px 16px;border-top:3px solid var(--red);margin-left:-16px;margin-right:-16px;margin-bottom:-16px}
+.td-C-sheet h4{margin:0 0 6px;font:900 italic 18px var(--f-display);text-transform:uppercase}
+.td-C-sheet p{margin:0 0 14px;color:#b8c4d0;font-size:14px}
+.td-C-sheet .b{display:grid;gap:8px}
+.td-C-sheet .b span{text-align:center;border-radius:var(--r-md);padding:12px;font-weight:800}
+.td-D{min-height:520px;padding:16px;display:flex;flex-direction:column;gap:12px;font-family:var(--f-body)}
+.td-D-t{background:var(--d-note);color:var(--ink);border:2px solid var(--d-bar);border-left:10px solid var(--tc,var(--d-bar));border-radius:6px 12px 12px 6px;padding:9px 14px;box-shadow:3px 3px 0 rgba(0,0,0,.25)}
+.td-D-t b{display:block;font:900 italic 15px var(--f-display);text-transform:uppercase}
+.td-D-t span{font-size:14px}
+.td-D-dim{flex:1;background:rgba(10,20,15,.5);border-radius:10px;display:grid;place-items:center;padding:12px}
+.td-D-dlg{width:100%}
+.td-D-dlg .d-bar{font-size:14px;border-radius:0}
+.td-D-dlg p{margin:0;padding:14px 16px;font-size:15px}
+.td-D-dlg .b{display:flex;gap:8px;padding:0 16px 16px}
+.td-D-dlg .b span{flex:1;min-height:44px;display:grid;place-items:center;border-radius:6px;font:700 15px var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+</style>
+<section class="component" id="c-toast-and-dialog" data-group="Identity, profile &amp; feedback">
+  <h2>Toast &amp; confirm dialog</h2>
+  <p class="c-desc">Welcome toast after login, success and error toasts, and a destructive confirm dialog ("Cancelar inscripción").</p>
+  <div class="proposals">
+    <article class="proposal" data-id="toast-and-dialog-A">
+      <div class="p-head"><b>A</b><span>Top white toasts with colored icon dots; centered modal over dim backdrop.</span></div>
+      <div class="stage"><div class="phone td-A">
+        <div class="td-A-t"><i style="background:var(--blue-bright)">&#128075;</i><div><b>¡Hola, Nuvolari!</b><span>Sesión iniciada.</span></div></div>
+        <div class="td-A-t"><i style="background:var(--green)">&#10003;</i><div><b>Inscripción confirmada</b><span>Gran Premio de Monza</span></div></div>
+        <div class="td-A-t"><i style="background:var(--red)">!</i><div><b>No se pudo guardar</b><span>Inténtalo de nuevo.</span></div></div>
+        <div class="td-A-dim"><div class="td-A-dlg"><h4>¿Cancelar inscripción?</h4><p>Perderás tu plaza en Suzuka el 14 de mayo de 2027.</p><div class="b"><span class="td-btn" style="background:#eef1f5">Volver</span><span class="td-btn" style="background:var(--red);color:#fff">Cancelar plaza</span></div></div></div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="toast-and-dialog-B">
+      <div class="p-head"><b>B</b><span>Cream paper-note toasts with color edge; framed slate dialog with heading bar.</span></div>
+      <div class="stage"><div class="phone td-B tex-paper">
+        <div class="td-B-t" style="border-left-color:var(--blue-bright)"><b>¡Bienvenido, Nuvolari!</b><span>Boxes abiertos.</span></div>
+        <div class="td-B-t" style="border-left-color:var(--green)"><b>Plaza reservada</b><span>Gran Premio de Monza</span></div>
+        <div class="td-B-t" style="border-left-color:var(--red)"><b>Error</b><span>No se pudo guardar el perfil.</span></div>
+        <div class="td-B-dim"><div class="td-B-dlg"><h4>Cancelar inscripción</h4><p>Perderás tu plaza en Suzuka (14/05/2027). Esta acción no se puede deshacer.</p><div class="b"><span style="background:var(--cream);color:var(--ink)">Volver</span><span style="background:var(--red);color:#fff">Cancelar</span></div></div></div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="toast-and-dialog-C">
+      <div class="p-head"><b>C</b><span>Dark toasts with timer bar and display headings; confirm as a bottom sheet.</span></div>
+      <div class="stage"><div class="phone td-C">
+        <div class="td-C-t"><i>&#127937;</i><div><b>¡Bienvenido, Nuvolari!</b><span>Listo para la parrilla.</span></div></div>
+        <div class="td-C-t"><i style="color:#4be08f">&#10003;</i><div><b>Inscrito</b><span>Gran Premio de Monza</span></div></div>
+        <div class="td-C-t"><i style="color:#ff8a78">&#9888;</i><div><b>Algo falló</b><span>No se pudo guardar.</span></div></div>
+        <div class="td-C-sheet"><h4>¿Cancelar inscripción?</h4><p>Perderás tu plaza en Suzuka el 14/05/2027.</p><div class="b"><span style="background:var(--red);color:#fff">Sí, cancelar</span><span style="background:#1d3342">Mantener plaza</span></div></div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="toast-and-dialog-D">
+      <div class="p-head"><b>D</b><span>Toasts as taped paper notes with a colour edge; confirm dialog is a dark frame with a manual heading bar.</span></div>
+      <div class="stage"><div class="phone d-page dt-green td-D">
+        <div class="td-D-t" style="--tc:var(--blue-bright)"><b>¡Hola, Nuvolari!</b><span>Sesión iniciada.</span></div>
+        <div class="td-D-t" style="--tc:var(--green)"><b>Plaza reservada</b><span>Gran Premio de Monza</span></div>
+        <div class="td-D-t" style="--tc:var(--red)"><b>No se pudo guardar</b><span>Inténtalo de nuevo.</span></div>
+        <div class="td-D-dim"><div class="d-frame td-D-dlg"><div class="d-bar"><span class="d-title">Cancelar inscripción</span></div><p>Perderás tu plaza en Suzuka (14/05/2027). Esta acción no se puede deshacer.</p><div class="b"><span style="background:var(--cream);color:var(--ink)">Volver</span><span style="background:var(--red);color:#fff">Cancelar</span></div></div></div>
+      </div></div>
+    </article>
+  </div>
+</section>

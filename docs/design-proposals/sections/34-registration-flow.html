@@ -1,0 +1,105 @@
+<style>
+.rf-A-ph{background:#08151E;padding:14px;font-family:var(--f-soft);color:#E8EEF2;display:flex;flex-direction:column;gap:12px}
+.rf-A-c{background:var(--night-card);border-radius:var(--r-md);padding:12px}
+.rf-A-t{font-weight:800;font-size:17px;margin-bottom:6px}
+.rf-A-row{display:flex;gap:10px;font-size:14px;color:#c4d0d9;margin:3px 0}
+.rf-A-pay{display:flex;align-items:center;gap:10px;background:rgba(228,116,4,.18);border-radius:var(--r-md);padding:10px 12px;font-size:13px}
+.rf-A-pay b{color:#ffb866}
+.rf-A-pay small{display:block;color:#a9b7c2}
+.rf-A-btn{border:0;border-radius:var(--r-pill);padding:12px;font:800 15px var(--f-soft);background:var(--teal);color:#08151E;width:100%}
+.rf-A-sheet{background:#fff;color:var(--ink);border-radius:20px 20px 0 0;padding:16px;text-align:center;margin:6px -14px -14px}
+.rf-A-sheet .ok{width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;font-size:24px;display:grid;place-items:center;margin:0 auto 6px}
+.rf-A-sheet b{font-size:17px}
+.rf-A-sheet p{margin:4px 0 10px;font-size:14px;color:var(--ink-soft)}
+.rf-A-chip{display:inline-block;background:#FCE9D0;color:#a45200;font-weight:800;font-size:12px;border-radius:var(--r-pill);padding:3px 12px}
+
+.rf-B-ph{padding:16px 14px;font-family:var(--f-body);color:var(--ink);display:flex;flex-direction:column;gap:20px}
+.rf-B-box{border:3px solid var(--slate);border-radius:var(--r-md);background:var(--paper-2);padding:28px 12px 12px;position:relative;box-shadow:4px 4px 0 rgba(44,52,68,.25)}
+.rf-B-bar{position:absolute;top:-14px;left:10px;right:10px;border-radius:var(--r-pill);background:var(--grad-heat);padding:5px 16px 5px 8px;font:italic 900 16px var(--f-display);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);display:flex;gap:8px;align-items:center;overflow:hidden}
+.rf-B-bar::before{content:"";position:absolute;inset:0;background:var(--tex-track);opacity:.6}
+.rf-B-bar>*{position:relative}
+.rf-B-bar i{font:400 14px var(--f-sub);background:var(--slate-dark);color:var(--cream);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-style:normal}
+.rf-B-ln{font:600 15px var(--f-label);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin:2px 0}
+.rf-B-slate{background:var(--slate-dark);color:var(--cream);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+.rf-B-slate b{font:400 24px var(--f-sub);color:#FFB800}
+.rf-B-slate span{font:600 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--pale-blue)}
+.rf-B-note{background:var(--cream);border-radius:3px;padding:8px 10px;font:14px var(--f-marker);color:var(--warn);transform:rotate(-1deg);margin-top:8px;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.rf-B-btn{display:block;width:100%;border:0;border-radius:10px;padding:10px;background:var(--red);color:#fff;font:italic 900 17px var(--f-display);box-shadow:0 4px 0 #6d0d02;margin-top:10px}
+.rf-B-big{text-align:center;font:italic 900 24px var(--f-display);color:var(--green)}
+
+.rf-C-ph{padding:14px;font-family:var(--f-soft);display:flex;flex-direction:column;gap:14px}
+.rf-C-steps{display:flex;align-items:center;gap:6px;font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.rf-C-steps span{display:flex;align-items:center;gap:5px}
+.rf-C-steps i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--slate);display:grid;place-items:center;font:400 12px var(--f-sub);color:var(--slate)}
+.rf-C-steps .on i{background:var(--red);border-color:var(--red);color:#fff}
+.rf-C-steps .dn i{background:var(--green);border-color:var(--green);color:#fff}
+.rf-C-steps hr{flex:1;border:0;height:3px;background:var(--tex-track),var(--slate);opacity:.5;margin:0}
+.rf-C-c{background:#fff;border-radius:var(--r-lg);box-shadow:0 2px 10px rgba(44,52,68,.15);overflow:hidden}
+.rf-C-hd{background:var(--grad-heat);color:#fff;padding:8px 14px;font:italic 900 18px var(--f-display);text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.rf-C-bd{padding:12px 14px;font-size:14px;display:grid;gap:5px}
+.rf-C-bd b{color:var(--blue)}
+.rf-C-pay{margin:0 14px 12px;background:#FFF3DC;border-left:4px solid var(--orange);border-radius:8px;padding:8px 10px;font-size:13px}
+.rf-C-pay b{font:400 18px var(--f-sub);color:var(--red)}
+.rf-C-btn{margin:0 14px 14px;display:block;width:calc(100% - 28px);border:0;border-radius:var(--r-pill);padding:12px;background:var(--red);color:#fff;font:800 15px var(--f-soft)}
+.rf-C-done{text-align:center;padding:16px 14px}
+.rf-C-done .ok{width:54px;height:54px;border-radius:50%;background:var(--green);color:#fff;font-size:28px;display:grid;place-items:center;margin:0 auto 6px}
+.rf-C-done h4{margin:0;font:italic 900 22px var(--f-display);color:var(--slate-dark)}
+.rf-C-done p{margin:4px 0;font-size:14px;color:var(--ink-soft)}
+.rf-D-ph{padding:18px 14px 22px;display:flex;flex-direction:column;gap:20px;font:15px/1.35 var(--f-body)}
+.rf-D-btn{display:block;width:100%;min-height:46px;border:0;border-radius:.6em;font:900 italic 16px var(--f-display);color:#fff;text-transform:uppercase;background:linear-gradient(180deg,#d93a22,var(--red));box-shadow:0 3px 0 #6d0d02}
+.rf-D-btn.ok{background:linear-gradient(180deg,#0a9a56,var(--green));box-shadow:0 3px 0 #025a31}
+.rf-D-btn.live{background:linear-gradient(180deg,#f08a1c,var(--orange));box-shadow:0 3px 0 #a45200}
+.rf-D-chip{display:inline-block;font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:3px 12px;background:var(--green);color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.rf-D-chip.reg{background:var(--teal-dark)}.rf-D-chip.live{background:var(--orange)}.rf-D-chip.pe{background:var(--orange)}
+.rf-D-box{border-radius:14px;overflow:hidden;border:3px solid var(--d-frame);background:var(--d-note);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.rf-D-box .d-bar{border-radius:0;font-size:15px}
+.rf-D-in{padding:10px 14px 14px;display:grid;gap:6px;font:500 14px var(--f-label)}
+.rf-D-num{position:relative;z-index:1;width:1.7em;height:1.7em;border-radius:50%;background:var(--d-accent);color:#fff;display:grid;place-items:center;font:900 italic 15px var(--f-display);margin-right:.6em;flex:none}
+.rf-D-fee{display:flex;justify-content:space-between;align-items:center;background:var(--d-panel);color:var(--cream);border-radius:10px;padding:8px 12px;font:700 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+.rf-D-fee b{font:400 26px var(--f-sub);color:var(--d-title1)}
+.rf-D-note{position:relative;margin-top:6px}
+.rf-D-done{text-align:center;padding:14px 12px}
+.rf-D-done .d-h2{font-size:26px;display:inline-block}
+.rf-D-done p{margin:4px 0 0}
+</style>
+<section class="component" id="c-registration-flow" data-group="Championship, registration & history">
+  <h2>Registration flow</h2>
+  <p class="c-desc">Mobile flow: championship summary, payment notice (2 € · pending/paid, info refreshed every 48 h), confirmation with "Ya sois N inscritos" and payment status. Each proposal shows step 1 (summary + notice) and step 2 (confirmation).</p>
+  <div class="proposals">
+    <article class="proposal" data-id="registration-flow-A">
+      <div class="p-head"><b>A</b><span>Ludoya event detail: one scroll page, sticky teal CTA, confirmation as a bottom sheet.</span></div>
+      <div class="stage"><div class="phone"><div class="rf-A-ph">
+        <div class="rf-A-c"><div class="rf-A-t">Campeonato Monza · Temp. 3</div><div class="rf-A-row">📅 Sáb 9 ene 2027 · 16:00</div><div class="rf-A-row">📍 Bar Monza, Sants</div><div class="rf-A-row">🏁 4 fechas · 👥 18/24</div></div>
+        <div class="rf-A-pay"><span>💶</span><div><b>Pago pendiente · 2 €</b><small>Se paga en persona. Info actualizada cada 48 h.</small></div></div>
+        <button class="rf-A-btn">Confirmar inscripción</button>
+        <div class="rf-A-sheet"><div class="ok">✓</div><b>¡Inscripción confirmada!</b><p>Ya sois 19 inscritos</p><span class="rf-A-chip">Pago: pendiente</span></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="registration-flow-B">
+      <div class="p-head"><b>B</b><span>Three numbered rulebook step boxes (Resumen, Pago, Listo) with a handwritten warning note.</span></div>
+      <div class="stage"><div class="phone tex-paper"><div class="rf-B-ph">
+        <div class="rf-B-box"><div class="rf-B-bar"><i>1</i><span>Resumen</span></div><div class="rf-B-ln">Campeonato Monza · Temp. 3</div><div class="rf-B-ln">Sáb 9 ene · 16:00 · Bar Monza</div><div class="rf-B-ln">4 fechas · 18/24 pilotos</div></div>
+        <div class="rf-B-box"><div class="rf-B-bar"><i>2</i><span>Pago</span></div><div class="rf-B-slate"><span>Cuota de inscripción</span><b>2 €</b></div><div class="rf-B-note">Pago pendiente · se actualiza cada 48 h</div><button class="rf-B-btn">CONFIRMAR INSCRIPCIÓN</button></div>
+        <div class="rf-B-box"><div class="rf-B-bar"><i>3</i><span>¡Listo!</span></div><div class="rf-B-big">¡INSCRIPCIÓN CONFIRMADA!</div><div class="rf-B-ln" style="text-align:center">Ya sois 19 inscritos · Pago pendiente</div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="registration-flow-C">
+      <div class="p-head"><b>C</b><span>Compact stepper on top, gradient-headed cards, success card with HEAT type.</span></div>
+      <div class="stage"><div class="phone tex-paper"><div class="rf-C-ph">
+        <div class="rf-C-steps"><span class="on"><i>1</i>Resumen</span><hr><span><i>2</i>Pago</span><hr><span><i>3</i>Listo</span></div>
+        <div class="rf-C-c"><div class="rf-C-hd">Campeonato Monza</div><div class="rf-C-bd"><div>📅 <b>Sáb 9 ene</b> · 16:00 · 4 fechas</div><div>📍 Bar Monza, Sants</div></div><div class="rf-C-pay"><b>2 €</b> · Pago pendiente. Info actualizada cada 48 h.</div><button class="rf-C-btn">Confirmar inscripción</button></div>
+        <div class="rf-C-steps"><span class="dn"><i>✓</i>Resumen</span><hr><span class="dn"><i>✓</i>Pago</span><hr><span class="dn"><i>✓</i>Listo</span></div>
+        <div class="rf-C-c"><div class="rf-C-done"><div class="ok">✓</div><h4>¡Inscripción confirmada!</h4><p>Ya sois <b>19</b> inscritos</p><p>Pago: <b style="color:var(--orange)">Pendiente</b></p></div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="registration-flow-D">
+      <div class="p-head"><b>D</b><span>Three rulebook steps, each with a numbered tyre-track bar; payment notice as a taped note, painted success panel.</span></div>
+      <div class="stage"><div class="phone d-page dt-green"><div class="rf-D-ph">
+        <div class="rf-D-box"><div class="d-bar"><span class="rf-D-num">1</span><span class="d-title">Resumen</span></div><div class="rf-D-in"><div><i class="d-dot"></i>Campeonato Monza · Temp. 3</div><div><i class="d-dot"></i>Sáb 9 ene · 16:00 · Bar Monza</div><div><i class="d-dot"></i>4 fechas · 18/24 pilotos</div></div></div>
+        <div class="rf-D-box"><div class="d-bar"><span class="rf-D-num">2</span><span class="d-title">Pago</span></div><div class="rf-D-in"><div class="rf-D-fee"><span>Cuota de inscripción</span><b>2 €</b></div>
+          <div class="d-note rf-D-note"><b>Pago pendiente.</b> Se paga en persona; info actualizada cada 48 h. <span class="d-sticker">¡no lo olvides!</span></div><button class="rf-D-btn" style="margin-top:8px">Confirmar inscripción</button></div></div>
+        <div class="rf-D-box"><div class="d-bar"><span class="rf-D-num">3</span><span class="d-title">¡Listo!</span></div><div class="rf-D-done"><i class="d-halftone"></i><div class="d-h2">¡Inscripción confirmada!</div><p>Ya sois <b>19</b> inscritos</p><p>Pago: <span class="rf-D-chip pe">Pendiente</span></p></div></div>
+      </div></div></div>
+    </article>
+  </div>
+</section>

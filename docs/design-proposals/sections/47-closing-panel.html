@@ -1,0 +1,112 @@
+<style>
+.cp-A-root{background:#F3F5F9;padding:12px;font-family:var(--f-soft);color:var(--ink);display:flex;flex-direction:column;gap:10px}
+.cp-A-card{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(30,40,60,.1);padding:12px 14px}
+.cp-A-card h4{margin:0 0 8px;font:800 15px var(--f-soft)}
+.cp-A-i{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #EDF0F5;font:700 14px var(--f-soft)}
+.cp-A-i:first-of-type{border:0}
+.cp-A-i .d{width:22px;height:22px;border-radius:50%;text-align:center;font:800 12px/22px var(--f-soft);background:#E0F4E8;color:var(--green);flex:none}
+.cp-A-i.p .d{background:#FFF1E0;color:#B35A00}
+.cp-A-i small{display:block;font-weight:600;color:var(--ink-soft);font-size:12px}
+.cp-A-i .go{margin-left:auto;color:var(--orange);font-weight:800;font-size:12px}
+.cp-A-btn{display:block;text-align:center;background:var(--orange);color:#fff;font:800 14px var(--f-soft);border-radius:12px;padding:11px}
+.cp-A-btn.dis{background:#D4D9E2}
+.cp-A-adm{border:2px dashed var(--warn);border-radius:12px;padding:8px 10px;margin-top:10px;font:700 12px var(--f-soft);color:var(--warn);display:flex;justify-content:space-between;align-items:center}
+.cp-A-adm b{background:var(--warn);color:#fff;border-radius:8px;padding:5px 10px}
+
+.cp-B-root{padding:14px;font-family:var(--f-body);color:var(--ink);display:flex;flex-direction:column;gap:14px}
+.cp-B-box{border:3px solid var(--slate);background:var(--paper-2);border-radius:6px}
+.cp-B-bar{background:var(--grad-heat);color:#fff;font:900 italic 15px var(--f-display);text-transform:uppercase;padding:6px 12px}
+.cp-B-i{display:flex;gap:10px;padding:7px 12px;border-bottom:1px dashed #c9c3b2;font:600 16px var(--f-label);align-items:center}
+.cp-B-i .c{width:20px;height:20px;border:3px solid var(--slate);border-radius:3px;text-align:center;font:900 14px/14px var(--f-body);flex:none;background:#fff}
+.cp-B-i.ok .c{background:var(--green);border-color:var(--green);color:#fff}
+.cp-B-i.ok span{text-decoration:line-through;color:#8a867a}
+.cp-B-warn{background:var(--cream);margin:10px 12px;padding:8px 12px;border-left:6px solid var(--red);font:400 14px var(--f-marker);color:var(--warn)}
+.cp-B-btn{margin:10px 12px 12px;background:var(--red);color:#fff;font:900 italic 16px var(--f-display);text-transform:uppercase;padding:11px;text-align:center;border-radius:4px;box-shadow:0 3px 0 #6c0d02}
+.cp-B-btn.dis{background:#9a9a92;box-shadow:0 3px 0 #6d6d66}
+.cp-B-force{margin:0 12px 12px;border:2px dashed var(--slate);padding:6px 10px;font:700 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;color:var(--slate)}
+
+.cp-C-root{padding:12px;font-family:var(--f-body);color:var(--cream);display:flex;flex-direction:column;gap:10px}
+.cp-C-card{background:var(--night-card);border:1px solid #27405a;border-radius:14px;padding:12px}
+.cp-C-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cp-C-hd b{font:900 italic 17px var(--f-display);text-transform:uppercase}
+.cp-C-hd span{font:700 12px var(--f-label);letter-spacing:.1em;background:#7a3a05;color:#ffcf9a;border-radius:99px;padding:2px 10px}
+.cp-C-hd span.ok{background:#0b4a2d;color:#7be0ac}
+.cp-C-step{display:flex;gap:10px;position:relative;padding-bottom:12px;font-size:14px}
+.cp-C-step::before{content:"";position:absolute;left:10px;top:22px;bottom:0;width:2px;background:#274560}
+.cp-C-step:last-child{padding-bottom:0}.cp-C-step:last-child::before{display:none}
+.cp-C-step i{width:22px;height:22px;border-radius:50%;background:var(--teal-dark);text-align:center;font:700 12px/22px var(--f-body);font-style:normal;flex:none;z-index:1}
+.cp-C-step.p i{background:#7a3a05;color:#ffcf9a}
+.cp-C-step small{display:block;color:var(--pale-blue);font-size:12px}
+.cp-C-btn{text-align:center;background:var(--grad-heat);color:#fff;border-radius:10px;font:900 italic 14px var(--f-display);text-transform:uppercase;padding:11px;margin-top:12px}
+.cp-C-btn.dis{background:#274560;color:#6f8aa0}
+.cp-C-adm{margin-top:10px;border:1px solid #6b1a1f;background:#2a1215;border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:#ff9aa0}
+.cp-C-adm b{background:var(--warn);color:#fff;border-radius:6px;padding:5px 10px}
+.cp-D-root{padding:16px 14px 18px;display:flex;flex-direction:column;gap:18px;font:500 15px/1.35 var(--f-label)}
+.cp-D-bar{font-size:15px}
+.cp-D-chip{position:relative;z-index:1;margin-left:auto;font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.5);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.cp-D-pnl{background:rgba(255,255,255,.6);border:2px solid color-mix(in srgb,var(--d-bar) 45%,transparent);border-radius:.8em;padding:10px 12px;margin-top:8px;position:relative}
+.cp-D-av{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:2px solid #fff;font:800 12px var(--f-soft);color:#fff;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.cp-D-btn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:.6em;border:2px solid var(--d-bar-dk);background:linear-gradient(180deg,var(--d-accent),color-mix(in srgb,var(--d-accent) 70%,#000));color:#fff;font:900 italic 16px var(--f-display);text-transform:uppercase;letter-spacing:.03em;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.cp-D-btn.dis{background:#b9b6a8;border-color:#8c8a7e;color:#f4f0e8;box-shadow:none}
+.cp-D-lbl{font:700 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+.cp-D-i{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px dashed color-mix(in srgb,var(--d-bar-dk) 40%,transparent);font:700 16px var(--f-label)}
+.cp-D-i:first-of-type{border:0}.cp-D-i div{flex:1}.cp-D-i small{display:block;font:500 13px var(--f-label);color:var(--ink-soft)}
+.cp-D-i .k{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font:900 14px var(--f-label);color:#fff;background:#047C44}
+.cp-D-i.p .k{background:var(--d-accent)}
+.cp-D-go{min-height:44px;display:inline-flex;align-items:center;padding:0 8px;font:800 13px var(--f-label);letter-spacing:.06em;text-transform:uppercase;color:var(--d-bar)}
+.cp-D-w{margin:10px 0}
+.cp-D-adm{margin:12px -12px -10px;padding:16px 14px 10px;color:var(--cream);background:var(--d-panel-dk);display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 13px var(--f-label);letter-spacing:.06em;text-transform:uppercase;border-radius:0 0 .6em .6em}
+.cp-D-adm b{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:.5em;border:2px solid var(--d-accent);color:var(--d-title1);font:900 italic 14px var(--f-display)}
+</style>
+<section class="component" id="c-closing-panel" data-group="Live championship, results &amp; admin">
+  <h2>Closing panel</h2>
+  <p class="c-desc">Close the championship: checklist of what is still pending (unvalidated races, missing results, unseated players), warnings, and an admin-only "Forzar cierre". States: pending items (close disabled), all clear (close enabled). <code>src/modules/closing</code>.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="closing-panel-A">
+      <div class="p-head"><b>A</b><span>Checklist card with pending rows linking to the fix; admin force-close as a dashed danger strip.</span></div>
+      <div class="stage"><div class="phone"><div class="cp-A-root tex-paper">
+        <div class="cp-A-card"><h4>Cierre del campeonato</h4>
+          <div class="cp-A-i"><span class="d">✓</span>Carreras 1-4 validadas</div>
+          <div class="cp-A-i p"><span class="d">!</span><div>Carrera 5 sin validar<small>Mesas 2 y 3</small></div><span class="go">Ir ›</span></div>
+          <div class="cp-A-i p"><span class="d">!</span><div>2 jugadores en el banquillo<small>Prost, Hunt</small></div><span class="go">Ir ›</span></div>
+          <span class="cp-A-btn dis" style="margin-top:12px">Cerrar campeonato</span>
+          <div class="cp-A-adm">Solo admin: ignorar pendientes <b>Forzar cierre</b></div></div>
+        <div class="cp-A-card"><h4>Cierre del campeonato</h4><div class="cp-A-i"><span class="d">✓</span>Nada pendiente.</div><span class="cp-A-btn" style="margin-top:8px">Cerrar campeonato</span></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="closing-panel-B">
+      <div class="p-head"><b>B</b><span>HEAT pre-race checklist: tick boxes, handwritten warning note, big red stamp-like button.</span></div>
+      <div class="stage"><div class="phone"><div class="cp-B-root tex-paper-warm">
+        <div class="cp-B-box"><div class="cp-B-bar">Cierre del campeonato</div>
+          <div class="cp-B-i ok"><span class="c">✓</span><span>Carreras 1-4 validadas</span></div>
+          <div class="cp-B-i"><span class="c"></span><span>Validar carrera 5 (mesas 2 y 3)</span></div>
+          <div class="cp-B-i"><span class="c"></span><span>Sentar a Prost y Hunt</span></div>
+          <div class="cp-B-warn">¡Ojo! Cerrar es definitivo: se calcula el podio.</div>
+          <div class="cp-B-btn dis">Cerrar campeonato</div>
+          <div class="cp-B-force"><span>Admin</span><span style="color:var(--red)">Forzar cierre ▸</span></div></div>
+        <div class="cp-B-box"><div class="cp-B-bar" style="background:var(--green)">Todo listo</div><div class="cp-B-i ok" style="border:0"><span class="c">✓</span><span>Nada pendiente</span></div><div class="cp-B-btn">Cerrar campeonato</div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="closing-panel-C">
+      <div class="p-head"><b>C</b><span>Dark vertical stepper with pending count badge; admin force-close in a red inset panel.</span></div>
+      <div class="stage"><div class="phone"><div class="cp-C-root tex-night">
+        <div class="cp-C-card"><div class="cp-C-hd"><b>Cierre</b><span>2 pendientes</span></div>
+          <div class="cp-C-step"><i>✓</i><div>Carreras 1-4 validadas</div></div>
+          <div class="cp-C-step p"><i>!</i><div>Carrera 5 sin validar<small>Mesas 2 y 3 · ver mesas</small></div></div>
+          <div class="cp-C-step p"><i>!</i><div>Banquillo con 2 jugadores<small>Prost, Hunt</small></div></div>
+          <div class="cp-C-btn dis">Cerrar campeonato</div>
+          <div class="cp-C-adm"><span>Admin · ignorar pendientes</span><b>Forzar cierre</b></div></div>
+        <div class="cp-C-card"><div class="cp-C-hd"><b>Cierre</b><span class="ok">Todo listo</span></div><div class="cp-C-step"><i>✓</i><div>Nada pendiente</div></div><div class="cp-C-btn">Cerrar campeonato</div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="closing-panel-D">
+      <div class="p-head"><b>D</b><span>Checklist with round status dots on paper, handwritten warning note, big action button; admin force-close as a torn dark footer.</span></div>
+      <div class="stage"><div class="phone"><div class="cp-D-root d-page dt-steel">
+<div><div class="d-bar cp-D-bar"><span class="d-title">Cierre del campeonato</span><span class="cp-D-chip">2 pendientes</span></div><div class="cp-D-pnl"><div class="cp-D-i"><span class="k">✓</span><div>Carreras 1-4 validadas</div></div><div class="cp-D-i p"><span class="k">!</span><div>Carrera 5 sin validar<small>Mesas 2 y 3</small></div><span class="cp-D-go">Ir ›</span></div><div class="cp-D-i p"><span class="k">!</span><div>2 jugadores en el banquillo<small>Prost, Hunt</small></div><span class="cp-D-go">Ir ›</span></div>
+<div class="d-note cp-D-w"><span class="d-sticker">¡Ojo!</span> <span class="d-body">Cerrar es definitivo: se calcula el podio.</span></div><div class="cp-D-btn dis">Cerrar campeonato</div>
+<div class="cp-D-adm d-torn"><span>Solo admin · ignorar pendientes</span><b>Forzar cierre</b></div></div></div>
+<div><div class="d-bar cp-D-bar"><span class="d-title">Todo listo</span><span class="cp-D-chip">✓ Sin pendientes</span></div><div class="cp-D-pnl"><div class="cp-D-i"><span class="k">✓</span><div>Nada pendiente</div></div><div class="cp-D-btn" style="margin-top:8px">Cerrar campeonato</div></div></div>
+      </div></div></div>
+    </article>
+  </div>
+</section>

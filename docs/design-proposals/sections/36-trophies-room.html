@@ -1,0 +1,124 @@
+<style>
+.tr-A-ph{background:#08151E;padding:14px;font-family:var(--f-soft);color:#E8EEF2}
+.tr-A-sel{display:flex;gap:8px;overflow:hidden;margin-bottom:10px}
+.tr-A-sel span{font-weight:800;font-size:13px;border-radius:var(--r-pill);padding:6px 14px;background:var(--night-card);color:#a9b7c2;white-space:nowrap}
+.tr-A-sel .on{background:rgba(77,161,161,.28);color:#7fd6d6}
+.tr-A-r{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.tr-A-r>b{color:#a9b7c2}
+.tr-A-n{font-weight:800;font-size:15px}
+.tr-A-n small{display:block;font-weight:600;font-size:12px;color:#a9b7c2}
+.tr-A-m{display:flex;gap:6px}
+.tr-A-m span{display:flex;align-items:center;gap:3px;font-weight:800;font-size:13px}
+.tr-A-m i{width:12px;height:12px;border-radius:50%;display:inline-block}
+
+.tr-B-ph{padding:16px 14px;font-family:var(--f-body);color:var(--ink);display:flex;flex-direction:column;gap:18px}
+.tr-B-bar{border-radius:var(--r-pill);background:var(--grad-heat);padding:6px 16px;font:italic 900 19px var(--f-display);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);display:flex;justify-content:space-between;align-items:center;position:relative;overflow:hidden}
+.tr-B-bar::before{content:"";position:absolute;inset:0;background:var(--tex-track);opacity:.6}
+.tr-B-bar>*{position:relative}
+.tr-B-bar small{font:700 12px var(--f-label);letter-spacing:.1em;text-transform:uppercase;background:var(--slate-dark);padding:2px 10px;border-radius:var(--r-pill)}
+.tr-B-cab{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tr-B-cup{background:var(--slate-dark);color:var(--cream);border-radius:var(--r-md);text-align:center;padding:10px 4px;border:3px solid var(--slate)}
+.tr-B-cup .c{font-size:30px;line-height:1;display:block;filter:saturate(1.3)}
+.tr-B-cup b{display:block;font:400 22px var(--f-sub);margin-top:2px}
+.tr-B-cup span{font:600 11px var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:var(--pale-blue)}
+.tr-B-cup.g{box-shadow:inset 0 -5px 0 var(--gold)}
+.tr-B-cup.s{box-shadow:inset 0 -5px 0 var(--silver)}
+.tr-B-cup.b{box-shadow:inset 0 -5px 0 var(--bronze)}
+.tr-B-box{border:3px solid var(--slate);border-radius:var(--r-md);background:var(--paper-2);box-shadow:4px 4px 0 rgba(44,52,68,.25)}
+.tr-B-t{width:100%;border-collapse:collapse;font:600 15px var(--f-label)}
+.tr-B-t th{background:var(--slate-dark);color:var(--cream);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;text-align:center}
+.tr-B-t th:first-child,.tr-B-t td:first-child{text-align:left}
+.tr-B-t td{padding:5px 8px;text-align:center;border-bottom:1px solid rgba(60,68,84,.18)}
+.tr-B-t td:first-child{font:italic 800 15px var(--f-display);color:var(--slate-dark)}
+.tr-B-t td:last-child{font:400 15px var(--f-sub);color:var(--red)}
+
+.tr-C-ph{padding:14px;font-family:var(--f-soft);display:flex;flex-direction:column;gap:12px}
+.tr-C-sel{display:flex;align-items:center;justify-content:space-between;background:var(--slate-dark);color:var(--cream);border-radius:var(--r-pill);padding:8px 16px}
+.tr-C-sel b{font:italic 900 17px var(--f-display)}
+.tr-C-sel span{font:700 12px var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:var(--pale-blue)}
+.tr-C-lead{background:#fff;border-radius:var(--r-lg);box-shadow:0 3px 12px rgba(44,52,68,.18);padding:12px 14px;display:flex;gap:12px;align-items:center;border-left:6px solid var(--gold)}
+.tr-C-lead .cup{font-size:34px}
+.tr-C-lead b{font:italic 900 20px var(--f-display);color:var(--slate-dark);display:block}
+.tr-C-lead span{font-size:13px;color:var(--ink-soft)}
+.tr-C-c{background:#fff;border-radius:var(--r-lg);box-shadow:0 2px 10px rgba(44,52,68,.15);overflow:hidden}
+.tr-C-r{display:grid;grid-template-columns:26px 1fr auto auto;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid #eef0f4;font-size:14px}
+.tr-C-r>b{font:400 15px var(--f-sub);color:var(--red)}
+.tr-C-r .nm{font-weight:800;color:var(--slate-dark)}
+.tr-C-med{display:flex;gap:4px}
+.tr-C-med i{font-style:normal;font:400 12px var(--f-sub);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;color:#2C3444}
+.tr-C-pt{font:400 14px var(--f-sub);color:var(--blue)}
+.tr-D-ph{padding:18px 14px 22px;display:flex;flex-direction:column;gap:20px;font:15px/1.35 var(--f-body)}
+.tr-D-btn{display:block;width:100%;min-height:46px;border:0;border-radius:.6em;font:900 italic 16px var(--f-display);color:#fff;text-transform:uppercase;background:linear-gradient(180deg,#d93a22,var(--red));box-shadow:0 3px 0 #6d0d02}
+.tr-D-btn.ok{background:linear-gradient(180deg,#0a9a56,var(--green));box-shadow:0 3px 0 #025a31}
+.tr-D-btn.live{background:linear-gradient(180deg,#f08a1c,var(--orange));box-shadow:0 3px 0 #a45200}
+.tr-D-chip{display:inline-block;font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:3px 12px;background:var(--green);color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.tr-D-chip.reg{background:var(--teal-dark)}.tr-D-chip.live{background:var(--orange)}.tr-D-chip.pe{background:var(--orange)}
+.tr-D-top{display:flex;align-items:center;gap:8px}
+.tr-D-top .d-bar{flex:1;font-size:16px}
+.tr-D-sel{min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:10px;background:var(--d-note);border:2px solid var(--d-bar);font:700 13px var(--f-label);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.tr-D-cab{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tr-D-cup{border-radius:12px;border:.3em solid var(--d-frame);background:var(--d-panel);color:var(--cream);text-align:center;padding:8px 2px;position:relative;overflow:hidden}
+.tr-D-cup .c{font-size:24px;display:block;position:relative}
+.tr-D-cup b{display:block;font:400 28px/1.1 var(--f-sub);position:relative}
+.tr-D-cup span.l{font:700 11px var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:var(--d-title2);position:relative}
+.tr-D-cup.g b{color:var(--gold)}.tr-D-cup.s b{color:#DDE2E8}.tr-D-cup.b b{color:#E39A5F}
+.tr-D-box{border-radius:14px;overflow:hidden;border:3px solid var(--d-frame);background:var(--d-note)}
+.tr-D-box .d-bar{border-radius:0;font-size:14px}
+.tr-D-r{display:grid;grid-template-columns:26px 1fr auto 44px;gap:8px;align-items:center;padding:6px 12px;min-height:48px;border-bottom:1px dashed rgba(12,84,108,.35)}
+.tr-D-r>b{font:900 italic 18px var(--f-display);color:var(--d-accent)}
+.tr-D-r .nm{font:700 16px var(--f-label)}
+.tr-D-med{display:flex;gap:4px}
+.tr-D-med i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--f-label);font-style:normal;color:#1A1919;border:1.5px solid rgba(0,0,0,.4)}
+.tr-D-pt{text-align:right;font:400 18px var(--f-sub)}
+.tr-D-lead{position:relative}
+</style>
+<section class="component" id="c-trophies-room" data-group="Championship, registration & history">
+  <h2>Trophies room</h2>
+  <p class="c-desc">Season trophy hall: season selector, gold/silver/bronze counts per player and season points, ordered by medals.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="trophies-room-A">
+      <div class="p-head"><b>A</b><span>Ludoya filter pills for seasons, simple ranked list with coloured medal dots.</span></div>
+      <div class="stage"><div class="phone"><div class="tr-A-ph">
+        <div class="tr-A-sel"><span class="on">Temporada 3</span><span>Temporada 2</span><span>Temporada 1</span></div>
+        <div class="tr-A-r"><b>1</b><span class="tr-A-n">Nuvolari<small>112 pts</small></span><span class="tr-A-m"><span><i style="background:var(--gold)"></i>3</span><span><i style="background:var(--silver)"></i>1</span><span><i style="background:var(--bronze)"></i>0</span></span></div>
+        <div class="tr-A-r"><b>2</b><span class="tr-A-n">Ayrton<small>104 pts</small></span><span class="tr-A-m"><span><i style="background:var(--gold)"></i>1</span><span><i style="background:var(--silver)"></i>2</span><span><i style="background:var(--bronze)"></i>1</span></span></div>
+        <div class="tr-A-r"><b>3</b><span class="tr-A-n">Lauda<small>91 pts</small></span><span class="tr-A-m"><span><i style="background:var(--gold)"></i>0</span><span><i style="background:var(--silver)"></i>1</span><span><i style="background:var(--bronze)"></i>3</span></span></div>
+        <div class="tr-A-r"><b>4</b><span class="tr-A-n">Fangio<small>77 pts</small></span><span class="tr-A-m"><span><i style="background:var(--gold)"></i>0</span><span><i style="background:var(--silver)"></i>0</span><span><i style="background:var(--bronze)"></i>2</span></span></div>
+        <div class="tr-A-r"><b>5</b><span class="tr-A-n">Senna<small>60 pts</small></span><span class="tr-A-m"><span><i style="background:var(--gold)"></i>0</span><span><i style="background:var(--silver)"></i>0</span><span><i style="background:var(--bronze)"></i>1</span></span></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="trophies-room-B">
+      <div class="p-head"><b>B</b><span>Display cabinet: three slate trophy tiles with season totals, then scorepad table.</span></div>
+      <div class="stage"><div class="phone tex-paper"><div class="tr-B-ph">
+        <div class="tr-B-bar"><span>Sala de trofeos</span><small>Temp. 3 ▾</small></div>
+        <div class="tr-B-cab"><div class="tr-B-cup g"><span class="c">🏆</span><b>4</b><span>Oros</span></div><div class="tr-B-cup s"><span class="c">🥈</span><b>4</b><span>Platas</span></div><div class="tr-B-cup b"><span class="c">🥉</span><b>7</b><span>Bronces</span></div></div>
+        <div class="tr-B-box"><table class="tr-B-t"><tr><th>Piloto</th><th>Oro</th><th>Plata</th><th>Bronce</th><th>Pts</th></tr>
+        <tr><td>Nuvolari</td><td>3</td><td>1</td><td>0</td><td>112</td></tr><tr><td>Ayrton</td><td>1</td><td>2</td><td>1</td><td>104</td></tr><tr><td>Lauda</td><td>0</td><td>1</td><td>3</td><td>91</td></tr><tr><td>Fangio</td><td>0</td><td>0</td><td>2</td><td>77</td></tr><tr><td>Senna</td><td>0</td><td>0</td><td>1</td><td>60</td></tr></table></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="trophies-room-C">
+      <div class="p-head"><b>C</b><span>Slate season pill, "reigning leader" highlight card, compact rows with medal discs.</span></div>
+      <div class="stage"><div class="phone tex-paper"><div class="tr-C-ph">
+        <div class="tr-C-sel"><b>Temporada 3</b><span>Cambiar ▾</span></div>
+        <div class="tr-C-lead"><span class="cup">🏆</span><div><b>Nuvolari</b><span>Líder de la temporada · 3 oros · 112 pts</span></div></div>
+        <div class="tr-C-c">
+          <div class="tr-C-r"><b>1</b><span class="nm">Nuvolari</span><span class="tr-C-med"><i style="background:var(--gold)">3</i><i style="background:var(--silver)">1</i><i style="background:var(--bronze)">0</i></span><span class="tr-C-pt">112</span></div>
+          <div class="tr-C-r"><b>2</b><span class="nm">Ayrton</span><span class="tr-C-med"><i style="background:var(--gold)">1</i><i style="background:var(--silver)">2</i><i style="background:var(--bronze)">1</i></span><span class="tr-C-pt">104</span></div>
+          <div class="tr-C-r"><b>3</b><span class="nm">Lauda</span><span class="tr-C-med"><i style="background:var(--gold)">0</i><i style="background:var(--silver)">1</i><i style="background:var(--bronze)">3</i></span><span class="tr-C-pt">91</span></div>
+          <div class="tr-C-r"><b>4</b><span class="nm">Fangio</span><span class="tr-C-med"><i style="background:var(--gold)">0</i><i style="background:var(--silver)">0</i><i style="background:var(--bronze)">2</i></span><span class="tr-C-pt">77</span></div>
+        </div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="trophies-room-D">
+      <div class="p-head"><b>D</b><span>Blue trophy hall: title bar plus season tab, three framed cabinet tiles, taped leader note, medal-disc ranking.</span></div>
+      <div class="stage"><div class="phone d-page dt-blue"><div class="tr-D-ph">
+        <div class="tr-D-top"><div class="d-bar"><span class="d-title">Sala de trofeos</span></div><span class="tr-D-sel">Temp. 3 ▾</span></div>
+        <div class="tr-D-cab"><div class="tr-D-cup g"><i class="d-halftone"></i><span class="c">🏆</span><b>4</b><span class="l">Oros</span></div><div class="tr-D-cup s"><i class="d-halftone"></i><span class="c">🥈</span><b>4</b><span class="l">Platas</span></div><div class="tr-D-cup b"><i class="d-halftone"></i><span class="c">🥉</span><b>7</b><span class="l">Bronces</span></div></div>
+        <div class="d-note tr-D-lead"><b>Nuvolari</b> · líder de la temporada · 3 oros · 112 pts <span class="d-sticker">¡rey de Monza!</span></div>
+        <div class="tr-D-box"><div class="d-bar"><span class="d-title">Clasificación de medallas</span></div>
+          <div class="tr-D-r"><b>1</b><span class="nm">Nuvolari</span><span class="tr-D-med"><i style="background:var(--gold)">3</i><i style="background:var(--silver)">1</i><i style="background:var(--bronze)">0</i></span><span class="tr-D-pt">112</span></div><div class="tr-D-r"><b>2</b><span class="nm">Ayrton</span><span class="tr-D-med"><i style="background:var(--gold)">1</i><i style="background:var(--silver)">2</i><i style="background:var(--bronze)">1</i></span><span class="tr-D-pt">104</span></div><div class="tr-D-r"><b>3</b><span class="nm">Lauda</span><span class="tr-D-med"><i style="background:var(--gold)">0</i><i style="background:var(--silver)">1</i><i style="background:var(--bronze)">3</i></span><span class="tr-D-pt">91</span></div><div class="tr-D-r"><b>4</b><span class="nm">Fangio</span><span class="tr-D-med"><i style="background:var(--gold)">0</i><i style="background:var(--silver)">0</i><i style="background:var(--bronze)">2</i></span><span class="tr-D-pt">77</span></div><div class="tr-D-r"><b>5</b><span class="nm">Senna</span><span class="tr-D-med"><i style="background:var(--gold)">0</i><i style="background:var(--silver)">0</i><i style="background:var(--bronze)">1</i></span><span class="tr-D-pt">60</span></div>
+        </div>
+      </div></div></div>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,110 @@
+<style>
+.sc-A-root{background:#F3F5F9;padding:12px;font-family:var(--f-soft);color:var(--ink)}
+.sc-A-card{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(30,40,60,.1);padding:14px}
+.sc-A-card h4{margin:0 0 12px;font:800 16px var(--f-soft)}
+.sc-A-f{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid #EDF0F5;font:700 14px var(--f-soft)}
+.sc-A-f:first-of-type{border:0}
+.sc-A-f small{display:block;font:600 11px var(--f-soft);color:var(--ink-soft)}
+.sc-A-st{display:flex;align-items:center;gap:10px}
+.sc-A-st i{width:30px;height:30px;border-radius:50%;background:#EEF1F6;text-align:center;font:800 16px/30px var(--f-soft);font-style:normal}
+.sc-A-st b{font:900 18px var(--f-soft);min-width:20px;text-align:center}
+.sc-A-chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.sc-A-chips span{background:#EEF1F6;border-radius:99px;padding:4px 12px;font:700 12px var(--f-soft)}
+.sc-A-sum{background:#FFF8E1;border-radius:12px;padding:8px 12px;font:700 13px var(--f-soft);margin-bottom:12px;color:#7a5c00}
+.sc-A-btn{display:block;text-align:center;background:var(--orange);color:#fff;font:800 15px var(--f-soft);border-radius:12px;padding:12px}
+
+.sc-B-root{padding:14px;font-family:var(--f-body);color:var(--ink)}
+.sc-B-box{border:3px solid var(--slate);background:var(--paper-2);border-radius:6px}
+.sc-B-bar{background:var(--grad-heat);color:#fff;font:900 italic 15px var(--f-display);text-transform:uppercase;padding:6px 12px}
+.sc-B-in{padding:12px}
+.sc-B-l{font:700 12px var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:3px;display:block}
+.sc-B-i{border:2px solid var(--slate);background:#fff;border-radius:4px;padding:7px 10px;font:800 20px var(--f-sub);margin-bottom:12px;display:flex;justify-content:space-between}
+.sc-B-i small{font:600 12px var(--f-label);letter-spacing:.1em;color:var(--ink-soft);align-self:center}
+.sc-B-slots{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.sc-B-slot{display:flex;gap:8px;align-items:center}
+.sc-B-slot b{width:34px;height:34px;background:var(--slate);color:var(--cream);font:900 italic 16px/34px var(--f-display);text-align:center;border-radius:4px;transform:skewX(-8deg);flex:none}
+.sc-B-slot span{flex:1;border:2px solid var(--slate);background:#fff;border-radius:4px;padding:6px 10px;font:700 14px var(--f-label);letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between}
+.sc-B-btn{background:var(--red);color:#fff;font:900 italic 17px var(--f-display);text-transform:uppercase;padding:12px;text-align:center;border-radius:4px;box-shadow:0 3px 0 #6c0d02}
+.sc-B-stk{font:400 14px var(--f-marker);color:var(--red);display:block;margin-top:10px;text-align:center;transform:rotate(-1.5deg)}
+
+.sc-C-root{padding:12px;font-family:var(--f-body);color:var(--cream);display:flex;flex-direction:column;gap:10px}
+.sc-C-steps{display:flex;gap:6px}
+.sc-C-steps span{flex:1;height:6px;border-radius:3px;background:#274560}.sc-C-steps span.on{background:var(--orange)}
+.sc-C-t{font:900 italic 18px var(--f-display);text-transform:uppercase}
+.sc-C-t small{display:block;font:700 11px var(--f-label);letter-spacing:.14em;color:var(--pale-blue);font-style:normal}
+.sc-C-card{background:var(--night-card);border:1px solid #27405a;border-radius:14px;padding:12px}
+.sc-C-n{display:flex;align-items:center;justify-content:space-between;padding:4px 0}
+.sc-C-n label{font:700 14px var(--f-body)}
+.sc-C-n .s{display:flex;align-items:center;gap:10px}
+.sc-C-n .s i{width:34px;height:34px;border-radius:10px;background:#274560;text-align:center;font:700 18px/34px var(--f-body);font-style:normal}
+.sc-C-n .s b{font:400 22px var(--f-sub);min-width:24px;text-align:center;color:var(--orange)}
+.sc-C-cr{display:flex;gap:8px;align-items:center;padding:7px 10px;margin-top:6px;background:#0d1c27;border-radius:8px;font-size:14px;font-weight:700}
+.sc-C-cr em{font:400 13px var(--f-sub);color:var(--orange);font-style:normal;width:22px}
+.sc-C-cr span{margin-left:auto;color:var(--pale-blue)}
+.sc-C-ft{display:flex;gap:8px}
+.sc-C-ft span{flex:1;text-align:center;padding:11px;border-radius:10px;font:900 italic 14px var(--f-display);text-transform:uppercase;background:#274560;color:var(--pale-blue)}
+.sc-C-ft span.go{flex:2;background:var(--grad-heat);color:#fff}
+.sc-D-root{padding:16px 14px 18px;display:flex;flex-direction:column;gap:18px;font:500 15px/1.35 var(--f-label)}
+.sc-D-bar{font-size:15px}
+.sc-D-chip{position:relative;z-index:1;margin-left:auto;font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.5);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.sc-D-pnl{background:rgba(255,255,255,.6);border:2px solid color-mix(in srgb,var(--d-bar) 45%,transparent);border-radius:.8em;padding:10px 12px;margin-top:8px;position:relative}
+.sc-D-av{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:2px solid #fff;font:800 12px var(--f-soft);color:#fff;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.sc-D-btn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:.6em;border:2px solid var(--d-bar-dk);background:linear-gradient(180deg,var(--d-accent),color-mix(in srgb,var(--d-accent) 70%,#000));color:#fff;font:900 italic 16px var(--f-display);text-transform:uppercase;letter-spacing:.03em;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.sc-D-btn.dis{background:#b9b6a8;border-color:#8c8a7e;color:#f4f0e8;box-shadow:none}
+.sc-D-lbl{font:700 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+.sc-D-st{display:flex;align-items:center;gap:10px;padding:6px 0}
+.sc-D-st .d-dot{flex:none;margin:0}.sc-D-st>span:nth-child(2){flex:1;font:700 16px var(--f-label)}.sc-D-st small{display:block;font:500 12px var(--f-label);color:var(--ink-soft)}
+.sc-D-sp{display:flex;align-items:center;gap:6px}
+.sc-D-sp i{width:44px;height:44px;border:2px solid var(--d-bar-dk);border-radius:.6em;background:var(--d-note);display:flex;align-items:center;justify-content:center;font:900 20px var(--f-label);font-style:normal;color:var(--d-bar-dk)}
+.sc-D-sp b{min-width:30px;text-align:center;font:900 italic 26px var(--f-display);color:var(--d-accent)}
+.sc-D-cs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.sc-D-cs div{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:2px solid var(--d-bar-dk);border-radius:.6em;background:#fff;font:700 15px var(--f-label)}
+.sc-D-cs div.e{border-style:dashed;color:#8a8a80;background:#ffffffaa}
+.sc-D-cs em{width:1.7em;height:1.7em;border-radius:50%;background:var(--d-accent);color:#fff;font:900 italic 13px/1.7em var(--f-display);text-align:center;flex:none}
+.sc-D-sum{text-align:center;margin:6px 0 10px}
+</style>
+<section class="component" id="c-start-championship" data-group="Live championship, results &amp; admin">
+  <h2>Start championship (admin)</h2>
+  <p class="c-desc">Admin form: number of races, number of tables, circuit per race, then start. A = one card with steppers, B = scoresheet form with race slots, C = two-step wizard (step 1 of 2 shown). <code>admin/StartChampionship.tsx</code>.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="start-championship-A">
+      <div class="p-head"><b>A</b><span>Single Ludoya-style card: steppers, circuit chips, summary line, big CTA.</span></div>
+      <div class="stage"><div class="phone"><div class="sc-A-root tex-paper"><div class="sc-A-card"><h4>Iniciar campeonato</h4>
+        <div class="sc-A-f"><span>Número de carreras<small>Entre 1 y 10</small></span><span class="sc-A-st"><i>−</i><b>6</b><i>＋</i></span></div>
+        <div class="sc-A-f"><span>Número de mesas<small>4-6 jugadores por mesa</small></span><span class="sc-A-st"><i>−</i><b>4</b><i>＋</i></span></div>
+        <div class="sc-A-f" style="display:block"><span>Circuitos</span><div class="sc-A-chips"><span>1 Monza</span><span>2 Suzuka</span><span>3 Spa</span><span>4 Interlagos</span><span>5 Mónaco</span><span>6 Silverstone</span></div></div>
+        <div class="sc-A-sum">18 jugadores · 4 mesas · 6 carreras</div><span class="sc-A-btn">Iniciar campeonato</span></div></div></div></div>
+    </article>
+    <article class="proposal" data-id="start-championship-B">
+      <div class="p-head"><b>B</b><span>HEAT scoresheet: framed form, big numeric fields, one numbered slot per race with a circuit select.</span></div>
+      <div class="stage"><div class="phone"><div class="sc-B-root tex-paper-warm"><div class="sc-B-box"><div class="sc-B-bar">Iniciar campeonato</div><div class="sc-B-in">
+        <label class="sc-B-l">Número de carreras</label><div class="sc-B-i">6 <small>▾</small></div>
+        <label class="sc-B-l">Número de mesas</label><div class="sc-B-i">4 <small>18 jugadores</small></div>
+        <label class="sc-B-l">Circuitos</label><div class="sc-B-slots">
+          <div class="sc-B-slot"><b>1</b><span>Monza <i>▾</i></span></div><div class="sc-B-slot"><b>2</b><span>Suzuka <i>▾</i></span></div><div class="sc-B-slot"><b>3</b><span>Spa <i>▾</i></span></div><div class="sc-B-slot"><b>4</b><span style="color:#9b9a92;border-style:dashed">Elegir… <i>▾</i></span></div></div>
+        <div class="sc-B-btn">¡Iniciar campeonato!</div><span class="sc-B-stk">Una vez iniciado no se puede cambiar</span></div></div></div></div></div>
+    </article>
+    <article class="proposal" data-id="start-championship-C">
+      <div class="p-head"><b>C</b><span>Dark two-step wizard: 1 counts (races/tables), 2 circuits and confirmation.</span></div>
+      <div class="stage"><div class="phone"><div class="sc-C-root tex-night">
+        <div class="sc-C-steps"><span class="on"></span><span></span></div>
+        <div class="sc-C-t"><small>Paso 1 de 2</small>Formato del campeonato</div>
+        <div class="sc-C-card"><div class="sc-C-n"><label>Número de carreras</label><span class="s"><i>−</i><b>6</b><i>＋</i></span></div><div class="sc-C-n"><label>Número de mesas</label><span class="s"><i>−</i><b>4</b><i>＋</i></span></div></div>
+        <div class="sc-C-card"><div class="sc-C-t" style="font-size:14px">Circuitos (vista previa)</div>
+          <div class="sc-C-cr"><em>1</em>Monza<span>✎</span></div><div class="sc-C-cr"><em>2</em>Suzuka<span>✎</span></div><div class="sc-C-cr"><em>3</em>Spa<span>✎</span></div><div class="sc-C-cr"><em>…</em>+3 más<span></span></div></div>
+        <div class="sc-C-ft"><span>Cancelar</span><span class="go">Siguiente ›</span></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="start-championship-D">
+      <div class="p-head"><b>D</b><span>Single bar-headed form: red-dot numbered steps, 44px steppers, circuit slots as numbered tiles, marker warning under the CTA.</span></div>
+      <div class="stage"><div class="phone"><div class="sc-D-root d-page dt-green">
+<div><div class="d-bar sc-D-bar"><span class="d-title">Iniciar campeonato</span></div><div class="sc-D-pnl">
+<div class="sc-D-st"><span class="d-dot"></span><span>Número de carreras<small>Entre 1 y 10</small></span><span class="sc-D-sp"><i>−</i><b>6</b><i>＋</i></span></div>
+<div class="sc-D-st"><span class="d-dot"></span><span>Número de mesas<small>4-6 jugadores por mesa</small></span><span class="sc-D-sp"><i>−</i><b>4</b><i>＋</i></span></div>
+<div class="sc-D-st" style="padding-bottom:0"><span class="d-dot"></span><span>Circuitos</span></div>
+<div class="sc-D-cs"><div><em>1</em>Monza</div><div><em>2</em>Suzuka</div><div><em>3</em>Spa</div><div><em>4</em>Interlagos</div><div><em>5</em>Mónaco</div><div class="e"><em>6</em>Elegir…</div></div>
+<div class="sc-D-sum d-label">18 jugadores · 4 mesas · 6 carreras</div><div class="sc-D-btn">¡Iniciar campeonato!</div><div class="d-sticker" style="margin-top:10px;font-size:16px">Una vez iniciado no se puede cambiar</div></div></div>
+      </div></div></div>
+    </article>
+  </div>
+</section>

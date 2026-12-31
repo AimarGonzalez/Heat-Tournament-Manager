@@ -1,0 +1,113 @@
+<style>
+.rr-av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font:800 11px var(--f-soft);flex:none;width:26px;height:26px}
+.rr-A-root{background:#F3F5F9;padding:12px;font-family:var(--f-soft);color:var(--ink)}
+.rr-A-tabs{display:flex;gap:6px;overflow:auto;margin-bottom:10px}
+.rr-A-tabs span{flex:none;padding:6px 14px;border-radius:99px;background:#fff;font:800 13px var(--f-soft);color:var(--ink-soft);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.rr-A-tabs span.on{background:var(--orange);color:#fff}
+.rr-A-card{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(30,40,60,.1);margin-bottom:10px;overflow:hidden}
+.rr-A-h{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#EEF1F6;font:800 13px var(--f-soft)}
+.rr-A-h small{font-weight:700;color:var(--ink-soft)}
+.rr-A-r{display:flex;gap:10px;align-items:center;padding:8px 14px;border-top:1px solid #EDF0F5;font-weight:700;font-size:14px}
+.rr-A-r .p{width:22px;font-weight:900;color:var(--ink-soft)}
+.rr-A-r .n{flex:1}
+.rr-A-r .pt{font-weight:900;background:#FFF1E0;color:var(--red);border-radius:8px;padding:1px 8px;font-size:13px}
+.rr-A-r.me{background:#FFF8F0}.rr-A-r.w .p{color:#C99A0B}
+.rr-A-pend{font-size:12px;color:var(--ink-soft);padding:8px 14px;border-top:1px solid #EDF0F5;font-style:italic}
+
+.rr-B-root{padding:14px;font-family:var(--f-body);color:var(--ink);display:flex;flex-direction:column;gap:14px}
+.rr-B-box{border:3px solid var(--slate);background:var(--paper-2);border-radius:6px}
+.rr-B-bar{background:var(--grad-heat);color:#fff;font:900 italic 15px var(--f-display);text-transform:uppercase;padding:6px 12px;display:flex;justify-content:space-between;align-items:baseline}
+.rr-B-bar small{font:600 12px var(--f-label);letter-spacing:.1em}
+.rr-B-t{width:100%;border-collapse:collapse;font:600 15px var(--f-label)}
+.rr-B-t th{font:700 12px var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);text-align:left;padding:5px 10px;border-bottom:2px solid var(--slate)}
+.rr-B-t td{padding:6px 10px;border-bottom:1px dashed #c9c3b2}
+.rr-B-t td:first-child{font:900 italic 18px var(--f-display);color:var(--blue);width:34px}
+.rr-B-t td:last-child,.rr-B-t th:last-child{text-align:right}
+.rr-B-t tr.me td{background:var(--cream)}
+.rr-B-mesa{background:var(--slate);color:var(--cream);font:700 12px var(--f-label);letter-spacing:.12em;text-transform:uppercase;padding:3px 10px}
+.rr-B-stk{font:400 13px var(--f-marker);color:var(--red);padding:6px 10px;display:block}
+
+.rr-C-root{padding:12px;font-family:var(--f-body);color:var(--cream);display:flex;flex-direction:column;gap:12px}
+.rr-C-card{background:var(--night-card);border:1px solid #27405a;border-radius:14px;overflow:hidden}
+.rr-C-hd{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#0d1c27;border-bottom:1px solid #27405a}
+.rr-C-hd b{font:900 italic 16px var(--f-display);text-transform:uppercase}
+.rr-C-hd span{margin-left:auto;font:700 11px var(--f-label);letter-spacing:.12em;color:var(--pale-blue);text-transform:uppercase}
+.rr-C-pod{display:flex;justify-content:center;align-items:flex-end;gap:6px;padding:12px 10px 0}
+.rr-C-pod div{flex:1;text-align:center;border-radius:8px 8px 0 0;padding:6px 2px;font:800 12px var(--f-body)}
+.rr-C-pod div b{display:block;font:400 17px var(--f-sub)}
+.rr-C-pod .a{background:linear-gradient(#E8B923,#a07d10);color:#1a1919;height:78px}.rr-C-pod .b{background:linear-gradient(#A8B0BC,#6c7480);color:#1a1919;height:62px}.rr-C-pod .c{background:linear-gradient(#B8733A,#7a4a22);color:#fff;height:50px}
+.rr-C-rest{padding:6px 12px 8px}
+.rr-C-rest div{display:flex;gap:10px;padding:5px 0;font-size:14px;align-items:center;border-top:1px solid #1d3347}
+.rr-C-rest i{font:400 14px var(--f-sub);color:var(--pale-blue);width:20px;font-style:normal}
+.rr-C-rest em{margin-left:auto;font:400 14px var(--f-sub);color:var(--orange);font-style:normal}
+.rr-C-rest .me{color:var(--orange);font-weight:800}
+.rr-D-root{padding:16px 14px 18px;display:flex;flex-direction:column;gap:18px;font:500 15px/1.35 var(--f-label)}
+.rr-D-bar{font-size:15px}
+.rr-D-chip{position:relative;z-index:1;margin-left:auto;font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.5);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.rr-D-pnl{background:rgba(255,255,255,.6);border:2px solid color-mix(in srgb,var(--d-bar) 45%,transparent);border-radius:.8em;padding:10px 12px;margin-top:8px;position:relative}
+.rr-D-av{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:2px solid #fff;font:800 12px var(--f-soft);color:#fff;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.rr-D-btn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:.6em;border:2px solid var(--d-bar-dk);background:linear-gradient(180deg,var(--d-accent),color-mix(in srgb,var(--d-accent) 70%,#000));color:#fff;font:900 italic 16px var(--f-display);text-transform:uppercase;letter-spacing:.03em;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.rr-D-btn.dis{background:#b9b6a8;border-color:#8c8a7e;color:#f4f0e8;box-shadow:none}
+.rr-D-lbl{font:700 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+.rr-D-r{display:flex;align-items:center;gap:10px;padding:6px 4px;border-top:1px dashed color-mix(in srgb,var(--d-bar) 45%,transparent);font:700 16px var(--f-label)}
+.rr-D-r:first-of-type{border:0}
+.rr-D-r .d-dot{width:1.8em;height:1.8em;margin:0;line-height:1.8em;text-align:center;color:#fff;font:900 italic 14px/1.8em var(--f-display);flex:none}
+.rr-D-r .n{flex:1}
+.rr-D-r .pt{font:900 italic 18px var(--f-display);color:var(--d-accent)}
+.rr-D-r.me{background:var(--d-note);border-radius:.5em;box-shadow:inset 4px 0 0 var(--d-accent)}
+.rr-D-mesa{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px}
+.rr-D-mesa small{font:700 12px var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:var(--d-bar-dk)}
+</style>
+<section class="component" id="c-race-results" data-group="Live championship, results &amp; admin">
+  <h2>Race results</h2>
+  <p class="c-desc">Per-race results: finishing position, player, points, grouped by table. States: validated race, "me" highlighted, race pending validation. <code>live/RaceResults.tsx</code>.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="race-results-A">
+      <div class="p-head"><b>A</b><span>Race switcher pills + one rounded card per table with soft rows.</span></div>
+      <div class="stage"><div class="phone"><div class="rr-A-root tex-paper">
+        <div class="rr-A-tabs"><span>C1</span><span>C2</span><span class="on">C3 Monza</span><span>C4</span></div>
+        <div class="rr-A-card"><div class="rr-A-h">Mesa 1 <small>✔ validada</small></div>
+          <div class="rr-A-r w"><span class="p">1º</span><span class="rr-av" style="background:#E47404">N</span><span class="n">Nuvolari</span><span class="pt">+10</span></div>
+          <div class="rr-A-r"><span class="p">2º</span><span class="rr-av" style="background:#273777">L</span><span class="n">Lauda</span><span class="pt">+8</span></div>
+          <div class="rr-A-r"><span class="p">3º</span><span class="rr-av" style="background:#4DA1A1">C</span><span class="n">Clark</span><span class="pt">+6</span></div></div>
+        <div class="rr-A-card"><div class="rr-A-h">Mesa 2 · tu mesa <small>✔ validada</small></div>
+          <div class="rr-A-r w"><span class="p">1º</span><span class="rr-av" style="background:#881A1F">F</span><span class="n">Fangio</span><span class="pt">+10</span></div>
+          <div class="rr-A-r me"><span class="p">2º</span><span class="rr-av" style="background:#047C44">A</span><span class="n">Ayrton</span><span class="pt">+8</span></div></div>
+        <div class="rr-A-card"><div class="rr-A-h">Mesa 3 <small style="color:#B26A00">⏳ pendiente</small></div><div class="rr-A-pend">Resultados aún sin validar.</div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="race-results-B">
+      <div class="p-head"><b>B</b><span>HEAT scoresheet: heading bar per race, ruled table with italic position numerals.</span></div>
+      <div class="stage"><div class="phone"><div class="rr-B-root tex-paper-warm">
+        <div class="rr-B-box"><div class="rr-B-bar">Carrera 3 · Monza<small>VALIDADA</small></div>
+          <div class="rr-B-mesa">Mesa 2</div>
+          <table class="rr-B-t"><thead><tr><th>Pos</th><th>Piloto</th><th>Pts</th></tr></thead><tbody>
+            <tr><td>1</td><td>Fangio</td><td>10</td></tr><tr class="me"><td>2</td><td>Ayrton ★</td><td>8</td></tr><tr><td>3</td><td>Prost</td><td>6</td></tr><tr><td>4</td><td>Senna</td><td>4</td></tr></tbody></table>
+          <div class="rr-B-mesa">Mesa 1</div>
+          <table class="rr-B-t"><tbody><tr><td>1</td><td>Nuvolari</td><td>10</td></tr><tr><td>2</td><td>Lauda</td><td>8</td></tr><tr><td>3</td><td>Clark</td><td>6</td></tr></tbody></table></div>
+        <div class="rr-B-box"><div class="rr-B-bar" style="background:var(--slate)">Carrera 4 · Suzuka<small>PENDIENTE</small></div><span class="rr-B-stk">Aún sin resultados validados</span></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="race-results-C">
+      <div class="p-head"><b>C</b><span>Dark podium per table (top 3 as blocks) with the rest as a compact list; Toornament-style match card.</span></div>
+      <div class="stage"><div class="phone"><div class="rr-C-root tex-night">
+        <div class="rr-C-card"><div class="rr-C-hd"><b>C3 · Mesa 1</b><span>✔ Validada</span></div>
+          <div class="rr-C-pod"><div class="b">Lauda<b>8</b></div><div class="a">Nuvolari<b>10</b></div><div class="c">Clark<b>6</b></div></div>
+          <div class="rr-C-rest"><div><i>4</i>Prost<em>4</em></div><div><i>5</i>Senna<em>2</em></div></div></div>
+        <div class="rr-C-card"><div class="rr-C-hd"><b>C3 · Mesa 2</b><span>✔ Validada</span></div>
+          <div class="rr-C-rest"><div><i>1</i>Fangio<em>10</em></div><div class="me"><i>2</i>Ayrton · tú<em>8</em></div><div><i>3</i>Hunt<em>6</em></div></div></div>
+        <div class="rr-C-card"><div class="rr-C-hd"><b>C3 · Mesa 3</b><span style="color:var(--gold)">⏳ Pendiente</span></div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="race-results-D">
+      <div class="p-head"><b>D</b><span>Heading bar per race, sub-heading per table, round red position dots, "me" row as cream paper strip; pending table as taped note.</span></div>
+      <div class="stage"><div class="phone"><div class="rr-D-root d-page dt-blue">
+<div><div class="d-bar rr-D-bar"><span class="d-title">Carrera 3 · Monza</span><span class="rr-D-chip">✔ Validada</span></div>
+<div class="rr-D-pnl"><div class="rr-D-mesa" style="margin-top:0"><h4 class="d-h2">Mesa 1</h4><small>✔ validada</small></div><div class="rr-D-r"><span class="d-dot">1</span><span class="rr-D-av" style="background:#E47404">N</span><span class="n">Nuvolari</span><span class="pt">+10</span></div><div class="rr-D-r"><span class="d-dot">2</span><span class="rr-D-av" style="background:#273777">L</span><span class="n">Lauda</span><span class="pt">+8</span></div><div class="rr-D-r"><span class="d-dot">3</span><span class="rr-D-av" style="background:#4DA1A1">C</span><span class="n">Clark</span><span class="pt">+6</span></div>
+<div class="rr-D-mesa"><h4 class="d-h2">Mesa 2 · tu mesa</h4><small>✔ validada</small></div><div class="rr-D-r"><span class="d-dot">1</span><span class="rr-D-av" style="background:#881A1F">F</span><span class="n">Fangio</span><span class="pt">+10</span></div><div class="rr-D-r me"><span class="d-dot">2</span><span class="rr-D-av" style="background:#047C44">A</span><span class="n">Ayrton</span><span class="pt">+8</span></div><div class="rr-D-r"><span class="d-dot">3</span><span class="rr-D-av" style="background:#273777">P</span><span class="n">Prost</span><span class="pt">+6</span></div>
+<div class="rr-D-mesa"><h4 class="d-h2">Mesa 3</h4><small style="color:#8a4a00">⏳ pendiente</small></div><div class="d-note" style="margin-top:12px;padding:6px 10px"><span class="d-body">Resultados aún sin validar.</span></div></div></div>
+<div><div class="d-bar rr-D-bar"><span class="d-title">Carrera 4 · Suzuka</span><span class="rr-D-chip">Pendiente</span></div><div class="rr-D-pnl"><span class="d-sticker">Aún sin resultados validados</span></div></div>
+      </div></div></div>
+    </article>
+  </div>
+</section>

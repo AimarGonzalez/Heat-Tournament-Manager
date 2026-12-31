@@ -1,0 +1,92 @@
+<style>
+.cb-A-ph{background:#08151E;padding:14px;display:flex;flex-direction:column;gap:10px;font-family:var(--f-soft);color:#E8EEF2}
+.cb-A-b{background:var(--night-card);border-radius:var(--r-pill);padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:14px}
+.cb-A-b .ic{width:30px;height:30px;border-radius:50%;background:rgba(77,161,161,.25);display:grid;place-items:center}
+.cb-A-b b{color:var(--teal);font-weight:800}
+.cb-A-b .sp{flex:1}
+.cb-A-b small{color:#a9b7c2}
+.cb-A-b.hot{background:rgba(228,116,4,.22)}
+.cb-A-b.hot b{color:#ffb866}
+.cb-A-b.go{background:rgba(4,124,68,.3)}
+.cb-A-b.go b{color:#7fd6a0}
+
+.cb-B-ph{padding:16px 14px;display:flex;flex-direction:column;gap:16px;color:var(--cream)}
+.cb-B-b{background:var(--slate-dark);border:3px solid var(--slate);border-radius:var(--r-md);padding:10px 12px 12px;box-shadow:4px 4px 0 rgba(44,52,68,.25)}
+.cb-B-t{font:700 13px var(--f-label);letter-spacing:.16em;text-transform:uppercase;color:#FFB800;text-align:center;margin-bottom:8px}
+.cb-B-d{display:flex;justify-content:center;gap:8px}
+.cb-B-d div{background:var(--night);border-radius:8px;min-width:62px;text-align:center;padding:6px 0 4px;border:1px solid rgba(255,234,193,.25)}
+.cb-B-d b{display:block;font:400 30px/1.1 var(--f-sub);color:#fff}
+.cb-B-d span{font:600 11px var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:var(--pale-blue)}
+.cb-B-b.hot .cb-B-d b{color:#FFB800}
+.cb-B-go{background:var(--grad-heat);border-radius:var(--r-md);padding:12px;text-align:center;font:italic 900 24px var(--f-display);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);position:relative;overflow:hidden;border:3px solid #6d0d02}
+.cb-B-go::before{content:"";position:absolute;inset:0;background:var(--tex-track);opacity:.6}
+.cb-B-go span{position:relative}
+
+.cb-C-ph{padding:14px;display:flex;flex-direction:column;gap:12px;font-family:var(--f-soft)}
+.cb-C-b{background:#fff;border-radius:var(--r-md);box-shadow:0 2px 10px rgba(44,52,68,.15);display:grid;grid-template-columns:6px 1fr auto;overflow:hidden}
+.cb-C-edge{background:var(--grad-heat)}
+.cb-C-main{padding:10px 12px}
+.cb-C-lb{font:700 12px var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.cb-C-tt{font:italic 900 22px var(--f-display);color:var(--red);line-height:1.1}
+.cb-C-sub{font-size:13px;color:var(--ink-soft)}
+.cb-C-r{padding:10px 12px;display:flex;align-items:center}
+.cb-C-pill{font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;background:var(--slate);color:var(--cream);border-radius:var(--r-pill);padding:4px 12px}
+.cb-C-b.hot .cb-C-tt{color:var(--orange)}
+.cb-C-b.go .cb-C-edge{background:var(--green)}
+.cb-C-b.go .cb-C-tt{color:var(--green)}
+.cb-C-b.go .cb-C-pill{background:var(--green)}
+.cb-D-ph{padding:18px 14px 22px;display:flex;flex-direction:column;gap:20px;font:15px/1.35 var(--f-body)}
+.cb-D-btn{display:block;width:100%;min-height:46px;border:0;border-radius:.6em;font:900 italic 16px var(--f-display);color:#fff;text-transform:uppercase;background:linear-gradient(180deg,#d93a22,var(--red));box-shadow:0 3px 0 #6d0d02}
+.cb-D-btn.ok{background:linear-gradient(180deg,#0a9a56,var(--green));box-shadow:0 3px 0 #025a31}
+.cb-D-btn.live{background:linear-gradient(180deg,#f08a1c,var(--orange));box-shadow:0 3px 0 #a45200}
+.cb-D-chip{display:inline-block;font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:3px 12px;background:var(--green);color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.cb-D-chip.reg{background:var(--teal-dark)}.cb-D-chip.live{background:var(--orange)}.cb-D-chip.pe{background:var(--orange)}
+.cb-D-b{border-radius:14px;overflow:hidden;border:.35em solid var(--d-frame);background:var(--d-panel);color:var(--cream);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.cb-D-b .d-bar{border-radius:0;font-size:13px;min-height:2.2em}
+.cb-D-d{position:relative;display:flex;justify-content:center;gap:8px;padding:12px 10px 14px}
+.cb-D-d div{position:relative;background:var(--d-panel-dk);border:2px solid rgba(255,255,255,.25);border-radius:10px;min-width:70px;text-align:center;padding:6px 0 4px}
+.cb-D-d b{display:block;font:400 32px/1.1 var(--f-sub);color:#fff}
+.cb-D-d span{font:700 11px var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:var(--d-title2)}
+.cb-D-b.hot .cb-D-d b{color:var(--d-title1)}
+.cb-D-go{position:relative;border-radius:14px;overflow:hidden;border:3px solid var(--d-bar-dk);background:linear-gradient(180deg,#0a9a56,var(--green));text-align:center;padding:14px 10px}
+.cb-D-go .d-title{font-size:26px;display:inline-block}
+.cb-D-go .d-sticker{display:block;color:#fff;margin-top:2px}
+</style>
+<section class="component" id="c-countdown-banner" data-group="Championship, registration & history">
+  <h2>Countdown banner</h2>
+  <p class="c-desc">Time left until the next date starts, shown on the home screen. States: days away, under 24 hours, started/live.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="countdown-banner-A">
+      <div class="p-head"><b>A</b><span>Ludoya pill: slim one-line bar with icon, inline bold time.</span></div>
+      <div class="stage"><div class="phone"><div class="cb-A-ph">
+        <div class="cb-A-b"><span class="ic">⏱</span><span>Empieza en <b>5 días 3 h</b></span><span class="sp"></span><small>Sáb 9 ene</small></div>
+        <div class="cb-A-b hot"><span class="ic">⏱</span><span>Empieza en <b>4 h 12 min</b></span><span class="sp"></span><small>Hoy 16:00</small></div>
+        <div class="cb-A-b go"><span class="ic">🏁</span><span><b>¡En marcha!</b> Fecha 1 en curso</span><span class="sp"></span><small>Ver</small></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="countdown-banner-B">
+      <div class="p-head"><b>B</b><span>Slate rulebook panel with big boxed digits, like a race clock.</span></div>
+      <div class="stage"><div class="phone tex-paper"><div class="cb-B-ph">
+        <div class="cb-B-b"><div class="cb-B-t">Semáforo verde en</div><div class="cb-B-d"><div><b>05</b><span>Días</span></div><div><b>03</b><span>Horas</span></div><div><b>27</b><span>Min</span></div></div></div>
+        <div class="cb-B-b hot"><div class="cb-B-t">Semáforo verde en</div><div class="cb-B-d"><div><b>04</b><span>Horas</span></div><div><b>12</b><span>Min</span></div><div><b>45</b><span>Seg</span></div></div></div>
+        <div class="cb-B-go"><span>¡SEMÁFORO VERDE!</span></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="countdown-banner-C">
+      <div class="p-head"><b>C</b><span>White card with gradient edge: condensed label, italic display time, date pill.</span></div>
+      <div class="stage"><div class="phone tex-paper"><div class="cb-C-ph">
+        <div class="cb-C-b"><div class="cb-C-edge"></div><div class="cb-C-main"><div class="cb-C-lb">Próxima fecha · Monza</div><div class="cb-C-tt">5 días 3 h</div><div class="cb-C-sub">Sáb 9 ene, 16:00</div></div><div class="cb-C-r"><span class="cb-C-pill">Pronto</span></div></div>
+        <div class="cb-C-b hot"><div class="cb-C-edge"></div><div class="cb-C-main"><div class="cb-C-lb">Próxima fecha · Monza</div><div class="cb-C-tt">Hoy en 4 h 12 min</div><div class="cb-C-sub">Hoy, 16:00</div></div><div class="cb-C-r"><span class="cb-C-pill">Hoy</span></div></div>
+        <div class="cb-C-b go"><div class="cb-C-edge"></div><div class="cb-C-main"><div class="cb-C-lb">Fecha 1 · Monza</div><div class="cb-C-tt">¡En marcha!</div><div class="cb-C-sub">Empezó hace 12 min</div></div><div class="cb-C-r"><span class="cb-C-pill">En vivo</span></div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="countdown-banner-D">
+      <div class="p-head"><b>D</b><span>Framed night-blue panel with tyre-track bar, boxed digits and a painted green-light banner.</span></div>
+      <div class="stage"><div class="phone d-page dt-blue"><div class="cb-D-ph">
+        <div class="cb-D-b"><div class="d-bar"><span class="d-title">Semáforo verde en</span></div><div class="cb-D-d"><i class="d-speed"></i><div><b>05</b><span>Días</span></div><div><b>03</b><span>Horas</span></div><div><b>27</b><span>Min</span></div></div></div>
+        <div class="cb-D-b hot"><div class="d-bar"><span class="d-title">Semáforo verde en</span></div><div class="cb-D-d"><i class="d-speed"></i><div><b>04</b><span>Horas</span></div><div><b>12</b><span>Min</span></div><div><b>45</b><span>Seg</span></div></div></div>
+        <div class="cb-D-go"><i class="d-halftone"></i><i class="d-speed"></i><span class="d-title">¡SEMÁFORO VERDE!</span><span class="d-sticker">Fecha 1 en marcha</span></div>
+      </div></div></div>
+    </article>
+  </div>
+</section>

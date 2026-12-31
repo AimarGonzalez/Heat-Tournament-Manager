@@ -1,0 +1,91 @@
+<style>
+.hl-A-ph{background:#08151E;padding:14px;font-family:var(--f-soft);color:#E8EEF2}
+.hl-A-s{font-weight:800;font-size:13px;color:var(--teal);margin:6px 0 8px}
+.hl-A-c{background:var(--night-card);border-radius:var(--r-md);padding:10px;display:grid;grid-template-columns:64px 1fr;gap:12px;margin-bottom:10px}
+.hl-A-cv{border-radius:10px;background:repeating-conic-gradient(#1A1919 0 25%,#F4F0E8 0 50%) 0 0/12px 12px;position:relative;overflow:hidden;min-height:64px}
+.hl-A-cv::after{content:"";position:absolute;inset:auto 0 0;height:14px;background:var(--grad-heat)}
+.hl-A-d{font-weight:700;font-size:12px;color:#7fd6a0}
+.hl-A-t{font-weight:800;font-size:15px;margin:1px 0 4px}
+.hl-A-p{font-size:12px;color:#a9b7c2;display:flex;gap:10px;flex-wrap:wrap}
+
+.hl-B-ph{padding:16px 14px;font-family:var(--f-body);color:var(--ink);display:flex;flex-direction:column;gap:20px}
+.hl-B-box{border:3px solid var(--slate);border-radius:var(--r-md);background:var(--paper-2);padding:28px 10px 4px;position:relative;box-shadow:4px 4px 0 rgba(44,52,68,.25)}
+.hl-B-bar{position:absolute;top:-14px;left:10px;right:10px;border-radius:var(--r-pill);background:var(--grad-heat);padding:5px 16px;font:italic 900 17px var(--f-display);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);overflow:hidden}
+.hl-B-bar::before{content:"";position:absolute;inset:0;background:var(--tex-track);opacity:.6}
+.hl-B-bar span{position:relative}
+.hl-B-i{padding:6px 0 8px;border-bottom:2px dashed rgba(60,68,84,.3)}
+.hl-B-i:last-child{border:0}
+.hl-B-t{font:italic 800 17px var(--f-display);color:var(--blue)}
+.hl-B-d{font:600 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.hl-B-p{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.hl-B-p span{font:700 13px var(--f-label);letter-spacing:.04em;border-radius:5px;padding:1px 8px;color:#2C3444}
+
+.hl-C-ph{padding:14px;font-family:var(--f-soft);display:flex;flex-direction:column;gap:10px}
+.hl-C-s{display:flex;align-items:center;gap:10px;font:italic 900 18px var(--f-display);color:var(--slate-dark);margin-top:4px}
+.hl-C-s::after{content:"";flex:1;height:5px;border-radius:3px;background:var(--grad-heat)}
+.hl-C-c{background:#fff;border-radius:var(--r-md);box-shadow:0 2px 10px rgba(44,52,68,.15);padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.hl-C-t{font-weight:800;font-size:15px;color:var(--slate-dark)}
+.hl-C-d{font-size:12px;color:var(--ink-soft)}
+.hl-C-go{grid-row:1/3;grid-column:2;color:var(--red);font-size:22px}
+.hl-C-pod{grid-column:1;display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
+.hl-C-pod span{font:700 12px var(--f-label);letter-spacing:.04em;border-radius:var(--r-pill);padding:2px 10px;background:var(--paper);color:var(--slate-dark)}
+.hl-C-pod span:first-child{background:#FFF0B8}
+.hl-D-ph{padding:18px 14px 22px;display:flex;flex-direction:column;gap:20px;font:15px/1.35 var(--f-body)}
+.hl-D-btn{display:block;width:100%;min-height:46px;border:0;border-radius:.6em;font:900 italic 16px var(--f-display);color:#fff;text-transform:uppercase;background:linear-gradient(180deg,#d93a22,var(--red));box-shadow:0 3px 0 #6d0d02}
+.hl-D-btn.ok{background:linear-gradient(180deg,#0a9a56,var(--green));box-shadow:0 3px 0 #025a31}
+.hl-D-btn.live{background:linear-gradient(180deg,#f08a1c,var(--orange));box-shadow:0 3px 0 #a45200}
+.hl-D-chip{display:inline-block;font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:3px 12px;background:var(--green);color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.hl-D-chip.reg{background:var(--teal-dark)}.hl-D-chip.live{background:var(--orange)}.hl-D-chip.pe{background:var(--orange)}
+.hl-D-box{border-radius:14px;overflow:hidden;border:3px solid var(--d-frame);background:var(--d-note);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.hl-D-box .d-bar{border-radius:0;font-size:16px}
+.hl-D-i{position:relative;padding:10px 40px 10px 14px;min-height:64px;border-bottom:2px dashed rgba(60,68,84,.35)}
+.hl-D-i:last-child{border-bottom:0}
+.hl-D-t{font:900 italic 18px var(--f-display);color:var(--d-frame)}
+.hl-D-d{font:500 12px var(--f-label);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+.hl-D-p{display:flex;gap:5px;flex-wrap:wrap}
+.hl-D-p span{font:700 12px var(--f-label);border-radius:99px;padding:3px 10px;color:#1A1919;border:1.5px solid rgba(0,0,0,.35)}
+.hl-D-go{position:absolute;right:10px;top:50%;margin-top:-17px;width:34px;height:34px;border-radius:50%;background:var(--d-accent);color:#fff;display:grid;place-items:center;font:900 20px var(--f-display)}
+</style>
+<section class="component" id="c-history-list" data-group="Championship, registration & history">
+  <h2>History list</h2>
+  <p class="c-desc">Past championships grouped by season, each with date and podium summary, linking to the detail page.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="history-list-A">
+      <div class="p-head"><b>A</b><span>Ludoya Explore list: event cards with thumbnail, date line and podium chips; season as section label.</span></div>
+      <div class="stage"><div class="phone"><div class="hl-A-ph">
+        <div class="hl-A-s">TEMPORADA 3 · 2027</div>
+        <div class="hl-A-c"><div class="hl-A-cv"></div><div><div class="hl-A-d">Sáb 30 ene 2027</div><div class="hl-A-t">Campeonato Monza</div><div class="hl-A-p"><span>🥇 Nuvolari</span><span>🥈 Ayrton</span><span>🥉 Lauda</span></div></div></div>
+        <div class="hl-A-c"><div class="hl-A-cv"></div><div><div class="hl-A-d">Sáb 12 dic 2026</div><div class="hl-A-t">Gran Premio Suzuka</div><div class="hl-A-p"><span>🥇 Ayrton</span><span>🥈 Fangio</span><span>🥉 Senna</span></div></div></div>
+        <div class="hl-A-s">TEMPORADA 2 · 2026</div>
+        <div class="hl-A-c"><div class="hl-A-cv"></div><div><div class="hl-A-d">Sáb 14 nov 2026</div><div class="hl-A-t">Copa Interlagos</div><div class="hl-A-p"><span>🥇 Lauda</span><span>🥈 Hunt</span><span>🥉 Prost</span></div></div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="history-list-B">
+      <div class="p-head"><b>B</b><span>Each season is a framed box with heading bar; entries separated by dashed rules, colour-coded medals.</span></div>
+      <div class="stage"><div class="phone tex-paper"><div class="hl-B-ph">
+        <div class="hl-B-box"><div class="hl-B-bar"><span>Temporada 3</span></div>
+          <div class="hl-B-i"><div class="hl-B-t">Campeonato Monza</div><div class="hl-B-d">30 ene 2027 · 24 pilotos</div><div class="hl-B-p"><span style="background:var(--gold)">1º Nuvolari</span><span style="background:var(--silver)">2º Ayrton</span><span style="background:var(--bronze)">3º Lauda</span></div></div>
+          <div class="hl-B-i"><div class="hl-B-t">Gran Premio Suzuka</div><div class="hl-B-d">12 dic 2026 · 20 pilotos</div><div class="hl-B-p"><span style="background:var(--gold)">1º Ayrton</span><span style="background:var(--silver)">2º Fangio</span><span style="background:var(--bronze)">3º Senna</span></div></div></div>
+        <div class="hl-B-box"><div class="hl-B-bar"><span>Temporada 2</span></div>
+          <div class="hl-B-i"><div class="hl-B-t">Copa Interlagos</div><div class="hl-B-d">14 nov 2026 · 18 pilotos</div><div class="hl-B-p"><span style="background:var(--gold)">1º Lauda</span><span style="background:var(--silver)">2º Hunt</span><span style="background:var(--bronze)">3º Prost</span></div></div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="history-list-C">
+      <div class="p-head"><b>C</b><span>Italic season divider with gradient rule, white cards, winner chip highlighted and chevron.</span></div>
+      <div class="stage"><div class="phone tex-paper"><div class="hl-C-ph">
+        <div class="hl-C-s">Temporada 3</div>
+        <div class="hl-C-c"><span class="hl-C-t">Campeonato Monza</span><span class="hl-C-go">›</span><span class="hl-C-d">30 ene 2027 · 24 pilotos</span><div class="hl-C-pod"><span>🥇 Nuvolari</span><span>🥈 Ayrton</span><span>🥉 Lauda</span></div></div>
+        <div class="hl-C-c"><span class="hl-C-t">Gran Premio Suzuka</span><span class="hl-C-go">›</span><span class="hl-C-d">12 dic 2026 · 20 pilotos</span><div class="hl-C-pod"><span>🥇 Ayrton</span><span>🥈 Fangio</span><span>🥉 Senna</span></div></div>
+        <div class="hl-C-s">Temporada 2</div>
+        <div class="hl-C-c"><span class="hl-C-t">Copa Interlagos</span><span class="hl-C-go">›</span><span class="hl-C-d">14 nov 2026 · 18 pilotos</span><div class="hl-C-pod"><span>🥇 Lauda</span><span>🥈 Hunt</span><span>🥉 Prost</span></div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="history-list-D">
+      <div class="p-head"><b>D</b><span>Each season is a tyre-track-barred sheet of the archive; entries on cream paper with medal tags and red chevron.</span></div>
+      <div class="stage"><div class="phone d-page dt-steel"><div class="hl-D-ph">
+        <div class="hl-D-box"><div class="d-bar"><span class="d-title">Temporada 3 · 2027</span></div><div class="hl-D-i"><div class="hl-D-t">Campeonato Monza</div><div class="hl-D-d">30 ene 2027 · 24 pilotos</div><div class="hl-D-p"><span style="background:var(--gold)">1º Nuvolari</span><span style="background:var(--silver)">2º Ayrton</span><span style="background:var(--bronze)">3º Lauda</span></div><span class="hl-D-go">›</span></div><div class="hl-D-i"><div class="hl-D-t">Gran Premio Suzuka</div><div class="hl-D-d">12 dic 2026 · 20 pilotos</div><div class="hl-D-p"><span style="background:var(--gold)">1º Ayrton</span><span style="background:var(--silver)">2º Fangio</span><span style="background:var(--bronze)">3º Senna</span></div><span class="hl-D-go">›</span></div></div>
+        <div class="hl-D-box"><div class="d-bar"><span class="d-title">Temporada 2 · 2026</span></div><div class="hl-D-i"><div class="hl-D-t">Copa Interlagos</div><div class="hl-D-d">14 nov 2026 · 18 pilotos</div><div class="hl-D-p"><span style="background:var(--gold)">1º Lauda</span><span style="background:var(--silver)">2º Hunt</span><span style="background:var(--bronze)">3º Prost</span></div><span class="hl-D-go">›</span></div></div>
+      </div></div></div>
+    </article>
+  </div>
+</section>

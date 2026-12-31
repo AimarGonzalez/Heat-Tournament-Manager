@@ -1,0 +1,76 @@
+<style>
+.dp-ph{min-height:420px;display:flex;flex-direction:column;position:relative}
+.dp-main{flex:1;padding:14px;font-size:13px;opacity:.7;display:flex;flex-direction:column;gap:8px}
+.dp-row{height:50px;border-radius:10px;background:rgba(120,130,150,.2)}
+.dp-A{background:#F3F5F8;font-family:var(--f-soft)}
+.dp-A-p{background:#232a36;color:#e8ecf1;border-radius:var(--r-lg) var(--r-lg) 0 0;padding:6px 14px 14px;border-top:3px solid #ffc107}
+.dp-A-h{width:44px;height:5px;border-radius:3px;background:#5a6474;margin:4px auto 10px}
+.dp-A-p h5{margin:0 0 8px;font:800 14px var(--f-soft);display:flex;justify-content:space-between}
+.dp-A-p h5 span{font:700 11px var(--f-label);letter-spacing:.1em;background:#ffc107;color:#222;border-radius:4px;padding:1px 6px;text-transform:uppercase}
+.dp-A-opt{padding:9px 12px;border-radius:10px;font-size:14px;display:flex;gap:10px;align-items:center}
+.dp-A-opt::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid #7c8798}
+.dp-A-opt.on{background:#33405a}.dp-A-opt.on::before{background:var(--orange);border-color:var(--orange)}
+.dp-B{font-family:var(--f-body)}
+.dp-B-p{background:var(--slate-dark);color:var(--cream);border-top:4px solid var(--gold);padding:0 0 12px}
+.dp-B-p h5{margin:0;background-image:var(--tex-track),var(--grad-heat);color:#fff;font:900 italic 13px var(--f-display);text-transform:uppercase;padding:6px 14px;display:flex;justify-content:space-between}
+.dp-B-p table{width:100%;border-collapse:collapse;font:600 13px var(--f-label);letter-spacing:.06em;text-transform:uppercase}
+.dp-B-p td{padding:7px 14px;border-bottom:1px solid rgba(255,234,193,.15)}
+.dp-B-p tr.on td{background:rgba(228,116,4,.25);color:#fff}
+.dp-B-tag{display:inline-block;margin:10px 14px 0;font:400 13px var(--f-marker);background:var(--cream);color:var(--red);padding:2px 8px;transform:rotate(-2deg)}
+.dp-C{background:var(--night);color:#fff;font-family:var(--f-soft)}
+.dp-C-fab{align-self:flex-end;margin:0 12px 8px;background:#ffc107;color:#222;border-radius:var(--r-pill);font:800 12px var(--f-label);letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.dp-C-p{background:var(--night-card);border-top:2px solid #ffc107;padding:12px 14px 14px;font:12px ui-monospace,Menlo,monospace}
+.dp-C-p .t{font:800 italic 13px var(--f-display);text-transform:uppercase;color:#ffc107;margin-bottom:8px}
+.dp-C-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dp-C-chips span{border:1px solid #34505f;border-radius:var(--r-pill);padding:4px 10px}
+.dp-C-chips .on{background-image:var(--grad-heat);border-color:transparent;font-weight:700}
+.dp-C-kv{margin-top:10px;color:#9fb0c0}
+.dp-D{font-family:var(--f-label)}
+.dp-D .dp-row{background:rgba(0,0,0,.1)}
+.dp-D-p{background:var(--d-panel-dk);color:var(--cream);border-top:4px solid var(--d-title1);padding:0 0 12px}
+.dp-D-p .d-bar{font-size:13px;border-radius:0}
+.dp-D-p .d-bar em{position:relative;z-index:1;margin-left:auto;font:700 11px var(--f-label);letter-spacing:.1em;background:#ffc107;color:#222;border-radius:4px;padding:1px 6px;text-transform:uppercase;font-style:normal}
+.dp-D-opt{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 14px;font:600 14px var(--f-label);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.15)}
+.dp-D-opt.on{background:rgba(255,255,255,.14);color:var(--d-title2)}
+.dp-D-tag{display:inline-block;margin:10px 14px 0}
+</style>
+<section class="component" id="c-dev-panel" data-group="Identity, profile &amp; feedback">
+  <h2>Dev panel (mock mode)</h2>
+  <p class="c-desc">Developer-only bottom panel: debug toggle and scenario picker (Real data / escenarios). Utilitarian, but with HEAT cues and a yellow "debug" marker. Shown expanded.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="dev-panel-A">
+      <div class="p-head"><b>A</b><span>Dark bottom sheet with drag handle and radio list.</span></div>
+      <div class="stage"><div class="phone dp-ph dp-A">
+        <div class="dp-main"><b>Inicio</b><div class="dp-row"></div><div class="dp-row"></div></div>
+        <div class="dp-A-p"><div class="dp-A-h"></div><h5>Herramientas de desarrollo <span>Debug</span></h5>
+          <div class="dp-A-opt">Datos reales</div><div class="dp-A-opt on">Campeonato en curso</div><div class="dp-A-opt">Sin campeonatos</div><div class="dp-A-opt">Inscripciones abiertas</div></div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="dev-panel-B">
+      <div class="p-head"><b>B</b><span>Slate framed box with heading bar and a table of scenarios.</span></div>
+      <div class="stage"><div class="phone dp-ph dp-B tex-paper">
+        <div class="dp-main"><b>Inicio</b><div class="dp-row"></div><div class="dp-row"></div></div>
+        <div class="dp-B-p"><h5>Escenarios <span>Mock</span></h5>
+          <table><tr><td>Datos reales</td><td>&#9675;</td></tr><tr class="on"><td>Campeonato en curso</td><td>&#9679;</td></tr><tr><td>Sin campeonatos</td><td>&#9675;</td></tr><tr><td>Inscripciones abiertas</td><td>&#9675;</td></tr></table>
+          <span class="dp-B-tag">¡solo dev!</span></div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="dev-panel-C">
+      <div class="p-head"><b>C</b><span>Floating DEV pill + monospace console panel with chip scenario picker.</span></div>
+      <div class="stage"><div class="phone dp-ph dp-C">
+        <div class="dp-main"><b>Inicio</b><div class="dp-row"></div><div class="dp-row"></div></div>
+        <span class="dp-C-fab">&#9881; Dev</span>
+        <div class="dp-C-p"><div class="t">Dev tools</div><div class="dp-C-chips"><span>real</span><span class="on">en-curso</span><span>vacío</span><span>abiertas</span></div><div class="dp-C-kv">mode=mock · user=Nuvolari · admin=true</div></div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="dev-panel-D">
+      <div class="p-head"><b>D</b><span>Torn-edge dark panel with a manual heading bar and a yellow DEBUG tag; scenario rows with big tap targets.</span></div>
+      <div class="stage"><div class="phone d-page dt-blue dp-ph dp-D">
+        <div class="dp-main"><b>Inicio</b><div class="dp-row"></div><div class="dp-row"></div></div>
+        <div class="dp-D-p d-torn"><div class="d-bar" style="margin-top:8px"><span class="d-title">Escenarios</span><em>Mock</em></div>
+          <div class="dp-D-opt"><span>Datos reales</span><span>&#9675;</span></div><div class="dp-D-opt on"><span>Campeonato en curso</span><span>&#9679;</span></div><div class="dp-D-opt"><span>Sin campeonatos</span><span>&#9675;</span></div><div class="dp-D-opt"><span>Inscripciones abiertas</span><span>&#9675;</span></div>
+          <span class="d-sticker dp-D-tag" style="background:var(--cream);padding:2px 8px">¡solo dev!</span></div>
+      </div></div>
+    </article>
+  </div>
+</section>

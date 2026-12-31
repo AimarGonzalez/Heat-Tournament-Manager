@@ -1,0 +1,75 @@
+<style>
+.sc-bg{padding:14px;display:flex;flex-direction:column;gap:10px}
+.sc-r{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sc-lab{font:700 10px var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:#6b7280;margin-top:4px}
+/* A: tinted pills */
+.sc-A{font:700 12px var(--f-soft);border-radius:var(--r-pill);padding:3px 10px;display:inline-flex;align-items:center;gap:5px}
+.sc-A.pe{background:#fff1d6;color:#9a5b00}.sc-A.pa{background:#dff3e8;color:#046a3a}.sc-A.co{background:#e1e7fa;color:var(--blue)}
+.sc-A.li{background:#fde3e0;color:var(--red)}.sc-A.fi{background:#e6e9ef;color:#586073}.sc-A.ad{background:var(--slate);color:#fff}.sc-A.me{background:var(--blue);color:#fff}
+.sc-A.li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+.sc-A.tag{background:#fff;border:1px solid #d9dfe8;color:var(--ink-soft);font-weight:600}
+/* B: stamp / label tags */
+.sc-B{font:800 11px var(--f-label);letter-spacing:.16em;text-transform:uppercase;padding:2px 8px;border:2px solid;border-radius:4px;display:inline-block;transform:rotate(-1.5deg)}
+.sc-B.pe{color:#9a5b00;border-color:#9a5b00;background:var(--cream)}.sc-B.pa{color:var(--green);border-color:var(--green);background:#e8f5ed}
+.sc-B.co{color:var(--blue);border-color:var(--blue);background:var(--pale-blue)}
+.sc-B.li{color:#fff;background:var(--red);border-color:var(--slate-dark);font-style:italic}
+.sc-B.fi{color:#6a6f7b;border-color:#6a6f7b;background:transparent}
+.sc-B.ad{color:var(--cream);background:var(--slate-dark);border-color:var(--slate-dark)}
+.sc-B.me{color:var(--slate-dark);background:var(--orange);border-color:var(--slate-dark)}
+.sc-B.tag{transform:none;background:var(--paper-2);color:var(--slate);border-color:var(--slate);border-radius:10px;letter-spacing:.1em}
+/* C: dot + label, compact; live is solid */
+.sc-C{font:700 11px var(--f-label);letter-spacing:.1em;text-transform:uppercase;border-radius:6px;padding:3px 8px 3px 7px;background:#fff;box-shadow:inset 0 0 0 1px #d0d7e2;color:var(--slate-dark);display:inline-flex;align-items:center;gap:6px}
+.sc-C::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,#999)}
+.sc-C.pe{--c:var(--gold)}.sc-C.pa{--c:var(--green)}.sc-C.co{--c:var(--blue-bright)}.sc-C.fi{--c:var(--silver)}
+.sc-C.li{background:var(--grad-heat);color:#fff;box-shadow:none;font-style:italic;font-weight:900}.sc-C.li::before{background:#fff}
+.sc-C.ad{background:var(--slate-dark);color:var(--cream);box-shadow:none}.sc-C.ad::before{display:none}
+.sc-C.me{background:var(--cream);box-shadow:inset 0 0 0 2px var(--orange)}.sc-C.me::before{display:none}
+.sc-C.tag{border-radius:var(--r-pill);font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:600;font-size:12px}.sc-C.tag::before{display:none}
+/* D */
+.sc-D{position:relative;display:inline-flex;align-items:center;min-height:30px;padding:2px 10px 2px 17px;font:800 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;background:var(--d-note);color:var(--ink);border:2px solid var(--d-frame);border-radius:.5em;overflow:hidden}
+.sc-D::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--c,#999)}
+.sc-D.pe{--c:var(--gold)}.sc-D.pa{--c:var(--green)}.sc-D.co{--c:var(--blue-bright)}.sc-D.fi{--c:var(--silver);color:#5b6270}
+.sc-D.li{background:linear-gradient(180deg,var(--d-bar),var(--d-bar-dk));color:var(--d-title1);border-color:var(--d-bar-dk);font:900 italic 12px var(--f-display);--c:var(--d-title1)}
+.sc-D.ad{background:var(--d-panel-dk);color:var(--cream);border-color:var(--d-panel-dk);--c:var(--d-accent)}
+.sc-D.me{background:var(--d-accent);color:#fff;border-color:var(--d-frame);--c:var(--d-title1)}
+.sc-D.tag{background:#fff;border:2px dotted var(--d-frame);border-radius:var(--r-pill);padding-left:10px;font:600 13px var(--f-body);letter-spacing:0;text-transform:none}
+.sc-D.tag::before{position:static;width:.6em;height:.6em;border-radius:50%;background:var(--d-accent);margin-right:.5em}
+</style>
+<section class="component" id="c-status-badges-chips" data-group="App shell &amp; foundations">
+  <h2>Status badges and chips</h2>
+  <p class="c-desc">Status: pendiente, pagado, confirmado, en vivo, finalizado. Roles: admin, yo. Plus facet tags (Monza, 8 pilotos, Presencial).</p>
+  <div class="proposals">
+    <article class="proposal" data-id="status-badges-chips-A">
+      <div class="p-head"><b>A</b><span>Ludoya-led: soft tinted pills, live has a red dot, tags white outlined.</span></div>
+      <div class="stage"><div class="phone" style="background:#F1F4F9"><div class="sc-bg">
+        <div class="sc-lab">Estado</div><div class="sc-r"><span class="sc-A pe">Pendiente</span><span class="sc-A pa">Pagado</span><span class="sc-A co">Confirmado</span><span class="sc-A li">En vivo</span><span class="sc-A fi">Finalizado</span></div>
+        <div class="sc-lab">Rol</div><div class="sc-r"><span class="sc-A ad">Admin</span><span class="sc-A me">Yo</span></div>
+        <div class="sc-lab">Etiquetas</div><div class="sc-r"><span class="sc-A tag">Monza</span><span class="sc-A tag">8 pilotos</span><span class="sc-A tag">Presencial</span><span class="sc-A tag">Sáb 12 jun</span></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="status-badges-chips-B">
+      <div class="p-head"><b>B</b><span>HEAT-led: rubber-stamp style, slightly rotated outlined caps labels; live is a red italic block.</span></div>
+      <div class="stage"><div class="phone tex-paper-warm"><div class="sc-bg">
+        <div class="sc-lab">Estado</div><div class="sc-r"><span class="sc-B pe">Pendiente</span><span class="sc-B pa">Pagado</span><span class="sc-B co">Confirmado</span><span class="sc-B li">En vivo</span><span class="sc-B fi">Finalizado</span></div>
+        <div class="sc-lab">Rol</div><div class="sc-r"><span class="sc-B ad">Admin</span><span class="sc-B me">Yo</span></div>
+        <div class="sc-lab">Etiquetas</div><div class="sc-r"><span class="sc-B tag">Monza</span><span class="sc-B tag">8 pilotos</span><span class="sc-B tag">Presencial</span><span class="sc-B tag">Sáb 12 jun</span></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="status-badges-chips-C">
+      <div class="p-head"><b>C</b><span>Hybrid: compact condensed labels with a colored status dot; only "En vivo", Admin and Yo are filled; tags are rounded body-font chips.</span></div>
+      <div class="stage"><div class="phone tex-paper"><div class="sc-bg">
+        <div class="sc-lab">Estado</div><div class="sc-r"><span class="sc-C pe">Pendiente</span><span class="sc-C pa">Pagado</span><span class="sc-C co">Confirmado</span><span class="sc-C li">En vivo</span><span class="sc-C fi">Finalizado</span></div>
+        <div class="sc-lab">Rol</div><div class="sc-r"><span class="sc-C ad">Admin</span><span class="sc-C me">Yo</span></div>
+        <div class="sc-lab">Etiquetas</div><div class="sc-r"><span class="sc-C tag">Monza</span><span class="sc-C tag">8 pilotos</span><span class="sc-C tag">Presencial</span><span class="sc-C tag">Sáb 12 jun</span></div>
+      </div></div></div>
+    </article>
+    <article class="proposal dt-steel" data-id="status-badges-chips-D">
+      <div class="p-head"><b>D</b><span>Rulebook-illustration: chips with a coloured tab like the heading bars; live is a gold-on-red bar, tags have red step bullets.</span></div>
+      <div class="stage"><div class="phone d-page"><div class="sc-bg">
+        <div class="sc-lab">Estado</div><div class="sc-r"><span class="sc-D pe">Pendiente</span><span class="sc-D pa">Pagado</span><span class="sc-D co">Confirmado</span><span class="sc-D li">En vivo</span><span class="sc-D fi">Finalizado</span></div>
+        <div class="sc-lab">Rol</div><div class="sc-r"><span class="sc-D ad">Admin</span><span class="sc-D me">Yo</span></div>
+        <div class="sc-lab">Etiquetas</div><div class="sc-r"><span class="sc-D tag">Monza</span><span class="sc-D tag">8 pilotos</span><span class="sc-D tag">Presencial</span><span class="sc-D tag">Sáb 12 jun</span></div>
+      </div></div></div>
+    </article>
+  </div>
+</section>

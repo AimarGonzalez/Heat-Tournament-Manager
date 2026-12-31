@@ -1,0 +1,89 @@
+<style>
+.sd-scr{position:relative;height:430px;overflow:hidden;background:#dfe4ec;font-family:var(--f-body)}
+.sd-back{position:absolute;inset:0;padding:12px;font-size:11px;color:#8a93a3}
+.sd-back i{display:block;height:54px;border-radius:10px;background:rgba(255,255,255,.7);margin-bottom:8px}
+.sd-shade{position:absolute;inset:0;background:rgba(8,21,30,.5)}
+.sd-dr{position:absolute;top:0;bottom:0;left:0;width:76%;display:flex;flex-direction:column}
+.sd-x{margin-left:auto;font-size:20px;line-height:1;opacity:.8}
+/* A */
+.sd-A{background:#fff;font-family:var(--f-soft);border-radius:0 20px 20px 0;padding:16px 12px;box-shadow:4px 0 20px rgba(0,0,0,.25)}
+.sd-A-me{display:flex;gap:10px;align-items:center;padding-bottom:12px;border-bottom:1px solid #e8ecf2;margin-bottom:8px}
+.sd-A-av{width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+.sd-A-me b{display:block;font-size:14px}.sd-A-me small{color:var(--ink-soft);font-size:11px}
+.sd-A a{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;font-weight:700;font-size:14px;color:#2b3140}
+.sd-A a i{width:8px;height:8px;border-radius:3px;background:#c4cbd7}
+.sd-A a.on{background:rgba(172,20,4,.1);color:var(--red)}.sd-A a.on i{background:var(--red)}
+.sd-A .out{margin-top:auto;color:var(--ink-soft);font-weight:700;font-size:13px;border-top:1px solid #e8ecf2;border-radius:0;padding-top:12px}
+/* B */
+.sd-B{background:var(--slate-dark);color:var(--cream);border-right:4px solid var(--orange);padding:0}
+.sd-B-h{background:var(--grad-heat);position:relative;padding:14px 12px;font:900 italic 16px var(--f-display);text-transform:uppercase;color:#fff}
+.sd-B-h::before{content:"";position:absolute;inset:0;background:var(--tex-track);opacity:.55}
+.sd-B-h span{position:relative}
+.sd-B ul{list-style:none;margin:0;padding:10px}
+.sd-B li{padding:9px 10px;margin-bottom:6px;border:2px solid rgba(255,234,193,.25);border-radius:8px;font:700 13px var(--f-label);letter-spacing:.14em;text-transform:uppercase}
+.sd-B li.on{background:var(--cream);color:var(--slate-dark);border-color:var(--cream);font-style:italic}
+.sd-B .out{margin:auto 10px 12px;text-align:center;border:2px solid var(--orange);border-radius:8px;padding:7px;font:700 12px var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.sd-B-note{margin:0 10px 8px;font:13px var(--f-marker);color:var(--orange);transform:rotate(-2deg)}
+/* C */
+.sd-C{background:var(--paper);background-image:var(--tex-paper);background-size:200px 200px;border-radius:0 18px 18px 0;box-shadow:4px 0 20px rgba(0,0,0,.3);overflow:hidden}
+.sd-C-h{background:var(--slate-dark);color:#fff;padding:14px 12px;display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--orange)}
+.sd-C-h .av{width:38px;height:38px;border-radius:50%;background:var(--cream);color:var(--slate-dark);display:grid;place-items:center;font:900 15px var(--f-display)}
+.sd-C-h b{font:900 italic 14px var(--f-display);display:block}.sd-C-h small{font:700 10px var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.sd-C-g{font:700 10px var(--f-label);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);padding:12px 14px 4px}
+.sd-C a{display:flex;align-items:center;gap:10px;margin:2px 8px;padding:9px 10px;border-radius:10px;font:600 14px var(--f-body);color:var(--ink)}
+.sd-C a i{width:4px;height:18px;border-radius:2px;background:transparent}
+.sd-C a.on{background:var(--slate);color:var(--cream)}.sd-C a.on i{background:var(--orange)}
+.sd-C a em{margin-left:auto;font:700 9px var(--f-label);letter-spacing:.1em;background:var(--red);color:#fff;border-radius:4px;padding:1px 5px;font-style:normal}
+.sd-C .out{margin:auto 12px 12px;text-align:center;background:#fff;border:2px solid var(--slate);color:var(--slate);font-weight:700}
+/* D */
+.sd-D-scr{height:560px}
+.sd-D{background:var(--d-panel-dk);color:var(--cream);border-right:4px solid var(--d-frame);border-radius:0 18px 18px 0;overflow:hidden;box-shadow:4px 0 20px rgba(0,0,0,.35);padding:10px;gap:2px;position:absolute}
+.sd-D-top{font-size:13px;margin-bottom:8px}
+.sd-D-top .d-bar{padding-right:.8em}
+.sd-D-me{display:flex;align-items:center;gap:10px;padding:4px 2px 8px}
+.sd-D-av{width:42px;height:42px;border-radius:50%;background:var(--cream);color:var(--d-panel-dk);border:3px solid var(--d-accent);display:grid;place-items:center;font:900 italic 15px var(--f-display);flex:none}
+.sd-D-me b{display:block;font:700 15px var(--f-label);letter-spacing:.06em;text-transform:uppercase}
+.sd-D-me .d-sticker{color:var(--d-title1);font-size:14px}
+.sd-D-g{font-size:10px;margin:6px 0 2px}.sd-D-g .d-bar{min-height:2em;padding-right:.8em}
+.sd-D a{display:flex;align-items:center;min-height:42px;padding:0 10px;border-radius:.5em;font:600 14px var(--f-body);color:var(--cream)}
+.sd-D a.on{background:linear-gradient(180deg,var(--d-bar),var(--d-bar-dk));color:var(--d-title1);font-weight:800;border-left:4px solid var(--d-accent)}
+.sd-D a em{margin-left:auto;background:var(--d-accent);color:#fff;border-radius:.3em;padding:1px 6px;font:800 9px var(--f-label);letter-spacing:.1em;font-style:normal}
+.sd-D .out{margin-top:auto;justify-content:center;border:2px dashed rgba(255,234,193,.5);font:800 13px var(--f-label);letter-spacing:.14em;text-transform:uppercase}
+</style>
+<section class="component" id="c-side-drawer" data-group="App shell &amp; foundations">
+  <h2>Side drawer</h2>
+  <p class="c-desc">Menu opened from the top bar (hamburger / avatar), over a dimmed page. Shows user, sections with active state, admin section and logout.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="side-drawer-A">
+      <div class="p-head"><b>A</b><span>Ludoya-led: white rounded sheet, profile header, soft pill rows, logout at the bottom.</span></div>
+      <div class="stage"><div class="phone"><div class="sd-scr"><div class="sd-back"><i></i><i></i><i></i></div><div class="sd-shade"></div>
+        <div class="sd-dr sd-A"><div class="sd-A-me"><div class="sd-A-av">N</div><div><b>Nuvolari</b><small>Jugador</small></div><span class="sd-x">×</span></div>
+          <a class="on"><i></i>Inicio</a><a><i></i>Campeonato en vivo</a><a><i></i>Historial</a><a><i></i>Trofeos</a><a><i></i>Perfil</a><a><i></i>Mesas</a><a><i></i>Admin</a>
+          <a class="out">Cerrar sesión</a></div></div></div></div>
+    </article>
+    <article class="proposal" data-id="side-drawer-B">
+      <div class="p-head"><b>B</b><span>HEAT-led: dark slate panel, red-orange track header, caps items as outlined boxes, handwritten sticker note.</span></div>
+      <div class="stage"><div class="phone"><div class="sd-scr"><div class="sd-back"><i></i><i></i><i></i></div><div class="sd-shade"></div>
+        <div class="sd-dr sd-B"><div class="sd-B-h"><span>HEAT Manager</span></div>
+          <ul><li class="on">Inicio</li><li>En vivo</li><li>Historial</li><li>Trofeos</li><li>Perfil</li><li>Admin</li></ul>
+          <div class="sd-B-note">¡Carrera en vivo!</div><div class="out">Cerrar sesión</div></div></div></div></div>
+    </article>
+    <article class="proposal" data-id="side-drawer-C">
+      <div class="p-head"><b>C</b><span>Hybrid: paper panel, slate profile header with orange rule, grouped sections (Jugador / Admin), active row slate with orange tick.</span></div>
+      <div class="stage"><div class="phone"><div class="sd-scr"><div class="sd-back"><i></i><i></i><i></i></div><div class="sd-shade"></div>
+        <div class="sd-dr sd-C"><div class="sd-C-h"><div class="av">N</div><div><b>Nuvolari</b><small>Jugador</small></div></div>
+          <div class="sd-C-g">Campeonato</div><a class="on"><i></i>Inicio</a><a><i></i>En vivo<em>LIVE</em></a><a><i></i>Historial</a><a><i></i>Trofeos</a><a><i></i>Perfil</a>
+          <div class="sd-C-g">Administración</div><a><i></i>Mesas</a><a><i></i>Admin</a>
+          <a class="out">Cerrar sesión</a></div></div></div></div>
+    </article>
+    <article class="proposal dt-steel" data-id="side-drawer-D">
+      <div class="p-head"><b>D</b><span>Rulebook-illustration: night-scene panel, heading bars for every group, red step bullets, active row as gold-on-red bar.</span></div>
+      <div class="stage"><div class="phone"><div class="sd-scr sd-D-scr"><div class="sd-back"><i></i><i></i><i></i></div><div class="sd-shade"></div>
+        <div class="sd-dr sd-D"><div class="sd-D-top"><div class="d-bar"><span class="d-title">HEAT Manager</span></div></div>
+          <div class="sd-D-me"><div class="sd-D-av">N</div><div><b>Nuvolari</b><span class="d-sticker">Jugador</span></div><span class="sd-x">×</span></div>
+          <div class="sd-D-g"><div class="d-bar"><span class="d-title">Campeonato</span></div></div><a class="on"><span class="d-dot"></span>Inicio</a><a class=""><span class="d-dot"></span>En vivo<em>LIVE</em></a><a class=""><span class="d-dot"></span>Historial</a><a class=""><span class="d-dot"></span>Trofeos</a><a class=""><span class="d-dot"></span>Perfil</a>
+          <div class="sd-D-g"><div class="d-bar"><span class="d-title">Administración</span></div></div><a class=""><span class="d-dot"></span>Mesas</a><a class=""><span class="d-dot"></span>Admin</a>
+          <a class="out">Cerrar sesión</a></div></div></div></div>
+    </article>
+  </div>
+</section>

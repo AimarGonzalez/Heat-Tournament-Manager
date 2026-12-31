@@ -1,0 +1,111 @@
+<style>
+.nr-A-root{background:#F3F5F9;padding:14px;font-family:var(--f-soft);color:var(--ink);display:flex;flex-direction:column;gap:12px}
+.nr-A-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(30,40,60,.1)}
+.nr-A-cover{height:92px;background:linear-gradient(135deg,#273777,#AC1404 70%,#E47404);position:relative;display:flex;align-items:flex-end;padding:10px 14px}
+.nr-A-cover b{font:900 italic 24px var(--f-display);color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.3)}
+.nr-A-st{position:absolute;top:10px;right:10px;font:800 11px var(--f-soft);padding:4px 10px;border-radius:99px;background:#fff;color:var(--slate)}
+.nr-A-st.live{background:#E0245E;color:#fff}
+.nr-A-st.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:6px}
+.nr-A-body{padding:12px 14px 14px}
+.nr-A-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.nr-A-chip{font:700 12px var(--f-soft);background:#EEF1F6;border-radius:99px;padding:4px 10px;color:var(--ink-soft)}
+.nr-A-meta{font-size:13px;color:var(--ink-soft);margin-bottom:12px}
+.nr-A-btn{display:block;text-align:center;background:var(--orange);color:#fff;font:800 14px var(--f-soft);border-radius:12px;padding:11px}
+.nr-A-btn.sec{background:#EEF1F6;color:var(--slate)}
+.nr-A-empty{padding:18px;text-align:center;color:var(--ink-soft);font-size:13px;background:#fff;border-radius:18px;border:2px dashed #CBD2DD}
+
+.nr-B-root{padding:16px;font-family:var(--f-body);color:var(--ink);display:flex;flex-direction:column;gap:16px}
+.nr-B-box{border:3px solid var(--slate);background:var(--paper-2);border-radius:6px;box-shadow:4px 4px 0 rgba(44,52,68,.25)}
+.nr-B-bar{background:var(--grad-heat);color:#fff;font:900 italic 15px var(--f-display);text-transform:uppercase;letter-spacing:.04em;padding:6px 12px;border-radius:0 0 12px 0;display:inline-block;margin:-3px 0 0 -3px;position:relative}
+.nr-B-bar::after{content:"";position:absolute;inset:0;background:var(--tex-track);opacity:.5;border-radius:inherit}
+.nr-B-in{padding:10px 14px 14px}
+.nr-B-name{font:900 italic 34px/1 var(--f-display);color:var(--blue);text-transform:uppercase;margin:4px 0}
+.nr-B-lbl{font:600 13px var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.nr-B-track{display:flex;align-items:center;gap:0;margin:12px 0 6px}
+.nr-B-track i{flex:1;height:8px;background:repeating-linear-gradient(90deg,#3C4454 0 6px,#5b6577 6px 9px)}
+.nr-B-track u{width:20px;height:20px;border-radius:50%;border:3px solid var(--slate);background:#fff;text-decoration:none;font:800 10px/14px var(--f-label);text-align:center}
+.nr-B-track u.d{background:var(--slate);color:#fff}.nr-B-track u.c{background:var(--orange);border-color:var(--red);color:#fff}
+.nr-B-stk{display:inline-block;font:400 16px var(--f-marker);color:var(--red);transform:rotate(-4deg);border:2px solid var(--red);padding:0 8px;border-radius:4px}
+.nr-B-note{background:var(--cream);padding:10px 12px;font:400 14px var(--f-marker);color:var(--slate);transform:rotate(-1deg);border-radius:3px}
+
+.nr-C-root{padding:14px;font-family:var(--f-body);color:var(--cream);display:flex;flex-direction:column;gap:12px}
+.nr-C-card{background:var(--night-card);border:1px solid #27405a;border-radius:16px;overflow:hidden}
+.nr-C-top{display:flex;align-items:stretch}
+.nr-C-num{background:var(--grad-heat);width:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;position:relative}
+.nr-C-num small{font:700 11px var(--f-label);letter-spacing:.12em}
+.nr-C-num b{font:400 40px/1 var(--f-sub)}
+.nr-C-main{padding:12px 14px;flex:1}
+.nr-C-main h4{margin:0;font:900 italic 22px var(--f-display);text-transform:uppercase}
+.nr-C-pill{display:inline-block;font:700 12px var(--f-label);letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:2px 10px;margin-top:6px}
+.nr-C-pill.up{background:#274560;color:var(--pale-blue)}.nr-C-pill.live{background:#E0245E;color:#fff}.nr-C-pill.done{background:#0b4a2d;color:#7be0ac}
+.nr-C-seg{display:flex;gap:4px;padding:0 14px 12px}
+.nr-C-seg i{flex:1;height:6px;border-radius:3px;background:#274560}.nr-C-seg i.d{background:var(--teal)}.nr-C-seg i.c{background:var(--orange)}
+.nr-C-foot{display:flex;justify-content:space-between;padding:10px 14px;border-top:1px solid #27405a;font:600 13px var(--f-label);letter-spacing:.06em;text-transform:uppercase;color:var(--pale-blue)}
+.nr-D-root{padding:16px 14px 18px;display:flex;flex-direction:column;gap:18px;font:500 15px/1.35 var(--f-label)}
+.nr-D-bar{font-size:15px}
+.nr-D-chip{position:relative;z-index:1;margin-left:auto;font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.5);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.nr-D-pnl{background:rgba(255,255,255,.6);border:2px solid color-mix(in srgb,var(--d-bar) 45%,transparent);border-radius:.8em;padding:10px 12px;margin-top:8px;position:relative}
+.nr-D-av{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:2px solid #fff;font:800 12px var(--f-soft);color:#fff;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.nr-D-btn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:.6em;border:2px solid var(--d-bar-dk);background:linear-gradient(180deg,var(--d-accent),color-mix(in srgb,var(--d-accent) 70%,#000));color:#fff;font:900 italic 16px var(--f-display);text-transform:uppercase;letter-spacing:.03em;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.nr-D-btn.dis{background:#b9b6a8;border-color:#8c8a7e;color:#f4f0e8;box-shadow:none}
+.nr-D-lbl{font:700 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+.nr-D-name{font-size:34px;margin:2px 0}
+.nr-D-trk{display:flex;align-items:center;margin:12px 0 4px}
+.nr-D-trk i{flex:1;height:7px;background:repeating-linear-gradient(90deg,var(--d-bar-dk) 0 6px,color-mix(in srgb,var(--d-bar-dk) 55%,#fff) 6px 9px)}
+.nr-D-trk u{width:26px;height:26px;border-radius:50%;border:3px solid var(--d-bar-dk);background:#fff;text-decoration:none;font:800 11px/20px var(--f-label);text-align:center;flex:none}
+.nr-D-trk u.d{background:var(--d-bar);color:#fff}.nr-D-trk u.c{background:var(--d-accent);border-color:#fff;color:#fff;box-shadow:0 0 0 3px var(--d-accent)}
+.nr-D-fr{margin-top:8px;padding:12px 14px;position:relative}
+.nr-D-fr .nr-D-trk i{background:repeating-linear-gradient(90deg,#fff3 0 6px,#fff6 6px 9px)}.nr-D-fr .nr-D-trk u{border-color:#fff8;background:var(--d-panel-dk);color:var(--cream)}.nr-D-fr .nr-D-trk u.d{background:var(--d-bar)}
+.nr-D-fr .d-sticker{font-size:20px;color:var(--d-title1)}
+.nr-D-cta{margin-top:10px}
+</style>
+<section class="component" id="c-next-race" data-group="Live championship, results &amp; admin">
+  <h2>Next race card</h2>
+  <p class="c-desc">Card for the upcoming/current race (number, circuit, status) on the live view. States shown: upcoming, in progress, no race left (championship finished). Used by <code>live/NextRace.tsx</code>.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="next-race-A">
+      <div class="p-head"><b>A</b><span>Ludoya event card: cover banner, status chip, date chips, full-width CTA.</span></div>
+      <div class="stage"><div class="phone"><div class="nr-A-root tex-paper">
+        <div class="nr-A-card"><div class="nr-A-cover"><span class="nr-A-st">Próxima</span><b>Carrera 3 · Monza</b></div>
+          <div class="nr-A-body"><div class="nr-A-chips"><span class="nr-A-chip">Sáb 12 jun 2027</span><span class="nr-A-chip">17:30</span><span class="nr-A-chip">4 mesas</span><span class="nr-A-chip">18 jugadores</span></div>
+          <div class="nr-A-meta">Faltan 2 carreras después de esta.</div><a class="nr-A-btn sec">Ver mesas</a></div></div>
+        <div class="nr-A-card"><div class="nr-A-cover" style="background:linear-gradient(135deg,#047C44,#005093)"><span class="nr-A-st live">En curso</span><b>Carrera 3 · Monza</b></div>
+          <div class="nr-A-body"><div class="nr-A-chips"><span class="nr-A-chip">Mesa 2</span><span class="nr-A-chip">3 de 4 mesas validadas</span></div><a class="nr-A-btn">Introducir resultados</a></div></div>
+        <div class="nr-A-empty">No quedan carreras. Campeonato finalizado.</div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="next-race-B">
+      <div class="p-head"><b>B</b><span>HEAT framed box with heading bar; race progress drawn as a track with checkpoints.</span></div>
+      <div class="stage"><div class="phone"><div class="nr-B-root tex-paper-warm">
+        <div class="nr-B-box"><span class="nr-B-bar">Próxima carrera</span><div class="nr-B-in">
+          <div class="nr-B-lbl">Carrera 3 de 6</div><div class="nr-B-name">Monza</div>
+          <div class="nr-B-lbl">Sáb 12 jun 2027 · 17:30</div>
+          <div class="nr-B-track"><u class="d">1</u><i></i><u class="d">2</u><i></i><u class="c">3</u><i></i><u>4</u><i></i><u>5</u><i></i><u>6</u></div></div></div>
+        <div class="nr-B-box"><span class="nr-B-bar">En curso</span><div class="nr-B-in">
+          <div class="nr-B-lbl">Carrera 3 de 6</div><div class="nr-B-name">Monza</div><span class="nr-B-stk">¡Semáforo verde!</span>
+          <div class="nr-B-track"><u class="d">1</u><i></i><u class="d">2</u><i></i><u class="c">3</u><i></i><u>4</u><i></i><u>5</u><i></i><u>6</u></div></div></div>
+        <div class="nr-B-note">Sin más carreras: el campeonato ha terminado. Pasa por el cierre.</div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="next-race-C">
+      <div class="p-head"><b>C</b><span>Dark slate card with big race-number block and segmented progress; compact for the live feed.</span></div>
+      <div class="stage"><div class="phone"><div class="nr-C-root tex-night">
+        <div class="nr-C-card"><div class="nr-C-top"><div class="nr-C-num"><small>CARRERA</small><b>3</b></div><div class="nr-C-main"><h4>Monza</h4><span class="nr-C-pill up">Próxima</span></div></div>
+          <div class="nr-C-seg" style="padding-top:12px"><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i></div>
+          <div class="nr-C-foot"><span>12 jun 2027 · 17:30</span><span>4 mesas</span></div></div>
+        <div class="nr-C-card"><div class="nr-C-top"><div class="nr-C-num"><small>CARRERA</small><b>3</b></div><div class="nr-C-main"><h4>Monza</h4><span class="nr-C-pill live">● En curso</span></div></div>
+          <div class="nr-C-seg" style="padding-top:12px"><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i></div>
+          <div class="nr-C-foot"><span>Mesa 2 · tu mesa</span><span>3/4 validadas</span></div></div>
+        <div class="nr-C-card"><div class="nr-C-top"><div class="nr-C-num" style="background:#0b4a2d"><small>FIN</small><b>6</b></div><div class="nr-C-main"><h4>Campeonato terminado</h4><span class="nr-C-pill done">✓ Completado</span></div></div><div class="nr-C-seg" style="padding-top:12px"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="next-race-D">
+      <div class="p-head"><b>D</b><span>Manual-style heading bar per state; race progress as a tyre-track line with numbered checkpoints; finished state as taped note.</span></div>
+      <div class="stage"><div class="phone"><div class="nr-D-root d-page dt-green">
+<div><div class="d-bar nr-D-bar"><span class="d-title">Próxima carrera</span><span class="nr-D-chip">Próxima</span></div><div class="nr-D-pnl"><div class="d-halftone"></div><div class="d-label">Carrera 3 de 6</div><h4 class="d-h2 nr-D-name">Monza</h4><div class="d-body">Sáb 12 jun 2027 · 17:30 · 4 mesas · 18 jugadores</div>
+<div class="nr-D-trk"><u class="d">1</u><i></i><u class="d">2</u><i></i><u class="c">3</u><i></i><u>4</u><i></i><u>5</u><i></i><u>6</u></div><div class="d-body"><span class="d-dot"></span>Faltan 2 carreras después de esta.</div></div></div><div><div class="d-bar nr-D-bar"><span class="d-title">En curso</span><span class="nr-D-chip">● En vivo</span></div><div class="d-frame nr-D-fr"><div class="d-speed"></div><div class="d-label">Carrera 3 de 6 · Mesa 2</div><h4 class="d-title nr-D-name" style="margin:2px 0;font-size:34px">Monza</h4><span class="d-sticker">¡Semáforo verde!</span>
+<div class="nr-D-trk"><u class="d">1</u><i></i><u class="d">2</u><i></i><u class="c">3</u><i></i><u>4</u><i></i><u>5</u><i></i><u>6</u></div><div class="d-body">3 de 4 mesas validadas</div><div class="nr-D-btn nr-D-cta">Introducir resultados</div></div></div><div class="d-note"><span class="d-label">Fin de carrera</span><div class="d-body">No quedan carreras. Campeonato finalizado: pasa por el cierre.</div></div>
+      </div></div></div>
+    </article>
+  </div>
+</section>

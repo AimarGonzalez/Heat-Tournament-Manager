@@ -1,0 +1,87 @@
+<style>
+.um-av{border-radius:50%;display:inline-grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.um-A{background:#F3F5F8;min-height:330px;font-family:var(--f-soft)}
+.um-A-top{background:#fff;height:56px;display:flex;align-items:center;padding:0 14px;gap:10px;box-shadow:0 1px 0 #e4e8ee}
+.um-A-top b{font:800 18px var(--f-soft);flex:1}
+.um-A-chip{display:flex;align-items:center;gap:8px;border:1px solid #dde2ea;border-radius:var(--r-pill);padding:3px 10px 3px 3px;font-size:13px;font-weight:700}
+.um-A-chip .um-av{width:30px;height:30px;background:var(--blue);font-size:12px}
+.um-A-menu{margin:8px 14px 0 auto;width:230px;background:#fff;border-radius:var(--r-md);box-shadow:0 8px 24px rgba(30,40,60,.18);padding:8px;font-size:14px}
+.um-A-menu .who{padding:8px 10px;border-bottom:1px solid #eef1f5;margin-bottom:4px}
+.um-A-menu .who span{display:block;color:var(--ink-soft);font-size:12px}
+.um-A-menu div.it{padding:9px 10px;border-radius:8px}
+.um-A-menu div.it:hover{background:#f3f5f8}
+.um-A-menu .out{color:var(--red);font-weight:700}
+.um-badge{font:700 11px var(--f-label);letter-spacing:.08em;text-transform:uppercase;background:var(--orange);color:#fff;border-radius:5px;padding:1px 6px}
+.um-A-row{padding:16px 14px 0;display:flex;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.um-B{min-height:330px;padding:0}
+.um-B-top{background:var(--slate-dark);color:var(--cream);display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:4px solid var(--orange)}
+.um-B-top b{font:900 italic 18px var(--f-display);text-transform:uppercase;flex:1}
+.um-B-tag{display:flex;align-items:center;gap:8px;background:var(--cream);color:var(--ink);border-radius:6px 6px 0 6px;padding:4px 10px 4px 4px;font:700 14px var(--f-label);letter-spacing:.05em;text-transform:uppercase;box-shadow:2px 2px 0 rgba(0,0,0,.3)}
+.um-B-tag .um-av{width:26px;height:26px;border-radius:4px;background:var(--red);font-size:12px}
+.um-B-drop{margin:6px 12px 0 auto;width:220px;background:var(--slate-dark);color:var(--cream);border:2px solid var(--cream);border-radius:var(--r-md);padding:0;overflow:hidden}
+.um-B-drop h6{margin:0;background:var(--grad-heat);background-image:var(--tex-track),var(--grad-heat);color:#fff;font:900 italic 13px var(--f-display);padding:6px 12px;text-transform:uppercase}
+.um-B-drop div{padding:9px 12px;font:600 14px var(--f-label);letter-spacing:.06em;text-transform:uppercase;border-top:1px solid rgba(255,234,193,.2)}
+.um-B-drop .out{color:#ff8a78}
+.um-B-st{padding:20px 14px;display:flex;flex-direction:column;gap:12px}
+.um-C{background:var(--night);color:#fff;min-height:330px;font-family:var(--f-soft)}
+.um-C-top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--night-card)}
+.um-C-top b{font:900 italic 17px var(--f-display);text-transform:uppercase;flex:1}
+.um-C-top .um-av{width:34px;height:34px;background:var(--grad-heat);font-size:13px;box-shadow:0 0 0 2px var(--night-card),0 0 0 4px var(--orange)}
+.um-C-sheet{margin-top:20px;background:var(--night-card);border-radius:var(--r-lg) var(--r-lg) 0 0;padding:16px;border-top:3px solid var(--orange)}
+.um-C-sheet .head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.um-C-sheet .head .um-av{width:52px;height:52px;background:var(--blue-bright);font-size:18px}
+.um-C-sheet .head b{display:block;font:800 17px var(--f-soft)}
+.um-C-sheet .head span{font-size:12px;color:#9fb0c0}
+.um-C-sheet .it{padding:12px 4px;border-top:1px solid rgba(255,255,255,.08);font-size:15px}
+.um-C-sheet .out{color:#ff8a78;font-weight:700}
+.um-C-guest{padding:14px;font-size:12px;color:#9fb0c0;display:flex;gap:8px;align-items:center}
+.um-C-guest span.g{background:#fff;color:#222;border-radius:var(--r-pill);padding:5px 12px;font-weight:700;font-size:12px}
+.um-D{min-height:340px;font-family:var(--f-label)}
+.um-D-top{display:flex;align-items:center;gap:10px;padding:8px 12px}
+.um-D-top .d-bar{flex:1;font-size:13px}
+.um-D-chip{display:flex;align-items:center;gap:8px;min-height:44px;background:var(--d-note);border:2px solid var(--d-bar);border-radius:22px 6px 22px 22px;padding:3px 12px 3px 4px;font:700 14px var(--f-label);letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.um-D-chip .um-av{width:34px;height:34px;background:var(--d-accent);font-size:12px}
+.um-D-menu{margin:4px 12px 0 auto;width:240px}
+.um-D-menu .d-bar{font-size:12px;border-radius:0}
+.um-D-menu .it{padding:12px 14px;min-height:44px;font:600 14px var(--f-label);letter-spacing:.06em;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.18)}
+.um-D-menu .out{color:#FFB09E}
+.um-D-st{padding:16px 12px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+</style>
+<section class="component" id="c-user-menu" data-group="Identity, profile &amp; feedback">
+  <h2>User menu</h2>
+  <p class="c-desc">Logged-in chip in the header with its menu open (profile, admin badge, logout). Also shows the player and admin chip, and the logged-out state.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="user-menu-A">
+      <div class="p-head"><b>A</b><span>Pill chip with avatar + name; anchored popover menu.</span></div>
+      <div class="stage"><div class="phone um-A">
+        <div class="um-A-top"><b>HEAT</b><div class="um-A-chip"><span class="um-av">NU</span>Nuvolari</div></div>
+        <div class="um-A-menu"><div class="who"><b>Nuvolari</b> <span class="um-badge">Admin</span><span>tazio@gmail.com</span></div><div class="it">Mi perfil</div><div class="it">Mis inscripciones</div><div class="it out">Cerrar sesión</div></div>
+        <div class="um-A-row"><span class="um-A-chip" style="color:var(--ink)"><span class="um-av">AY</span>Ayrton</span> jugador &nbsp;·&nbsp; <span class="um-A-chip" style="color:var(--ink)"><span class="um-av" style="background:var(--orange)">NU</span>Nuvolari <span class="um-badge">Admin</span></span></div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="user-menu-B">
+      <div class="p-head"><b>B</b><span>Dark slate header, cream name tag; dropdown as a framed box with gradient heading.</span></div>
+      <div class="stage"><div class="phone um-B tex-paper">
+        <div class="um-B-top"><b>HEAT Manager</b><div class="um-B-tag"><span class="um-av">NU</span>Nuvolari</div></div>
+        <div class="um-B-drop"><h6>Piloto · Admin</h6><div>Mi perfil</div><div>Panel de admin</div><div class="out">Cerrar sesión</div></div>
+        <div class="um-B-st"><div class="um-B-tag" style="align-self:flex-start"><span class="um-av" style="background:var(--blue)">AY</span>Ayrton</div><div class="um-B-tag" style="align-self:flex-start"><span class="um-av">NU</span>Nuvolari <span class="um-badge">Admin</span></div></div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="user-menu-C">
+      <div class="p-head"><b>C</b><span>Avatar-only with glowing ring in header; menu is a bottom sheet with profile summary.</span></div>
+      <div class="stage"><div class="phone um-C">
+        <div class="um-C-top"><b>HEAT</b><span class="um-av">NU</span></div>
+        <div class="um-C-guest">Sin sesión: <span class="g">Entrar con Google</span></div>
+        <div class="um-C-sheet"><div class="head"><span class="um-av">NU</span><div><b>Nuvolari <span class="um-badge">Admin</span></b><span>tazio@gmail.com</span></div></div><div class="it">Editar perfil</div><div class="it">Panel de administración</div><div class="it out">Cerrar sesión</div></div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="user-menu-D">
+      <div class="p-head"><b>D</b><span>Header as a manual heading bar with a cut-corner name tag; dropdown is a dark frame with its own bar.</span></div>
+      <div class="stage"><div class="phone d-page dt-orange um-D">
+        <div class="um-D-top"><div class="d-bar"><span class="d-title">HEAT Manager</span></div><div class="um-D-chip"><span class="um-av">NU</span>Nuvolari</div></div>
+        <div class="d-frame um-D-menu"><div class="d-bar"><span class="d-title">Piloto · Admin</span></div><div class="it">Mi perfil</div><div class="it">Panel de admin</div><div class="it out">Cerrar sesión</div></div>
+        <div class="um-D-st"><div class="um-D-chip"><span class="um-av" style="background:var(--d-bar)">AY</span>Ayrton</div><div class="um-D-chip"><span class="um-av">NU</span>Nuvolari <span class="um-badge">Admin</span></div><div class="d-note" style="font-size:13px">Sin sesión: <b>Entrar con Google</b></div></div>
+      </div></div>
+    </article>
+  </div>
+</section>

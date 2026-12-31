@@ -1,0 +1,89 @@
+<style>
+.vc-av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font:800 11px var(--f-soft);flex:none;width:26px;height:26px;border:2px solid #fff;margin-left:-6px}
+.vc-A-root{background:#F3F5F9;padding:12px;font-family:var(--f-soft);color:var(--ink);display:flex;flex-direction:column;gap:10px}
+.vc-A-card{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(30,40,60,.1);padding:12px 14px}
+.vc-A-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vc-A-row b{font:800 14px var(--f-soft)}
+.vc-A-cnt{font:800 12px var(--f-soft);border-radius:99px;padding:3px 10px;background:#FFF1E0;color:#B35A00}
+.vc-A-cnt.ok{background:#E0F4E8;color:var(--green)}
+.vc-A-bar{height:8px;border-radius:99px;background:#EEF1F6;margin:10px 0;overflow:hidden}.vc-A-bar i{display:block;height:100%;background:var(--orange);border-radius:99px}
+.vc-A-bar.ok i{background:var(--green)}
+.vc-A-btn{display:block;text-align:center;background:var(--orange);color:#fff;font:800 14px var(--f-soft);border-radius:12px;padding:10px}
+.vc-A-btn.done{background:#E0F4E8;color:var(--green)}
+
+.vc-B-root{padding:14px;font-family:var(--f-body);color:var(--ink);display:flex;flex-direction:column;gap:14px}
+.vc-B-box{border:3px solid var(--slate);background:var(--paper-2);border-radius:6px;position:relative}
+.vc-B-bar{background:var(--grad-heat);color:#fff;font:900 italic 15px var(--f-display);text-transform:uppercase;padding:6px 12px;display:flex;justify-content:space-between}
+.vc-B-in{padding:12px;display:flex;gap:12px;align-items:center}
+.vc-B-n{font:900 italic 38px/1 var(--f-display);color:var(--blue)}
+.vc-B-n small{font:700 13px var(--f-label);letter-spacing:.1em;color:var(--ink-soft);font-style:normal}
+.vc-B-btn{margin-left:auto;background:var(--red);color:#fff;font:900 italic 14px var(--f-display);text-transform:uppercase;padding:9px 14px;border-radius:4px;box-shadow:0 3px 0 #6c0d02}
+.vc-B-btn.me{background:var(--slate);box-shadow:0 3px 0 #1a2030;opacity:.85}
+.vc-B-stamp{position:absolute;right:12px;top:42px;font:400 22px var(--f-marker);color:var(--green);border:4px double var(--green);padding:2px 12px;border-radius:6px;transform:rotate(-8deg);background:rgba(252,252,244,.8)}
+.vc-B-lbl{font:600 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding:0 12px 10px}
+
+.vc-C-root{padding:12px;font-family:var(--f-body);color:var(--cream);display:flex;flex-direction:column;gap:10px}
+.vc-C-card{background:var(--night-card);border:1px solid #27405a;border-radius:14px;padding:10px 12px}
+.vc-C-top{display:flex;align-items:center;gap:10px}
+.vc-C-top b{font:900 italic 15px var(--f-display);text-transform:uppercase;flex:1}
+.vc-C-seg{display:flex;gap:4px;margin:10px 0}
+.vc-C-seg i{flex:1;height:26px;border-radius:6px;background:#274560;font:700 11px/26px var(--f-label);text-align:center;letter-spacing:.1em;color:var(--pale-blue);font-style:normal;text-transform:uppercase}
+.vc-C-seg i.on{background:var(--teal-dark);color:#fff}
+.vc-C-btn{text-align:center;background:var(--grad-heat);color:#fff;border-radius:10px;font:900 italic 14px var(--f-display);text-transform:uppercase;padding:10px}
+.vc-C-btn.ok{background:#0b4a2d;color:#7be0ac}
+.vc-C-btn.me{background:#274560;color:var(--pale-blue)}
+.vc-D-root{padding:16px 14px 18px;display:flex;flex-direction:column;gap:18px;font:500 15px/1.35 var(--f-label)}
+.vc-D-bar{font-size:15px}
+.vc-D-chip{position:relative;z-index:1;margin-left:auto;font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.5);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.vc-D-pnl{background:rgba(255,255,255,.6);border:2px solid color-mix(in srgb,var(--d-bar) 45%,transparent);border-radius:.8em;padding:10px 12px;margin-top:8px;position:relative}
+.vc-D-av{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:2px solid #fff;font:800 12px var(--f-soft);color:#fff;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.vc-D-btn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:.6em;border:2px solid var(--d-bar-dk);background:linear-gradient(180deg,var(--d-accent),color-mix(in srgb,var(--d-accent) 70%,#000));color:#fff;font:900 italic 16px var(--f-display);text-transform:uppercase;letter-spacing:.03em;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.vc-D-btn.dis{background:#b9b6a8;border-color:#8c8a7e;color:#f4f0e8;box-shadow:none}
+.vc-D-lbl{font:700 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+.vc-D-fr{margin-top:8px;padding:12px 14px;position:relative}
+.vc-D-n{font:900 italic 40px/1 var(--f-display);color:var(--d-title1)}.vc-D-n small{font:700 14px var(--f-label);color:var(--cream);font-style:normal;letter-spacing:.1em}
+.vc-D-top{display:flex;align-items:center;gap:12px}
+.vc-D-v{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0}
+.vc-D-v span{font:700 15px var(--f-label);color:#ffffff88}.vc-D-v span.on{color:var(--cream)}
+.vc-D-v .d-dot{background:#ffffff33;border:2px solid #fff8;box-sizing:border-box;width:.9em;height:.9em}.vc-D-v .on .d-dot{background:#4ccf8a;border-color:#fff}
+.vc-D-fr .vc-D-btn.me{background:#fff2;border-color:#fff8;color:var(--cream);box-shadow:none}
+.vc-D-stamp{position:absolute;right:12px;top:10px;transform:rotate(-8deg);border:3px solid #4ccf8a;color:#4ccf8a;font:900 italic 18px var(--f-display);letter-spacing:.06em;padding:2px 10px;border-radius:6px;background:#0003}
+.vc-D-m{font:700 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--d-title2)}
+</style>
+<section class="component" id="c-validation-control" data-group="Live championship, results &amp; admin">
+  <h2>Validation control</h2>
+  <p class="c-desc">Validate a table's results/cards: count of validations, validate button, validated state. States: pending (1 of 3), validated by me, fully validated. <code>src/modules/validation</code>.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="validation-control-A">
+      <div class="p-head"><b>A</b><span>Compact card: counter chip, progress bar, overlapping avatars of validators, CTA.</span></div>
+      <div class="stage"><div class="phone"><div class="vc-A-root tex-paper">
+        <div class="vc-A-card"><div class="vc-A-row"><b>Resultados Mesa 2</b><span class="vc-A-cnt">1 de 3</span></div><div class="vc-A-bar"><i style="width:33%"></i></div>
+          <div class="vc-A-row" style="margin-bottom:10px"><span style="padding-left:6px"><span class="vc-av" style="background:#881A1F">F</span></span><small style="color:var(--ink-soft)">Validó Fangio</small></div><span class="vc-A-btn">Validar resultados</span></div>
+        <div class="vc-A-card"><div class="vc-A-row"><b>Resultados Mesa 2</b><span class="vc-A-cnt">2 de 3</span></div><div class="vc-A-bar"><i style="width:66%"></i></div><span class="vc-A-btn done">✓ Ya has validado</span></div>
+        <div class="vc-A-card"><div class="vc-A-row"><b>Resultados Mesa 2</b><span class="vc-A-cnt ok">3 de 3 · validado</span></div><div class="vc-A-bar ok"><i style="width:100%"></i></div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="validation-control-B">
+      <div class="p-head"><b>B</b><span>HEAT scoresheet block: big italic counter, red action button, "VALIDADO" rubber stamp when done.</span></div>
+      <div class="stage"><div class="phone"><div class="vc-B-root tex-paper-warm">
+        <div class="vc-B-box"><div class="vc-B-bar">Validación · Mesa 2</div><div class="vc-B-in"><div class="vc-B-n">1<small> / 3</small></div><span class="vc-B-btn">Validar</span></div><div class="vc-B-lbl">Faltan 2 jugadores por confirmar</div></div>
+        <div class="vc-B-box"><div class="vc-B-bar">Validación · Mesa 2</div><div class="vc-B-in"><div class="vc-B-n">2<small> / 3</small></div><span class="vc-B-btn me">✓ Validado por ti</span></div><div class="vc-B-lbl">Falta 1 jugador por confirmar</div></div>
+        <div class="vc-B-box"><div class="vc-B-bar" style="background:var(--green)">Validación · Mesa 2</div><div class="vc-B-in"><div class="vc-B-n">3<small> / 3</small></div></div><span class="vc-B-stamp">VALIDADO</span><div class="vc-B-lbl">Resultados cerrados para esta carrera</div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="validation-control-C">
+      <div class="p-head"><b>C</b><span>Dark card with one segment per required validation (named) + full-width state button.</span></div>
+      <div class="stage"><div class="phone"><div class="vc-C-root tex-night">
+        <div class="vc-C-card"><div class="vc-C-top"><b>Resultados Mesa 2</b></div><div class="vc-C-seg"><i class="on">Fangio</i><i>Ayrton</i><i>Prost</i></div><div class="vc-C-btn">Validar resultados</div></div>
+        <div class="vc-C-card"><div class="vc-C-top"><b>Resultados Mesa 2</b></div><div class="vc-C-seg"><i class="on">Fangio</i><i class="on">Ayrton</i><i>Prost</i></div><div class="vc-C-btn me">Validado por ti · esperando a Prost</div></div>
+        <div class="vc-C-card"><div class="vc-C-top"><b>Resultados Mesa 2</b></div><div class="vc-C-seg"><i class="on">Fangio</i><i class="on">Ayrton</i><i class="on">Prost</i></div><div class="vc-C-btn ok">✓ Validado</div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="validation-control-D">
+      <div class="p-head"><b>D</b><span>Dark framed panel per state with big italic counter, validator list as red/green dots and a rubber-stamp "VALIDADO" at 3/3.</span></div>
+      <div class="stage"><div class="phone"><div class="vc-D-root d-page dt-orange">
+<div><div class="d-bar vc-D-bar"><span class="d-title">Validación · Mesa 2</span><span class="vc-D-chip">1 de 3</span></div><div class="d-frame vc-D-fr"><div class="d-speed"></div><div class="vc-D-top"><div class="vc-D-n">1<small> / 3</small></div></div><div class="vc-D-v"><span class="on"><span class="d-dot"></span>Fangio</span><span class=""><span class="d-dot"></span>Ayrton</span><span class=""><span class="d-dot"></span>Prost</span></div><div class="vc-D-btn">Validar resultados</div><div class="vc-D-m" style="margin-top:8px">Faltan 2 jugadores por confirmar</div></div></div><div><div class="d-bar vc-D-bar"><span class="d-title">Validación · Mesa 2</span><span class="vc-D-chip">2 de 3</span></div><div class="d-frame vc-D-fr"><div class="d-speed"></div><div class="vc-D-top"><div class="vc-D-n">2<small> / 3</small></div></div><div class="vc-D-v"><span class="on"><span class="d-dot"></span>Fangio</span><span class="on"><span class="d-dot"></span>Ayrton</span><span class=""><span class="d-dot"></span>Prost</span></div><div class="vc-D-btn me">✓ Validado por ti</div><div class="vc-D-m" style="margin-top:8px">Falta 1 jugador por confirmar</div></div></div><div><div class="d-bar vc-D-bar"><span class="d-title">Validación · Mesa 2</span><span class="vc-D-chip">3 de 3</span></div><div class="d-frame vc-D-fr"><div class="d-speed"></div><span class="vc-D-stamp">VALIDADO</span><div class="vc-D-top"><div class="vc-D-n">3<small> / 3</small></div></div><div class="vc-D-v"><span class="on"><span class="d-dot"></span>Fangio</span><span class="on"><span class="d-dot"></span>Ayrton</span><span class="on"><span class="d-dot"></span>Prost</span></div><div class="vc-D-m" style="margin-top:8px">Resultados cerrados para esta carrera</div></div></div>
+      </div></div></div>
+    </article>
+  </div>
+</section>

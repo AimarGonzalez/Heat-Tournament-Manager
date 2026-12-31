@@ -1,0 +1,120 @@
+<style>
+.st-av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font:800 12px var(--f-soft);flex:none}
+.st-A-root{background:#F3F5F9;padding:12px;font-family:var(--f-soft);color:var(--ink)}
+.st-A-list{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(30,40,60,.1);overflow:hidden}
+.st-A-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #EDF0F5}
+.st-A-row:last-child{border:0}
+.st-A-pos{width:24px;text-align:center;font:900 15px var(--f-soft);color:var(--ink-soft)}
+.st-A-row.lead .st-A-pos{color:#C99A0B}.st-A-row.lead{background:#FFF8E1}
+.st-A-row.me{background:#FFF1E0;box-shadow:inset 4px 0 0 var(--orange)}
+.st-A-nm{flex:1;font-weight:800;font-size:15px;min-width:0}
+.st-A-nm small{display:block;font:600 11px var(--f-soft);color:var(--ink-soft)}
+.st-A-tot{font:900 20px var(--f-soft)}
+.st-A-tot small{font:700 10px var(--f-soft);color:var(--ink-soft);display:block;text-align:right}
+.st-A-det{display:flex;gap:5px;padding:0 12px 10px 46px;background:#FFF1E0}
+.st-A-det span{flex:1;background:#fff;border-radius:8px;text-align:center;padding:3px 0;font:800 13px var(--f-soft)}
+.st-A-det span i{display:block;font:600 9px var(--f-soft);color:var(--ink-soft);font-style:normal}
+.st-A-tie{font:800 10px var(--f-soft);background:#E4E9F2;color:var(--slate);border-radius:99px;padding:1px 6px;margin-left:4px}
+.st-A-hint{font-size:11px;color:var(--ink-soft);text-align:center;margin:8px 0 0}
+
+.st-B-root{padding:14px;font-family:var(--f-body);color:var(--ink)}
+.st-B-box{border:3px solid var(--slate);background:var(--paper-2);border-radius:6px;overflow:hidden}
+.st-B-bar{background:var(--grad-heat);color:#fff;font:900 italic 15px var(--f-display);text-transform:uppercase;letter-spacing:.04em;padding:6px 12px}
+.st-B-scroll{overflow-x:auto}
+.st-B-t{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font:600 14px var(--f-label)}
+.st-B-t th{background:var(--slate);color:var(--cream);font:700 12px var(--f-label);letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;text-align:center}
+.st-B-t td{padding:7px 8px;text-align:center;border-bottom:1px solid #d9d4c6;background:var(--paper-2);font-size:15px}
+.st-B-t .s1,.st-B-t .s2,.st-B-t .s3{position:sticky;z-index:1}
+.st-B-t .s1{left:0;width:34px;min-width:34px}.st-B-t .s2{left:34px;text-align:left;min-width:98px;box-shadow:4px 0 6px -4px rgba(0,0,0,.35);font-weight:700;letter-spacing:.02em}
+.st-B-t .s3{right:0;font:900 italic 18px var(--f-display);color:var(--red);box-shadow:-4px 0 6px -4px rgba(0,0,0,.35);min-width:50px}
+.st-B-t tr.lead td{background:#FFF0C2}.st-B-t tr.me td{background:var(--cream);font-weight:800}
+.st-B-t tr.me .s2::before{content:"▶ ";color:var(--orange)}
+.st-B-t tr.lead .s1{font:900 italic 16px var(--f-display);color:var(--red)}
+.st-B-t .z{color:#9b9a92}
+.st-B-sw{font:400 13px var(--f-marker);color:var(--red);padding:6px 10px;display:block}
+
+.st-C-root{padding:12px;font-family:var(--f-body);color:var(--cream)}
+.st-C-pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;margin-bottom:12px}
+.st-C-p{background:var(--night-card);border:1px solid #27405a;border-radius:14px;text-align:center;padding:10px 4px}
+.st-C-p.p1{border-color:var(--gold);padding-top:16px;background:linear-gradient(#2a2a14,#12232F)}
+.st-C-p b{display:block;font:900 italic 14px var(--f-display);margin-top:4px}
+.st-C-p span{font:400 20px var(--f-sub);color:var(--orange)}
+.st-C-p em{display:block;font:700 11px var(--f-label);letter-spacing:.1em;color:var(--pale-blue);font-style:normal}
+.st-C-list{display:flex;flex-direction:column;gap:6px}
+.st-C-r{background:var(--night-card);border:1px solid #1d3347;border-radius:12px;padding:8px 10px;display:grid;grid-template-columns:26px 1fr auto;gap:2px 10px;align-items:center}
+.st-C-r.me{border-color:var(--orange);background:#2b2216}
+.st-C-pos{font:400 16px var(--f-sub);color:var(--pale-blue)}
+.st-C-nm{font:800 15px var(--f-body)}
+.st-C-pt{font:400 20px var(--f-sub);color:var(--orange)}
+.st-C-bars{grid-column:2/4;display:flex;align-items:flex-end;gap:4px;height:22px}
+.st-C-bars i{flex:1;background:var(--teal);border-radius:2px 2px 0 0;opacity:.85}
+.st-C-bars i.max{background:var(--gold)}
+.st-C-tie{font:700 10px var(--f-label);letter-spacing:.1em;background:#274560;color:var(--pale-blue);border-radius:4px;padding:1px 5px;margin-left:6px}
+.st-D-root{padding:16px 14px 18px;display:flex;flex-direction:column;gap:18px;font:500 15px/1.35 var(--f-label)}
+.st-D-bar{font-size:15px}
+.st-D-chip{position:relative;z-index:1;margin-left:auto;font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.5);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.st-D-pnl{background:rgba(255,255,255,.6);border:2px solid color-mix(in srgb,var(--d-bar) 45%,transparent);border-radius:.8em;padding:10px 12px;margin-top:8px;position:relative}
+.st-D-av{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:2px solid #fff;font:800 12px var(--f-soft);color:#fff;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.st-D-btn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:.6em;border:2px solid var(--d-bar-dk);background:linear-gradient(180deg,var(--d-accent),color-mix(in srgb,var(--d-accent) 70%,#000));color:#fff;font:900 italic 16px var(--f-display);text-transform:uppercase;letter-spacing:.03em;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.st-D-btn.dis{background:#b9b6a8;border-color:#8c8a7e;color:#f4f0e8;box-shadow:none}
+.st-D-lbl{font:700 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+.st-D-sc{overflow-x:auto;padding:0}
+.st-D-t{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font:600 15px var(--f-label);color:var(--cream)}
+.st-D-t th{background:var(--d-panel-dk);color:var(--d-title1);font:700 12px var(--f-label);letter-spacing:.1em;text-transform:uppercase;padding:8px;text-align:center;border-bottom:3px solid var(--d-accent)}
+.st-D-t td{padding:9px 8px;text-align:center;background:var(--d-panel);border-bottom:1px dotted #fff4}
+.st-D-t .a,.st-D-t .b,.st-D-t .c3{position:sticky;z-index:1}
+.st-D-t .a{left:0;min-width:34px}.st-D-t .b{left:34px;text-align:left;min-width:104px;font-weight:700;box-shadow:4px 0 6px -4px #000}
+.st-D-t .c3{right:0;min-width:52px;font:900 italic 19px var(--f-display);color:var(--d-title1);box-shadow:-4px 0 6px -4px #000}
+.st-D-t tr.lead td{background:#5a4a1c}.st-D-t tr.me td{background:#5b3a1c;font-weight:800}
+.st-D-t tr.me .b::before{content:"▶ ";color:var(--d-accent)}
+.st-D-t .a .d-dot{margin:0;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;color:#fff;font:800 12px/1.6em var(--f-label)}
+.st-D-t .z{opacity:.45}
+.st-D-hint{display:block;padding:8px 12px;background:var(--d-panel-dk)}
+.st-D-hint .d-sticker{font-size:15px;color:var(--d-title1)}
+</style>
+<section class="component" id="c-standings-table" data-group="Live championship, results &amp; admin">
+  <h2>Standings table</h2>
+  <p class="c-desc">Live classification: position, avatar, alias, points per race (6 races), total. States: leader, me, tie (shared position). 390px strategy differs: A collapses races into an expandable row, B keeps the table with sticky position/alias/total columns and horizontal scroll, C replaces race columns with mini bars. <code>live/Standings.tsx</code>.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="standings-table-A">
+      <div class="p-head"><b>A</b><span>Ludoya list rows: total only; tap a row to expand per-race points (me row shown expanded).</span></div>
+      <div class="stage"><div class="phone"><div class="st-A-root tex-paper"><div class="st-A-list">
+        <div class="st-A-row lead"><span class="st-A-pos">1</span><span class="st-av" style="width:34px;height:34px;background:#E47404">N</span><span class="st-A-nm">Nuvolari<small>🏆 Líder · 5 carreras</small></span><span class="st-A-tot">46<small>pts</small></span></div>
+        <div class="st-A-row"><span class="st-A-pos">2</span><span class="st-av" style="width:34px;height:34px;background:#273777">L</span><span class="st-A-nm">Lauda<small>5 carreras</small></span><span class="st-A-tot">41<small>pts</small></span></div>
+        <div class="st-A-row me" style="border-bottom:0"><span class="st-A-pos">3</span><span class="st-av" style="width:34px;height:34px;background:#047C44">A</span><span class="st-A-nm">Ayrton <span class="st-A-tie">= 3º</span><small>Tú · empatado con Fangio</small></span><span class="st-A-tot">37<small>pts</small></span></div>
+        <div class="st-A-det"><span><i>C1</i>8</span><span><i>C2</i>6</span><span><i>C3</i>9</span><span><i>C4</i>4</span><span><i>C5</i>10</span><span><i>C6</i>–</span></div>
+        <div class="st-A-row"><span class="st-A-pos">3</span><span class="st-av" style="width:34px;height:34px;background:#881A1F">F</span><span class="st-A-nm">Fangio <span class="st-A-tie">= 3º</span><small>5 carreras</small></span><span class="st-A-tot">37<small>pts</small></span></div>
+        <div class="st-A-row"><span class="st-A-pos">5</span><span class="st-av" style="width:34px;height:34px;background:#4DA1A1">C</span><span class="st-A-nm">Clark<small>5 carreras</small></span><span class="st-A-tot">29<small>pts</small></span></div>
+      </div><p class="st-A-hint">Toca un jugador para ver los puntos por carrera</p></div></div></div>
+    </article>
+    <article class="proposal" data-id="standings-table-B">
+      <div class="p-head"><b>B</b><span>HEAT scoreboard: full table, sticky Pos+Alias left and Total right, race columns scroll sideways.</span></div>
+      <div class="stage"><div class="phone"><div class="st-B-root tex-paper-warm"><div class="st-B-box"><div class="st-B-bar">Clasificación</div>
+        <div class="st-B-scroll"><table class="st-B-t"><thead><tr><th class="s1">#</th><th class="s2" style="background:var(--slate)">Piloto</th><th>C1</th><th>C2</th><th>C3</th><th>C4</th><th>C5</th><th>C6</th><th class="s3" style="background:var(--slate);color:var(--gold);font:700 12px var(--f-label)">PTS</th></tr></thead><tbody>
+          <tr class="lead"><td class="s1">1</td><td class="s2">Nuvolari</td><td>10</td><td>9</td><td>10</td><td>8</td><td>9</td><td class="z">–</td><td class="s3" style="background:#FFF0C2">46</td></tr>
+          <tr><td class="s1">2</td><td class="s2">Lauda</td><td>8</td><td>10</td><td>7</td><td>9</td><td>7</td><td class="z">–</td><td class="s3">41</td></tr>
+          <tr class="me"><td class="s1">3</td><td class="s2">Ayrton</td><td>8</td><td>6</td><td>9</td><td>4</td><td>10</td><td class="z">–</td><td class="s3" style="background:var(--cream)">37</td></tr>
+          <tr><td class="s1">3</td><td class="s2">Fangio</td><td>6</td><td>8</td><td>8</td><td>7</td><td>8</td><td class="z">–</td><td class="s3">37</td></tr>
+          <tr><td class="s1">5</td><td class="s2">Clark</td><td>5</td><td>5</td><td>6</td><td>7</td><td>6</td><td class="z">–</td><td class="s3">29</td></tr>
+        </tbody></table></div><span class="st-B-sw">← desliza para ver todas las carreras · empate: misma posición</span></div></div></div></div>
+    </article>
+    <article class="proposal" data-id="standings-table-C">
+      <div class="p-head"><b>C</b><span>Podium cards for the top 3, then dark rows with a per-race mini bar chart instead of columns.</span></div>
+      <div class="stage"><div class="phone"><div class="st-C-root tex-night">
+        <div class="st-C-pod"><div class="st-C-p"><span class="st-av" style="width:30px;height:30px;background:#273777">L</span><b>Lauda</b><span>41</span><em>2º</em></div>
+          <div class="st-C-p p1"><span class="st-av" style="width:38px;height:38px;background:#E47404">N</span><b>Nuvolari</b><span>46</span><em>👑 1º</em></div>
+          <div class="st-C-p"><span class="st-av" style="width:30px;height:30px;background:#047C44">A</span><b>Ayrton</b><span>37</span><em>3º =</em></div></div>
+        <div class="st-C-list">
+          <div class="st-C-r"><span class="st-C-pos">3</span><span class="st-C-nm">Fangio<span class="st-C-tie">EMPATE</span></span><span class="st-C-pt">37</span><div class="st-C-bars"><i style="height:60%"></i><i style="height:80%"></i><i style="height:80%"></i><i style="height:70%"></i><i class="max" style="height:80%"></i><i style="height:0"></i></div></div>
+          <div class="st-C-r me"><span class="st-C-pos">3</span><span class="st-C-nm">Ayrton · tú<span class="st-C-tie">EMPATE</span></span><span class="st-C-pt">37</span><div class="st-C-bars"><i style="height:80%"></i><i style="height:60%"></i><i style="height:90%"></i><i style="height:40%"></i><i class="max" style="height:100%"></i><i style="height:0"></i></div></div>
+          <div class="st-C-r"><span class="st-C-pos">5</span><span class="st-C-nm">Clark</span><span class="st-C-pt">29</span><div class="st-C-bars"><i style="height:50%"></i><i style="height:50%"></i><i style="height:60%"></i><i class="max" style="height:70%"></i><i style="height:60%"></i><i style="height:0"></i></div></div>
+        </div></div></div></div>
+    </article>
+    <article class="proposal" data-id="standings-table-D">
+      <div class="p-head"><b>D</b><span>Manual-style bar over a dark framed scoreboard; sticky position+alias left and total right, race columns scroll sideways; round red position dots.</span></div>
+      <div class="stage"><div class="phone"><div class="st-D-root d-page dt-steel">
+<div><div class="d-bar st-D-bar"><span class="d-title">Clasificación</span><span class="st-D-chip">5 carreras</span></div><div class="d-frame st-D-sc" style="margin-top:8px"><div class="st-D-sc" style="overflow-x:auto"><table class="st-D-t"><thead><tr><th class="a">#</th><th class="b">Piloto</th><th>C1</th><th>C2</th><th>C3</th><th>C4</th><th>C5</th><th>C6</th><th class="c3">PTS</th></tr></thead><tbody><tr class="lead"><td class="a"><span class="d-dot">1</span></td><td class="b">Nuvolari</td><td>10</td><td>9</td><td>10</td><td>8</td><td>9</td><td class="z">–</td><td class="c3">46</td></tr><tr class=""><td class="a"><span class="d-dot">2</span></td><td class="b">Lauda</td><td>8</td><td>10</td><td>7</td><td>9</td><td>7</td><td class="z">–</td><td class="c3">41</td></tr><tr class="me"><td class="a"><span class="d-dot">3</span></td><td class="b">Ayrton</td><td>8</td><td>6</td><td>9</td><td>4</td><td>10</td><td class="z">–</td><td class="c3">37</td></tr><tr class=""><td class="a"><span class="d-dot">3</span></td><td class="b">Fangio</td><td>6</td><td>8</td><td>8</td><td>7</td><td>8</td><td class="z">–</td><td class="c3">37</td></tr><tr class=""><td class="a"><span class="d-dot">5</span></td><td class="b">Clark</td><td>5</td><td>5</td><td>6</td><td>7</td><td>6</td><td class="z">–</td><td class="c3">29</td></tr></tbody></table></div><span class="st-D-hint"><span class="d-sticker">← desliza para ver las carreras</span> <span class="d-label" style="color:var(--cream)">Empate = misma posición</span></span></div></div>
+      </div></div></div>
+    </article>
+  </div>
+</section>

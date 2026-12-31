@@ -1,0 +1,111 @@
+<style>
+.cdt-A-ph{background:#08151E;padding:14px;font-family:var(--f-soft);color:#E8EEF2;display:flex;flex-direction:column;gap:12px}
+.cdt-A-back{font-size:14px;color:var(--teal);font-weight:700}
+.cdt-A-hd h3{margin:2px 0;font-size:19px}
+.cdt-A-hd small{color:#a9b7c2}
+.cdt-A-tabs{display:flex;gap:8px}
+.cdt-A-tabs span{font-weight:800;font-size:13px;border-radius:var(--r-pill);padding:6px 14px;background:var(--night-card);color:#a9b7c2}
+.cdt-A-tabs .on{background:rgba(77,161,161,.28);color:#7fd6d6}
+.cdt-A-r{display:grid;grid-template-columns:26px 1fr auto;gap:10px;padding:8px 12px;background:var(--night-card);border-radius:10px;align-items:center;margin-bottom:4px}
+.cdt-A-r b:first-child{color:#a9b7c2}
+.cdt-A-r b:last-child{color:var(--teal)}
+.cdt-A-adm{border:2px dashed var(--teal);border-radius:var(--r-md);padding:10px;text-align:center;color:var(--teal);font-weight:800;font-size:14px}
+
+.cdt-B-ph{padding:16px 14px;font-family:var(--f-body);color:var(--ink);display:flex;flex-direction:column;gap:20px}
+.cdt-B-hero{background:var(--slate-dark);color:var(--cream);border:3px solid var(--slate);border-radius:var(--r-md);padding:12px;text-align:center;box-shadow:4px 4px 0 rgba(44,52,68,.25)}
+.cdt-B-hero small{font:700 12px var(--f-label);letter-spacing:.2em;text-transform:uppercase;color:#FFB800}
+.cdt-B-hero h3{margin:2px 0 0;font:italic 900 24px var(--f-display);color:#fff}
+.cdt-B-box{border:3px solid var(--slate);border-radius:var(--r-md);background:var(--paper-2);padding:28px 0 6px;position:relative;box-shadow:4px 4px 0 rgba(44,52,68,.25)}
+.cdt-B-bar{position:absolute;top:-14px;left:10px;right:10px;border-radius:var(--r-pill);background:var(--grad-heat);padding:5px 16px;font:italic 900 16px var(--f-display);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);overflow:hidden}
+.cdt-B-bar::before{content:"";position:absolute;inset:0;background:var(--tex-track);opacity:.6}
+.cdt-B-bar span{position:relative}
+.cdt-B-t{width:100%;border-collapse:collapse;font:600 15px var(--f-label)}
+.cdt-B-t th{background:var(--slate-dark);color:var(--cream);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px}
+.cdt-B-t td{padding:4px 8px;text-align:center;border-bottom:1px solid rgba(60,68,84,.18)}
+.cdt-B-t td:nth-child(2){text-align:left;font:italic 800 15px var(--f-display);color:var(--slate-dark)}
+.cdt-B-t td:first-child{font:400 15px var(--f-sub);color:var(--red)}
+.cdt-B-edit{margin:10px 12px 8px;display:block;border:0;border-radius:10px;padding:8px;background:var(--cream);color:var(--warn);font:15px var(--f-marker);text-align:center;transform:rotate(-1deg);box-shadow:0 2px 4px rgba(0,0,0,.2);width:calc(100% - 24px)}
+
+.cdt-C-ph{padding:14px;font-family:var(--f-soft);display:flex;flex-direction:column;gap:12px}
+.cdt-C-hero{border-radius:var(--r-lg);background:linear-gradient(135deg,var(--slate-dark),var(--blue));color:#fff;padding:12px 14px;position:relative;overflow:hidden;box-shadow:0 3px 12px rgba(44,52,68,.18)}
+.cdt-C-hero::before{content:"";position:absolute;inset:0;background:var(--tex-track);opacity:.4}
+.cdt-C-hero>*{position:relative}
+.cdt-C-hero h3{margin:2px 0;font:italic 900 22px var(--f-display)}
+.cdt-C-hero span{font:700 12px var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:var(--cream)}
+.cdt-C-c{background:#fff;border-radius:var(--r-lg);box-shadow:0 2px 10px rgba(44,52,68,.15);overflow:hidden}
+.cdt-C-h{padding:8px 14px;font:italic 900 15px var(--f-display);color:var(--red);border-bottom:3px solid var(--orange)}
+.cdt-C-r{display:grid;grid-template-columns:26px 1fr auto;gap:8px;padding:7px 14px;border-bottom:1px solid #eef0f4;font-size:14px}
+.cdt-C-r b:first-child{font-family:var(--f-sub);font-weight:400;color:var(--red)}
+.cdt-C-r b:last-child{font-family:var(--f-sub);font-weight:400;color:var(--blue)}
+.cdt-C-race{display:flex;justify-content:space-between;padding:7px 14px;font-size:13px;border-bottom:1px solid #eef0f4}
+.cdt-C-race span{color:var(--ink-soft)}
+.cdt-C-adm{display:flex;align-items:center;gap:8px;background:#FFF3DC;border-radius:var(--r-md);padding:8px 12px;font-size:13px;border-left:4px solid var(--orange)}
+.cdt-C-adm button{margin-left:auto;border:0;border-radius:var(--r-pill);padding:6px 14px;background:var(--orange);color:#fff;font:800 13px var(--f-soft)}
+.cdt-D-ph{padding:18px 14px 22px;display:flex;flex-direction:column;gap:20px;font:15px/1.35 var(--f-body)}
+.cdt-D-btn{display:block;width:100%;min-height:46px;border:0;border-radius:.6em;font:900 italic 16px var(--f-display);color:#fff;text-transform:uppercase;background:linear-gradient(180deg,#d93a22,var(--red));box-shadow:0 3px 0 #6d0d02}
+.cdt-D-btn.ok{background:linear-gradient(180deg,#0a9a56,var(--green));box-shadow:0 3px 0 #025a31}
+.cdt-D-btn.live{background:linear-gradient(180deg,#f08a1c,var(--orange));box-shadow:0 3px 0 #a45200}
+.cdt-D-chip{display:inline-block;font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:3px 12px;background:var(--green);color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.cdt-D-chip.reg{background:var(--teal-dark)}.cdt-D-chip.live{background:var(--orange)}.cdt-D-chip.pe{background:var(--orange)}
+.cdt-D-back{font:700 13px var(--f-label);letter-spacing:.06em;text-transform:uppercase;min-height:44px;display:flex;align-items:center;color:var(--d-frame)}
+.cdt-D-hero{position:relative;border-radius:14px;overflow:hidden;border:3px solid var(--d-frame);background:var(--d-panel);color:var(--cream)}
+.cdt-D-hero .d-bar{border-radius:0;font-size:17px}
+.cdt-D-hero .in{position:relative;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font:600 13px var(--f-label);letter-spacing:.06em;text-transform:uppercase}
+.cdt-D-box{border-radius:14px;overflow:hidden;border:3px solid var(--d-frame);background:var(--d-note)}
+.cdt-D-box .d-bar{border-radius:0;font-size:14px}
+.cdt-D-r{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:7px 14px;min-height:42px;border-bottom:1px dashed rgba(4,92,76,.35);font:600 15px var(--f-label)}
+.cdt-D-r>b:first-child{font:900 italic 18px var(--f-display);color:var(--d-accent)}
+.cdt-D-r>b:last-child{font:400 20px var(--f-sub)}
+.cdt-D-race{display:flex;justify-content:space-between;padding:8px 14px;min-height:42px;align-items:center;border-bottom:1px dashed rgba(4,92,76,.35);font:600 14px var(--f-label)}
+.cdt-D-race span{color:var(--ink-soft)}
+.cdt-D-adm{margin-top:4px}
+.cdt-D-adm button{display:block;margin-top:6px;min-height:44px;width:100%;border:2px dashed var(--d-accent);border-radius:10px;background:transparent;color:var(--d-accent);font:700 14px var(--f-label);letter-spacing:.06em;text-transform:uppercase}
+</style>
+<section class="component" id="c-championship-detail" data-group="Championship, registration & history">
+  <h2>Championship detail (closed)</h2>
+  <p class="c-desc">Closed championship: header, final standings, race results summary per date and the admin-only "Corregir resultados" entry.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="championship-detail-A">
+      <div class="p-head"><b>A</b><span>Ludoya event-detail style: back link, header, pill tabs (Clasificación / Carreras), dashed admin action.</span></div>
+      <div class="stage"><div class="phone"><div class="cdt-A-ph">
+        <div class="cdt-A-back">← Volver al historial</div>
+        <div class="cdt-A-hd"><small>Terminado · 30 ene 2027</small><h3>Campeonato Monza · Temp. 3</h3></div>
+        <div class="cdt-A-tabs"><span class="on">Clasificación</span><span>Carreras</span></div>
+        <div><div class="cdt-A-r"><b>1</b><span>Nuvolari</span><b>86</b></div><div class="cdt-A-r"><b>2</b><span>Ayrton</span><b>81</b></div><div class="cdt-A-r"><b>3</b><span>Lauda</span><b>77</b></div><div class="cdt-A-r"><b>4</b><span>Fangio</span><b>70</b></div><div class="cdt-A-r"><b>5</b><span>Senna</span><b>66</b></div></div>
+        <div class="cdt-A-adm">✎ Corregir resultados (admin)</div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="championship-detail-B">
+      <div class="p-head"><b>B</b><span>Slate title plate, framed standings and race boxes, sticky-note style admin correction.</span></div>
+      <div class="stage"><div class="phone tex-paper"><div class="cdt-B-ph">
+        <div class="cdt-B-hero"><small>Campeonato terminado</small><h3>MONZA '27</h3></div>
+        <div class="cdt-B-box"><div class="cdt-B-bar"><span>Clasificación final</span></div>
+          <table class="cdt-B-t"><tr><th>#</th><th>Piloto</th><th>Pts</th></tr><tr><td>1</td><td>Nuvolari</td><td>86</td></tr><tr><td>2</td><td>Ayrton</td><td>81</td></tr><tr><td>3</td><td>Lauda</td><td>77</td></tr><tr><td>4</td><td>Fangio</td><td>70</td></tr></table></div>
+        <div class="cdt-B-box"><div class="cdt-B-bar"><span>Carreras</span></div>
+          <table class="cdt-B-t"><tr><th>Carrera</th><th>Ganador</th><th>Circuito</th></tr><tr><td>1</td><td>Ayrton</td><td>Monza</td></tr><tr><td>2</td><td>Nuvolari</td><td>Suzuka</td></tr></table>
+          <button class="cdt-B-edit">✎ corregir resultados (admin)</button></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="championship-detail-C">
+      <div class="p-head"><b>C</b><span>Gradient cover, stacked white cards for standings and races, admin strip with action button.</span></div>
+      <div class="stage"><div class="phone tex-paper"><div class="cdt-C-ph">
+        <div class="cdt-C-hero"><span>Terminado · 30 ene 2027</span><h3>Campeonato Monza</h3><span>24 pilotos · 4 fechas</span></div>
+        <div class="cdt-C-c"><div class="cdt-C-h">Clasificación final</div><div class="cdt-C-r"><b>1</b><span>Nuvolari</span><b>86</b></div><div class="cdt-C-r"><b>2</b><span>Ayrton</span><b>81</b></div><div class="cdt-C-r"><b>3</b><span>Lauda</span><b>77</b></div><div class="cdt-C-r"><b>4</b><span>Fangio</span><b>70</b></div></div>
+        <div class="cdt-C-c"><div class="cdt-C-h">Resultados por carrera</div><div class="cdt-C-race"><b>Fecha 1 · Monza</b><span>Ganó Ayrton</span></div><div class="cdt-C-race"><b>Fecha 2 · Suzuka</b><span>Ganó Nuvolari</span></div></div>
+        <div class="cdt-C-adm">Solo admin <button>Corregir</button></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="championship-detail-D">
+      <div class="p-head"><b>D</b><span>Chapter-style page: title bar with date strip, one barred box per section, admin correction as a taped note.</span></div>
+      <div class="stage"><div class="phone d-page dt-green"><div class="cdt-D-ph">
+        <div class="cdt-D-back">← Volver al historial</div>
+        <div class="cdt-D-hero"><div class="d-bar"><span class="d-title">Campeonato Monza · Temp. 3</span></div><div class="in"><i class="d-halftone"></i><span>Terminado · 30 ene 2027</span><span>24 pilotos</span></div></div>
+        <div class="cdt-D-box"><div class="d-bar"><span class="d-title">Clasificación final</span></div>
+          <div class="cdt-D-r"><b>1</b><span>Nuvolari</span><b>86</b></div><div class="cdt-D-r"><b>2</b><span>Ayrton</span><b>81</b></div><div class="cdt-D-r"><b>3</b><span>Lauda</span><b>77</b></div><div class="cdt-D-r"><b>4</b><span>Fangio</span><b>70</b></div><div class="cdt-D-r"><b>5</b><span>Senna</span><b>66</b></div></div>
+        <div class="cdt-D-box"><div class="d-bar"><span class="d-title">Resultados por carrera</span></div>
+          <div class="cdt-D-race"><b>Fecha 1 · Monza</b><span>Ganó Ayrton</span></div><div class="cdt-D-race"><b>Fecha 2 · Suzuka</b><span>Ganó Nuvolari</span></div></div>
+        <div class="d-note cdt-D-adm"><span class="d-label">Solo admin</span><button>✎ Corregir resultados</button></div>
+      </div></div></div>
+    </article>
+  </div>
+</section>

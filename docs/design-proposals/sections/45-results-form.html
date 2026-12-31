@@ -1,0 +1,103 @@
+<style>
+.rf-av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font:800 11px var(--f-soft);flex:none;width:28px;height:28px}
+.rf-A-root{background:#F3F5F9;padding:12px;font-family:var(--f-soft);color:var(--ink)}
+.rf-A-card{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(30,40,60,.1);padding:12px 12px 14px}
+.rf-A-card h4{margin:0 0 10px;font:800 14px var(--f-soft)}
+.rf-A-r{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #EDF0F5;flex-wrap:wrap}
+.rf-A-r:first-of-type{border:0}
+.rf-A-r .n{font:800 14px var(--f-soft);width:84px}
+.rf-A-seg{display:flex;gap:4px;flex:1;justify-content:flex-end}
+.rf-A-seg i{width:30px;height:32px;border-radius:9px;background:#EEF1F6;font:800 14px/32px var(--f-soft);text-align:center;font-style:normal;color:var(--ink-soft)}
+.rf-A-seg i.on{background:var(--orange);color:#fff}.rf-A-seg i.x{background:#E9EDF3;color:#BBC2CE;text-decoration:line-through}
+.rf-A-seg i.err{background:#fde2e2;color:var(--warn);box-shadow:inset 0 0 0 2px var(--warn)}
+.rf-A-err{font:700 12px var(--f-soft);color:var(--warn);background:#fde2e2;border-radius:10px;padding:6px 10px;margin-top:8px}
+.rf-A-btn{display:block;text-align:center;background:var(--orange);color:#fff;font:800 14px var(--f-soft);border-radius:12px;padding:11px;margin-top:10px}
+.rf-A-btn.dis{background:#D4D9E2;color:#fff}
+
+.rf-B-root{padding:14px;font-family:var(--f-body);color:var(--ink)}
+.rf-B-box{border:3px solid var(--slate);background:var(--paper-2);border-radius:6px}
+.rf-B-bar{background:var(--grad-heat);color:#fff;font:900 italic 15px var(--f-display);text-transform:uppercase;padding:6px 12px;display:flex;justify-content:space-between}
+.rf-B-bar small{font:600 12px var(--f-label);letter-spacing:.1em}
+.rf-B-slot{display:flex;align-items:center;gap:10px;padding:7px 12px;border-bottom:1px dashed #c9c3b2}
+.rf-B-slot .pos{width:38px;height:38px;background:var(--slate);color:var(--cream);font:900 italic 20px/38px var(--f-display);text-align:center;border-radius:4px;transform:skewX(-8deg)}
+.rf-B-slot:nth-child(2) .pos{background:var(--gold);color:var(--ink)}
+.rf-B-slot .sel{flex:1;border:2px solid var(--slate);border-radius:4px;background:#fff;padding:7px 10px;font:700 15px var(--f-label);letter-spacing:.05em;text-transform:uppercase;display:flex;justify-content:space-between}
+.rf-B-slot .sel.empty{color:#9b9a92;border-style:dashed}
+.rf-B-foot{padding:10px 12px;display:flex;gap:10px;align-items:center}
+.rf-B-foot .b{background:var(--red);color:#fff;font:900 italic 15px var(--f-display);text-transform:uppercase;padding:8px 16px;border-radius:4px}
+.rf-B-foot span{font:400 13px var(--f-marker);color:var(--red)}
+
+.rf-C-root{padding:12px;font-family:var(--f-body);color:var(--cream)}
+.rf-C-hd{font:900 italic 17px var(--f-display);text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between}
+.rf-C-hd small{font:700 11px var(--f-label);letter-spacing:.12em;color:var(--pale-blue);align-self:center}
+.rf-C-r{display:flex;align-items:center;gap:8px;background:var(--night-card);border:1px solid #27405a;border-radius:12px;padding:7px 8px;margin-bottom:6px}
+.rf-C-r.cur{border-color:var(--orange);box-shadow:0 0 0 2px rgba(228,116,4,.3)}
+.rf-C-n{width:30px;height:30px;border-radius:8px;background:#274560;font:400 16px/30px var(--f-sub);text-align:center}
+.rf-C-r.ok .rf-C-n{background:var(--teal-dark)}
+.rf-C-nm{flex:1;font:800 15px var(--f-body)}
+.rf-C-ar{display:flex;gap:4px}
+.rf-C-ar i{width:30px;height:30px;border-radius:8px;background:#0d1c27;border:1px solid #27405a;text-align:center;line-height:28px;font-style:normal;color:var(--pale-blue)}
+.rf-C-pad{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:var(--cream);color:var(--ink);padding:10px;border-radius:14px;margin-top:8px}
+.rf-C-pad span{background:#fff;border:2px solid var(--slate);border-radius:8px;text-align:center;font:400 17px/36px var(--f-sub)}
+.rf-C-pad span.x{opacity:.3;text-decoration:line-through}.rf-C-pad span.on{background:var(--orange);color:#fff;border-color:var(--red)}
+.rf-C-pad p{grid-column:1/-1;margin:0;font:700 12px var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.rf-D-root{padding:16px 14px 18px;display:flex;flex-direction:column;gap:18px;font:500 15px/1.35 var(--f-label)}
+.rf-D-bar{font-size:15px}
+.rf-D-chip{position:relative;z-index:1;margin-left:auto;font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.5);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.rf-D-pnl{background:rgba(255,255,255,.6);border:2px solid color-mix(in srgb,var(--d-bar) 45%,transparent);border-radius:.8em;padding:10px 12px;margin-top:8px;position:relative}
+.rf-D-av{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:2px solid #fff;font:800 12px var(--f-soft);color:#fff;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.rf-D-btn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:.6em;border:2px solid var(--d-bar-dk);background:linear-gradient(180deg,var(--d-accent),color-mix(in srgb,var(--d-accent) 70%,#000));color:#fff;font:900 italic 16px var(--f-display);text-transform:uppercase;letter-spacing:.03em;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.rf-D-btn.dis{background:#b9b6a8;border-color:#8c8a7e;color:#f4f0e8;box-shadow:none}
+.rf-D-lbl{font:700 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+.rf-D-s{display:flex;align-items:center;gap:10px;padding:5px 0}
+.rf-D-s .d-dot{width:2.2em;height:2.2em;margin:0;flex:none;text-align:center;color:#fff;font:900 italic 18px/2.2em var(--f-display);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.rf-D-sel{flex:1;min-height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border:2px solid var(--d-frame);border-radius:.6em;background:#fff;font:700 16px var(--f-label)}
+.rf-D-sel.e{border-style:dashed;color:#8a8a80;background:#ffffffaa}.rf-D-sel.x{border-color:#881A1F;background:#fde2e2;color:#881A1F;box-shadow:inset 4px 0 0 #881A1F}
+.rf-D-ft{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:8px}.rf-D-ft .rf-D-btn{flex:none;padding:0 18px}
+.rf-D-ft .d-sticker{font-size:16px}
+.rf-D-er{margin-top:8px;padding:6px 10px}.rf-D-er .d-body{color:#881A1F;font-weight:700}
+</style>
+<section class="component" id="c-results-form" data-group="Live championship, results &amp; admin">
+  <h2>Results form</h2>
+  <p class="c-desc">Enter the finishing positions of a race for one table: one position per player, no duplicates. States: partial, duplicate error, ready to save. <code>src/modules/results</code>.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="results-form-A">
+      <div class="p-head"><b>A</b><span>One row per player with an inline segmented 1-N position picker; used numbers are struck out.</span></div>
+      <div class="stage"><div class="phone"><div class="rf-A-root tex-paper"><div class="rf-A-card"><h4>Carrera 3 · Mesa 2</h4>
+        <div class="rf-A-r"><span class="rf-av" style="background:#881A1F">F</span><span class="n">Fangio</span><div class="rf-A-seg"><i class="on">1</i><i class="x">2</i><i>3</i><i>4</i></div></div>
+        <div class="rf-A-r"><span class="rf-av" style="background:#047C44">A</span><span class="n">Ayrton</span><div class="rf-A-seg"><i class="x">1</i><i class="on">2</i><i>3</i><i>4</i></div></div>
+        <div class="rf-A-r"><span class="rf-av" style="background:#273777">P</span><span class="n">Prost</span><div class="rf-A-seg"><i class="err">1</i><i class="x">2</i><i>3</i><i>4</i></div></div>
+        <div class="rf-A-r"><span class="rf-av" style="background:#4DA1A1">S</span><span class="n">Senna</span><div class="rf-A-seg"><i>1</i><i class="x">2</i><i>3</i><i>4</i></div></div>
+        <div class="rf-A-err">Posición 1 repetida: Fangio y Prost.</div><span class="rf-A-btn dis">Guardar resultados</span></div></div></div></div>
+    </article>
+    <article class="proposal" data-id="results-form-B">
+      <div class="p-head"><b>B</b><span>Podium-slot order: pick WHO finished in each place (1st, 2nd, ...) from selects, scoresheet style.</span></div>
+      <div class="stage"><div class="phone"><div class="rf-B-root tex-paper-warm"><div class="rf-B-box"><div class="rf-B-bar">Resultados · Mesa 2<small>C3 MONZA</small></div>
+        <div class="rf-B-slot"><span class="pos">1º</span><span class="sel">Fangio <span>▾</span></span></div>
+        <div class="rf-B-slot"><span class="pos">2º</span><span class="sel">Ayrton <span>▾</span></span></div>
+        <div class="rf-B-slot"><span class="pos">3º</span><span class="sel empty">Elegir piloto… <span>▾</span></span></div>
+        <div class="rf-B-slot"><span class="pos">4º</span><span class="sel empty">Elegir piloto… <span>▾</span></span></div>
+        <div class="rf-B-foot"><span class="b">Guardar</span><span>Faltan 2 posiciones</span></div></div></div></div></div>
+    </article>
+    <article class="proposal" data-id="results-form-C">
+      <div class="p-head"><b>C</b><span>Ordered list with up/down arrows (reorder) + a number pad to assign the selected player; all-valid state.</span></div>
+      <div class="stage"><div class="phone"><div class="rf-C-root tex-night">
+        <div class="rf-C-hd">Mesa 2 · C3<small>ORDEN DE LLEGADA</small></div>
+        <div class="rf-C-r ok"><span class="rf-C-n">1</span><span class="rf-C-nm">Fangio</span><span class="rf-C-ar"><i>▲</i><i>▼</i></span></div>
+        <div class="rf-C-r ok cur"><span class="rf-C-n">2</span><span class="rf-C-nm">Ayrton</span><span class="rf-C-ar"><i>▲</i><i>▼</i></span></div>
+        <div class="rf-C-r ok"><span class="rf-C-n">3</span><span class="rf-C-nm">Prost</span><span class="rf-C-ar"><i>▲</i><i>▼</i></span></div>
+        <div class="rf-C-r ok"><span class="rf-C-n">4</span><span class="rf-C-nm">Senna</span><span class="rf-C-ar"><i>▲</i><i>▼</i></span></div>
+        <div class="rf-C-pad"><p>Asignar posición a Ayrton</p><span class="x">1</span><span class="on">2</span><span class="x">3</span><span class="x">4</span><span style="opacity:.2">5</span><span style="opacity:.2">6</span></div>
+        <div style="margin-top:10px;text-align:center;background:var(--grad-heat);color:#fff;font:900 italic 15px var(--f-display);text-transform:uppercase;padding:11px;border-radius:12px">Guardar resultados ✓</div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="results-form-D">
+      <div class="p-head"><b>D</b><span>Podium-slot form (pick who finished in each place) with round red position badges; shows partial, duplicate error and ready states.</span></div>
+      <div class="stage"><div class="phone"><div class="rf-D-root d-page dt-steel">
+<div><div class="d-bar rf-D-bar"><span class="d-title">Resultados · Mesa 2</span><span class="rf-D-chip">C3 Monza</span></div><div class="rf-D-pnl"><div class="rf-D-s"><span class="d-dot">1º</span><span class="rf-D-sel ">Fangio<span>▾</span></span></div><div class="rf-D-s"><span class="d-dot">2º</span><span class="rf-D-sel ">Ayrton<span>▾</span></span></div><div class="rf-D-s"><span class="d-dot">3º</span><span class="rf-D-sel e">Elegir piloto…<span>▾</span></span></div><div class="rf-D-s"><span class="d-dot">4º</span><span class="rf-D-sel e">Elegir piloto…<span>▾</span></span></div><div class="rf-D-ft"><span class="rf-D-btn dis">Guardar</span><span class="d-sticker">Faltan 2 posiciones</span></div></div></div>
+<div><div class="d-bar rf-D-bar"><span class="d-title">Posición repetida</span><span class="rf-D-chip">Error</span></div><div class="rf-D-pnl"><div class="rf-D-s"><span class="d-dot">1º</span><span class="rf-D-sel ">Fangio<span>▾</span></span></div><div class="rf-D-s"><span class="d-dot">2º</span><span class="rf-D-sel ">Ayrton<span>▾</span></span></div><div class="rf-D-s"><span class="d-dot">3º</span><span class="rf-D-sel x">Fangio<span>▾</span></span></div><div class="rf-D-s"><span class="d-dot">4º</span><span class="rf-D-sel ">Senna<span>▾</span></span></div><div class="d-note rf-D-er"><span class="d-body">Fangio aparece en 1º y 3º. Cada piloto, una posición.</span></div><div class="rf-D-ft"><span class="rf-D-btn dis">Guardar</span></div></div></div>
+<div><div class="d-bar rf-D-bar"><span class="d-title">Listo para guardar</span><span class="rf-D-chip">✓ Válido</span></div><div class="rf-D-pnl"><div class="rf-D-s"><span class="d-dot">1º</span><span class="rf-D-sel ">Fangio<span>▾</span></span></div><div class="rf-D-s"><span class="d-dot">2º</span><span class="rf-D-sel ">Ayrton<span>▾</span></span></div><div class="rf-D-s"><span class="d-dot">3º</span><span class="rf-D-sel ">Prost<span>▾</span></span></div><div class="rf-D-s"><span class="d-dot">4º</span><span class="rf-D-sel ">Senna<span>▾</span></span></div><div class="rf-D-ft"><span class="rf-D-btn">Guardar resultados ✓</span></div></div></div>
+      </div></div></div>
+    </article>
+  </div>
+</section>

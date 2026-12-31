@@ -1,0 +1,99 @@
+<style>
+.cc-A-root{background:#F3F5F9;padding:12px;font-family:var(--f-soft);color:var(--ink);display:flex;flex-direction:column;gap:10px}
+.cc-A-card{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(30,40,60,.1);padding:12px 14px}
+.cc-A-card h4{margin:0 0 8px;font:800 14px var(--f-soft);display:flex;justify-content:space-between}
+.cc-A-card h4 small{font-weight:700;color:var(--ink-soft)}
+.cc-A-ch{display:flex;flex-wrap:wrap;gap:6px}
+.cc-A-ch span{font:700 13px var(--f-soft);background:#EEF1F6;border-radius:99px;padding:5px 12px}
+.cc-A-ch span.t{background:#E3EEFB;color:var(--blue-bright)}.cc-A-ch span.w{background:#E0F4E8;color:var(--green)}.cc-A-ch span.r{background:#FFF1E0;color:#B35A00}
+.cc-A-add{display:block;margin-top:10px;text-align:center;border:2px dashed var(--orange);color:var(--orange);border-radius:12px;padding:8px;font:800 13px var(--f-soft)}
+.cc-A-pick{background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.18);overflow:hidden}
+.cc-A-pick .s{padding:9px 14px;background:#EEF1F6;font:700 13px var(--f-soft);color:var(--ink-soft)}
+.cc-A-pick .o{padding:9px 14px;border-top:1px solid #EDF0F5;font-weight:700;font-size:14px;display:flex;justify-content:space-between}
+.cc-A-pick .o.on{background:#FFF1E0}
+
+.cc-B-root{padding:14px;font-family:var(--f-body);color:var(--ink);display:flex;flex-direction:column;gap:14px}
+.cc-B-box{border:3px solid var(--slate);background:var(--paper-2);border-radius:6px}
+.cc-B-bar{background:var(--grad-heat);color:#fff;font:900 italic 15px var(--f-display);text-transform:uppercase;padding:6px 12px}
+.cc-B-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.cc-B-tk{background:var(--cream);border:2px solid var(--slate);border-radius:4px;padding:8px 10px;position:relative;box-shadow:2px 3px 0 rgba(0,0,0,.15)}
+.cc-B-tk::before,.cc-B-tk::after{content:"";position:absolute;top:50%;width:10px;height:10px;border-radius:50%;background:var(--paper-2);border:2px solid var(--slate)}
+.cc-B-tk::before{left:-7px}.cc-B-tk::after{right:-7px}
+.cc-B-tk small{display:block;font:700 11px var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.cc-B-tk b{font:900 italic 16px var(--f-display);color:var(--blue);text-transform:uppercase}
+.cc-B-tk.n b{color:var(--red)}
+.cc-B-sel{margin:0 12px 12px;border:2px solid var(--slate);border-radius:4px;background:#fff;padding:7px 10px;font:700 14px var(--f-label);letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between}
+.cc-B-stk{font:400 14px var(--f-marker);color:var(--red);padding:0 12px 10px;display:block;transform:rotate(-2deg)}
+
+.cc-C-root{padding:12px;font-family:var(--f-body);color:var(--cream);display:flex;flex-direction:column;gap:12px}
+.cc-C-hd{display:flex;align-items:center;justify-content:space-between}
+.cc-C-hd b{font:900 italic 17px var(--f-display);text-transform:uppercase}
+.cc-C-hd span{font:700 11px var(--f-label);letter-spacing:.12em;color:var(--pale-blue);text-transform:uppercase}
+.cc-C-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cc-C-c{background:var(--night-card);border:1px solid #27405a;border-radius:12px;padding:8px 4px 8px;text-align:center}
+.cc-C-ic{width:34px;height:34px;margin:0 auto 4px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;background:#274560}
+.cc-C-c.w .cc-C-ic{background:#1A6B6B}.cc-C-c.r .cc-C-ic{background:#7a3a05}
+.cc-C-c b{display:block;font:800 12px var(--f-body);line-height:1.15}
+.cc-C-c small{font:700 9px var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:var(--pale-blue)}
+.cc-C-c.add{border-style:dashed;color:var(--orange);display:flex;flex-direction:column;justify-content:center;font:800 24px var(--f-sub)}
+.cc-C-sheet{background:var(--cream);color:var(--ink);border-radius:16px 16px 0 0;padding:10px 14px 14px;margin:0 -12px -12px}
+.cc-C-sheet h5{margin:0 0 8px;font:900 italic 15px var(--f-display);text-transform:uppercase}
+.cc-C-sheet div{display:flex;gap:6px;flex-wrap:wrap}
+.cc-C-sheet span{font:700 13px var(--f-label);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:8px;background:#fff;border:2px solid var(--slate)}
+.cc-C-sheet span.on{background:var(--orange);border-color:var(--red);color:#fff}
+.cc-D-root{padding:16px 14px 18px;display:flex;flex-direction:column;gap:18px;font:500 15px/1.35 var(--f-label)}
+.cc-D-bar{font-size:15px}
+.cc-D-chip{position:relative;z-index:1;margin-left:auto;font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.5);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.cc-D-pnl{background:rgba(255,255,255,.6);border:2px solid color-mix(in srgb,var(--d-bar) 45%,transparent);border-radius:.8em;padding:10px 12px;margin-top:8px;position:relative}
+.cc-D-av{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:2px solid #fff;font:800 12px var(--f-soft);color:#fff;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.cc-D-btn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:.6em;border:2px solid var(--d-bar-dk);background:linear-gradient(180deg,var(--d-accent),color-mix(in srgb,var(--d-accent) 70%,#000));color:#fff;font:900 italic 16px var(--f-display);text-transform:uppercase;letter-spacing:.03em;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.cc-D-btn.dis{background:#b9b6a8;border-color:#8c8a7e;color:#f4f0e8;box-shadow:none}
+.cc-D-lbl{font:700 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+.cc-D-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cc-D-c{border:2px solid var(--d-bar-dk);border-radius:.7em;background:var(--d-note);overflow:hidden;box-shadow:2px 3px 0 rgba(0,0,0,.18);min-height:64px}
+.cc-D-c small{display:block;padding:2px 8px;font:700 11px var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--k,var(--d-bar))}
+.cc-D-c b{display:block;padding:6px 8px 8px;font:900 italic 16px/1.1 var(--f-display);color:var(--d-bar-dk);text-transform:uppercase}
+.cc-D-add{min-height:44px;margin-top:10px;border:2px dashed var(--d-accent);border-radius:.7em;display:flex;align-items:center;justify-content:center;color:var(--d-accent);font:800 14px var(--f-label);letter-spacing:.06em;text-transform:uppercase}
+.cc-D-pk{margin-top:8px;border-radius:.8em;overflow:hidden;border:2px solid var(--d-bar-dk);background:var(--d-note)}
+.cc-D-pk .s{padding:5px 12px;background:var(--d-bar-dk);color:var(--d-title1);font:700 12px var(--f-label);letter-spacing:.12em;text-transform:uppercase}
+.cc-D-pk .o{min-height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-top:1px solid #0002;font:700 16px var(--f-label)}
+.cc-D-pk .o.on{background:#fff;color:var(--d-accent)}
+</style>
+<section class="component" id="c-current-cards" data-group="Live championship, results &amp; admin">
+  <h2>Current cards</h2>
+  <p class="c-desc">Cards registered for the current race, shown on the welcome/live view, plus the picker to register one. States: cards by type (circuito/clima/carretera), empty slot to add, picker open. <code>live/CurrentCards.tsx</code>, <code>results/CardPicker.tsx</code>.</p>
+  <div class="proposals">
+    <article class="proposal" data-id="current-cards-A">
+      <div class="p-head"><b>A</b><span>Tinted chips inside a card; picker is a grouped dropdown list.</span></div>
+      <div class="stage"><div class="phone"><div class="cc-A-root tex-paper">
+        <div class="cc-A-card"><h4>Cartas · Carrera 3 <small>Mesa 2</small></h4><div class="cc-A-ch"><span class="t">Lluvia ligera</span><span class="w">Curva cerrada</span><span class="r">Patrocinio Ferro</span><span>Turbo</span></div><span class="cc-A-add">＋ Registrar carta</span></div>
+        <div class="cc-A-pick"><div class="s">Clima</div><div class="o">Soleado</div><div class="o on">Lluvia ligera <span>✓</span></div><div class="s">Carretera</div><div class="o">Curva cerrada</div><div class="o">Recta larga</div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="current-cards-B">
+      <div class="p-head"><b>B</b><span>Ticket-style cards (cream, notched sides) in a framed box; picker is a bordered select.</span></div>
+      <div class="stage"><div class="phone"><div class="cc-B-root tex-paper-warm">
+        <div class="cc-B-box"><div class="cc-B-bar">Cartas de la carrera 3</div>
+          <div class="cc-B-grid"><div class="cc-B-tk"><small>Clima</small><b>Lluvia ligera</b></div><div class="cc-B-tk"><small>Carretera</small><b>Curva cerrada</b></div><div class="cc-B-tk n"><small>Patrocinio</small><b>Ferro</b></div><div class="cc-B-tk n"><small>Mejora</small><b>Turbo</b></div></div>
+          <div class="cc-B-sel"><span>Añadir carta…</span><span>▾</span></div></div>
+        <div class="cc-B-box"><div class="cc-B-bar" style="background:var(--slate)">Cartas de la carrera 4</div><span class="cc-B-stk" style="padding-top:10px">Todavía sin cartas registradas</span></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="current-cards-C">
+      <div class="p-head"><b>C</b><span>Dark 3-column mini-card grid with icons; picker is a bottom sheet of toggle chips.</span></div>
+      <div class="stage"><div class="phone"><div class="cc-C-root tex-night">
+        <div class="cc-C-hd"><b>Cartas en juego</b><span>Carrera 3</span></div>
+        <div class="cc-C-g"><div class="cc-C-c"><div class="cc-C-ic">🌧</div><b>Lluvia ligera</b><small>Clima</small></div><div class="cc-C-c w"><div class="cc-C-ic">↩</div><b>Curva cerrada</b><small>Carretera</small></div><div class="cc-C-c r"><div class="cc-C-ic">★</div><b>Ferro</b><small>Patrocinio</small></div><div class="cc-C-c add">＋</div></div>
+        <div class="cc-C-sheet"><h5>Registrar carta · Clima</h5><div><span>Soleado</span><span class="on">Lluvia ligera</span><span>Niebla</span><span>Viento</span></div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="current-cards-D">
+      <div class="p-head"><b>D</b><span>Game-card tiles with a coloured type band (like the manual card art) in a 2-column grid; picker as a framed list with a dark band per category.</span></div>
+      <div class="stage"><div class="phone"><div class="cc-D-root d-page dt-green">
+<div><div class="d-bar cc-D-bar"><span class="d-title">Cartas de la carrera 3</span><span class="cc-D-chip">Mesa 2</span></div><div class="cc-D-pnl"><div class="cc-D-g"><div class="cc-D-c" style="--k:#047C9C"><small>Clima</small><b>Lluvia ligera</b></div><div class="cc-D-c" style="--k:#045C4C"><small>Carretera</small><b>Curva cerrada</b></div><div class="cc-D-c" style="--k:#C2331F"><small>Patrocinio</small><b>Ferro</b></div><div class="cc-D-c" style="--k:#5b4a8a"><small>Mejora</small><b>Turbo</b></div></div><div class="cc-D-add">＋ Añadir carta…</div></div></div>
+<div><div class="d-bar cc-D-bar"><span class="d-title">Elegir carta · Clima</span></div><div class="cc-D-pk"><div class="s">Clima</div><div class="o">Soleado</div><div class="o on">Lluvia ligera <span class="d-dot" style="margin:0"></span></div><div class="s">Carretera</div><div class="o">Curva cerrada</div><div class="o">Recta larga</div></div></div>
+<div><div class="d-bar cc-D-bar"><span class="d-title">Cartas de la carrera 4</span></div><div class="cc-D-pnl"><span class="d-sticker">Todavía sin cartas registradas</span></div></div>
+      </div></div></div>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,84 @@
+<style>
+.bn-lab{font:700 10px var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:#6b7280;margin:10px 12px 3px}
+.bn-bg{padding:10px 0 12px}
+.bn-ic{width:20px;height:20px;display:block}
+/* A: 5 tabs, icon + label, admin via Más */
+.bn-A{display:flex;background:#fff;height:58px;border-top:1px solid #e3e8ef;font:700 10px var(--f-soft)}
+.bn-A a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#8a93a3}
+.bn-A a.on{color:var(--red)}
+.bn-A a.on .bn-pill{background:rgba(172,20,4,.12);border-radius:var(--r-pill);padding:2px 14px}
+.bn-A .bn-pill{padding:2px 14px;display:flex}
+/* B: labeled caps, dark slate, top notch */
+.bn-B{display:flex;background:var(--slate-dark);height:54px;border-top:3px solid var(--orange);font:700 10px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--cream)}
+.bn-B a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;border-right:1px solid rgba(255,255,255,.12);padding:0 2px}
+.bn-B a:last-child{border:0}
+.bn-B a.on{background:var(--grad-heat);color:#fff;font-style:italic;font-weight:900}
+/* C: floating center action */
+.bn-C{position:relative;display:flex;background:#fff;height:58px;border-radius:18px 18px 0 0;box-shadow:0 -3px 10px rgba(20,30,50,.12);font:700 9px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:#7a8394;margin:0 8px}
+.bn-C a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.bn-C a.on{color:var(--red)}
+.bn-C a.on::after{content:"";width:18px;height:3px;border-radius:3px;background:var(--grad-heat)}
+.bn-C .mid{position:relative}
+.bn-C .mid span.fab{position:absolute;top:-18px;width:46px;height:46px;border-radius:50%;background:var(--grad-heat);display:grid;place-items:center;color:#fff;border:4px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.bn-C .mid em{margin-top:30px;font-style:normal;color:var(--red)}
+.bn-dot{position:relative}
+.bn-dot::after{content:"";position:absolute;top:-2px;right:-4px;width:8px;height:8px;border-radius:50%;background:var(--green);border:2px solid #fff}
+/* D */
+.bn-D{display:flex;padding:10px 4px 6px;gap:3px;min-height:68px;font:700 10px var(--f-label);letter-spacing:.06em;text-transform:uppercase}
+.bn-D a{flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--cream);position:relative;border-radius:.5em;z-index:1}
+.bn-D a.on{background:linear-gradient(180deg,var(--d-bar),var(--d-bar-dk));color:var(--d-title1);border-left:4px solid var(--d-accent);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.bn-D-live{position:absolute;top:5px;right:calc(50% - 20px);width:8px;height:8px;border-radius:50%;background:var(--d-accent);border:2px solid var(--d-panel-dk)}
+</style>
+<section class="component" id="c-bottom-nav" data-group="App shell &amp; foundations">
+  <h2>Bottom navigation</h2>
+  <p class="c-desc">Main sections: Inicio, Campeonato en vivo, Historial, Trofeos, Perfil, Admin (admin only). Shown as player (active = Inicio) and as admin (active = Admin).</p>
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <symbol id="bn-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></symbol>
+    <symbol id="bn-flag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 21V4m0 0h14l-3 4 3 4H5"/></symbol>
+    <symbol id="bn-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+    <symbol id="bn-cup" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 4h10v5a5 5 0 01-10 0zM7 6H3c0 4 2 5 4 5m10-5h4c0 4-2 5-4 5M12 14v4m-4 3h8"/></symbol>
+    <symbol id="bn-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></g></symbol>
+    <symbol id="bn-cog" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10l2 2M19 5l-2 2M7 17l-2 2"/></g></symbol>
+  </defs></svg>
+  <div class="proposals">
+    <article class="proposal" data-id="bottom-nav-A">
+      <div class="p-head"><b>A</b><span>Ludoya-led: icon + small label, active tab in a tinted pill; Trofeos and Admin go under "Más" (5 slots).</span></div>
+      <div class="stage"><div class="phone" style="background:#F1F4F9">
+        <div class="bn-lab">Jugador</div>
+        <div class="bn-A"><a class="on"><span class="bn-pill"><svg class="bn-ic"><use href="#bn-home"/></svg></span>Inicio</a><a><span class="bn-pill bn-dot"><svg class="bn-ic"><use href="#bn-flag"/></svg></span>En vivo</a><a><span class="bn-pill"><svg class="bn-ic"><use href="#bn-clock"/></svg></span>Historial</a><a><span class="bn-pill"><svg class="bn-ic"><use href="#bn-user"/></svg></span>Perfil</a><a><span class="bn-pill"><svg class="bn-ic"><use href="#bn-cog"/></svg></span>Más</a></div>
+        <div class="bn-lab">Admin (Más abre Trofeos / Admin)</div>
+        <div class="bn-A"><a><span class="bn-pill"><svg class="bn-ic"><use href="#bn-home"/></svg></span>Inicio</a><a><span class="bn-pill"><svg class="bn-ic"><use href="#bn-flag"/></svg></span>En vivo</a><a><span class="bn-pill"><svg class="bn-ic"><use href="#bn-clock"/></svg></span>Historial</a><a><span class="bn-pill"><svg class="bn-ic"><use href="#bn-user"/></svg></span>Perfil</a><a class="on"><span class="bn-pill"><svg class="bn-ic"><use href="#bn-cog"/></svg></span>Admin</a></div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="bottom-nav-B">
+      <div class="p-head"><b>B</b><span>HEAT-led: text only, condensed caps in segmented slate bar, active segment = red-orange italic block; all 6 sections visible.</span></div>
+      <div class="stage"><div class="phone tex-paper-warm">
+        <div class="bn-lab">Jugador</div>
+        <div class="bn-B"><a class="on">Inicio</a><a>En vivo</a><a>Historial</a><a>Trofeos</a><a>Perfil</a></div>
+        <div class="bn-lab">Admin</div>
+        <div class="bn-B"><a>Inicio</a><a>En vivo</a><a>Histor.</a><a>Trofeos</a><a>Perfil</a><a class="on">Admin</a></div>
+        <div style="height:10px"></div>
+      </div></div>
+    </article>
+    <article class="proposal" data-id="bottom-nav-C">
+      <div class="p-head"><b>C</b><span>Hybrid: rounded white bar with heat underline for the active tab; "En vivo" is a raised center button with a live dot; Admin joins Perfil.</span></div>
+      <div class="stage"><div class="phone tex-paper">
+        <div class="bn-lab">Jugador</div>
+        <div class="bn-C"><a class="on"><svg class="bn-ic"><use href="#bn-home"/></svg>Inicio</a><a><svg class="bn-ic"><use href="#bn-clock"/></svg>Historial</a><a class="mid"><span class="fab"><svg class="bn-ic"><use href="#bn-flag"/></svg></span><em>En vivo</em></a><a><svg class="bn-ic"><use href="#bn-cup"/></svg>Trofeos</a><a><svg class="bn-ic"><use href="#bn-user"/></svg>Perfil</a></div>
+        <div class="bn-lab">Admin</div>
+        <div class="bn-C"><a><svg class="bn-ic"><use href="#bn-home"/></svg>Inicio</a><a><svg class="bn-ic"><use href="#bn-clock"/></svg>Historial</a><a class="mid"><span class="fab"><svg class="bn-ic"><use href="#bn-flag"/></svg></span><em>En vivo</em></a><a><svg class="bn-ic"><use href="#bn-cup"/></svg>Trofeos</a><a class="on"><svg class="bn-ic"><use href="#bn-cog"/></svg>Admin</a></div>
+        <div style="height:6px"></div>
+      </div></div>
+    </article>
+    <article class="proposal dt-orange" data-id="bottom-nav-D">
+      <div class="p-head"><b>D</b><span>Rulebook-illustration: dark night strip with torn top edge; the active tab is a mini heading bar with gold title and red dot.</span></div>
+      <div class="stage"><div class="phone d-page">
+        <div class="bn-lab">Jugador</div>
+        <div class="bn-D d-night d-torn"><a class="on"><svg class="bn-ic"><use href="#bn-home"/></svg>Inicio</a><a class=""><svg class="bn-ic"><use href="#bn-flag"/></svg>En vivo<i class=bn-D-live></i></a><a class=""><svg class="bn-ic"><use href="#bn-clock"/></svg>Historial</a><a class=""><svg class="bn-ic"><use href="#bn-cup"/></svg>Trofeos</a><a class=""><svg class="bn-ic"><use href="#bn-user"/></svg>Perfil</a></div>
+        <div class="bn-lab">Admin</div>
+        <div class="bn-D d-night d-torn"><a class=""><svg class="bn-ic"><use href="#bn-home"/></svg>Inicio</a><a class=""><svg class="bn-ic"><use href="#bn-flag"/></svg>En vivo<i class=bn-D-live></i></a><a class=""><svg class="bn-ic"><use href="#bn-clock"/></svg>Histor.</a><a class=""><svg class="bn-ic"><use href="#bn-cup"/></svg>Trofeos</a><a class=""><svg class="bn-ic"><use href="#bn-user"/></svg>Perfil</a><a class="on"><svg class="bn-ic"><use href="#bn-cog"/></svg>Admin</a></div>
+        <div style="height:10px"></div>
+      </div></div>
+    </article>
+  </div>
+</section>

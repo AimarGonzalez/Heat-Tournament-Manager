@@ -1,0 +1,74 @@
+<style>
+.tb-row{display:flex;flex-direction:column;gap:10px;width:100%}
+.tb-lab{font:700 10px var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:#6b7280;margin-bottom:3px}
+.tb-bg{padding:12px;border-radius:10px}
+/* A */
+.tb-A-bar{height:52px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:12px;box-shadow:0 1px 3px rgba(20,30,50,.12);font-family:var(--f-soft)}
+.tb-A-logo{width:30px;height:30px;border-radius:9px;background:var(--red);color:#fff;display:grid;place-items:center;font:900 italic 12px var(--f-display)}
+.tb-A-t{font-weight:800;font-size:15px;flex:1}
+.tb-A-btn{border:0;background:var(--red);color:#fff;font:700 13px var(--f-soft);border-radius:var(--r-pill);padding:7px 14px}
+.tb-A-av{width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 13px var(--f-soft)}
+/* B */
+.tb-B-bar{background:var(--grad-heat);position:relative;display:flex;align-items:center;gap:10px;padding:0 12px;height:56px;color:#fff;border-radius:0 0 14px 14px;border-bottom:4px solid var(--slate-dark)}
+.tb-B-bar::before{content:"";position:absolute;inset:0;background:var(--tex-track);opacity:.55;border-radius:inherit}
+.tb-B-bar>*{position:relative}
+.tb-B-t{font:900 italic 17px var(--f-display);text-transform:uppercase;flex:1;line-height:1}
+.tb-B-t small{display:block;font:700 10px var(--f-label);letter-spacing:.18em;font-style:normal}
+.tb-B-btn{background:var(--slate-dark);color:var(--cream);border:2px solid var(--cream);border-radius:8px;font:700 12px var(--f-label);letter-spacing:.12em;text-transform:uppercase;padding:5px 10px}
+.tb-B-usr{background:var(--slate-dark);color:var(--cream);border-radius:8px;padding:4px 10px;font:700 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase}
+/* C */
+.tb-C-bar{height:54px;background:var(--slate-dark);display:flex;align-items:center;gap:10px;padding:0 12px;color:#fff;border-radius:12px;border-bottom:3px solid var(--orange)}
+.tb-C-logo{width:28px;height:28px;border-radius:50%;background:var(--paper);border:3px solid var(--red);flex:none}
+.tb-C-t{font:900 italic 15px var(--f-display);flex:1}
+.tb-C-t span{color:var(--orange)}
+.tb-C-btn{background:var(--orange);color:#fff;border:0;border-radius:8px;font:800 italic 13px var(--f-display);padding:6px 12px}
+.tb-C-chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:var(--r-pill);padding:3px 10px 3px 3px;font:600 12px var(--f-body)}
+.tb-C-chip i{width:24px;height:24px;border-radius:50%;background:var(--cream);color:var(--slate-dark);font:900 11px var(--f-display);display:grid;place-items:center;font-style:normal}
+.tb-C-chip b{font:700 9px var(--f-label);letter-spacing:.1em;background:var(--red);border-radius:4px;padding:1px 5px}
+/* D */
+.tb-D-bar{font-size:14px;min-height:52px;padding-right:.7em;gap:10px}
+.tb-D-logo{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;background:var(--cream);color:var(--d-bar-dk);font:900 italic 13px var(--f-display);display:grid;place-items:center;border:3px solid var(--d-accent);flex:none}
+.tb-D-r{margin-left:auto;position:relative;z-index:1;display:flex;align-items:center;gap:6px}
+.tb-D-btn{min-height:44px;border:2px solid var(--d-bar-dk);background:var(--cream);color:var(--d-bar-dk);font:800 13px var(--f-label);letter-spacing:.12em;text-transform:uppercase;padding:0 14px;border-radius:.5em;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.tb-D-chip{display:flex;align-items:center;gap:6px;min-height:44px;background:var(--cream);color:var(--ink);border-radius:var(--r-pill);padding:0 12px 0 4px;font:700 13px var(--f-label);letter-spacing:.05em;text-transform:uppercase;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.tb-D-chip i{width:30px;height:30px;border-radius:50%;background:var(--d-bar-dk);color:var(--d-title1);display:grid;place-items:center;font:900 italic 12px var(--f-display)}
+.tb-D-chip b{background:var(--d-accent);color:#fff;border-radius:.3em;padding:1px 6px;font:800 10px var(--f-label);letter-spacing:.1em}
+</style>
+<section class="component" id="c-top-bar" data-group="App shell &amp; foundations">
+  <h2>Top bar</h2>
+  <p class="c-desc">Header with logo, title and login state. Shown logged out and logged in (player, and admin).</p>
+  <div class="proposals">
+    <article class="proposal" data-id="top-bar-A">
+      <div class="p-head"><b>A</b><span>Ludoya-led: white floating bar, rounded logo tile, pill login button, avatar when logged in.</span></div>
+      <div class="stage"><div class="phone"><div class="tb-row tb-bg" style="background:#F1F4F9">
+        <div><div class="tb-lab">Sin sesión</div><div class="tb-A-bar"><div class="tb-A-logo">H</div><div class="tb-A-t">HEAT Manager</div><button class="tb-A-btn">Entrar</button></div></div>
+        <div><div class="tb-lab">Jugador</div><div class="tb-A-bar"><div class="tb-A-logo">H</div><div class="tb-A-t">HEAT Manager</div><div class="tb-A-av">N</div></div></div>
+        <div><div class="tb-lab">Admin</div><div class="tb-A-bar"><div class="tb-A-logo">H</div><div class="tb-A-t">HEAT Manager</div><div class="tb-A-av" style="outline:2px solid var(--orange);outline-offset:2px">L</div></div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="top-bar-B">
+      <div class="p-head"><b>B</b><span>HEAT-led: full red-orange track-textured heading bar with italic caps title, "Hola, X" tag.</span></div>
+      <div class="stage"><div class="phone"><div class="tb-row tb-bg tex-paper-warm" style="padding:0 0 12px">
+        <div><div class="tb-lab" style="padding:6px 12px 0">Sin sesión</div><div class="tb-B-bar"><div class="tb-B-t"><small>Campeonato</small>HEAT Manager</div><button class="tb-B-btn">Entrar</button></div></div>
+        <div><div class="tb-lab" style="padding:0 12px">Jugador</div><div class="tb-B-bar"><div class="tb-B-t"><small>Campeonato</small>HEAT Manager</div><span class="tb-B-usr">Hola, Nuvolari</span></div></div>
+        <div><div class="tb-lab" style="padding:0 12px">Admin</div><div class="tb-B-bar"><div class="tb-B-t"><small>Campeonato</small>HEAT Manager</div><span class="tb-B-usr">Lauda · Admin</span></div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal" data-id="top-bar-C">
+      <div class="p-head"><b>C</b><span>Hybrid: dark slate bar, orange underline, italic wordmark; user shown as avatar+name pill, orange Entrar button.</span></div>
+      <div class="stage"><div class="phone"><div class="tb-row tb-bg tex-paper">
+        <div><div class="tb-lab">Sin sesión</div><div class="tb-C-bar"><div class="tb-C-logo"></div><div class="tb-C-t">HEAT <span>Manager</span></div><button class="tb-C-btn">Entrar</button></div></div>
+        <div><div class="tb-lab">Jugador</div><div class="tb-C-bar"><div class="tb-C-logo"></div><div class="tb-C-t">HEAT <span>Manager</span></div><div class="tb-C-chip"><i>N</i>Nuvolari</div></div></div>
+        <div><div class="tb-lab">Admin</div><div class="tb-C-bar"><div class="tb-C-logo"></div><div class="tb-C-t">HEAT <span>Manager</span></div><div class="tb-C-chip"><i>L</i>Lauda <b>ADMIN</b></div></div></div>
+      </div></div></div>
+    </article>
+    <article class="proposal dt-blue" data-id="top-bar-D">
+      <div class="p-head"><b>D</b><span>Rulebook-illustration: the bar is the manual heading bar (coloured tab, tyre-track end, italic gradient title) on mottled paper.</span></div>
+      <div class="stage"><div class="phone d-page"><div class="tb-row tb-bg">
+        <div><div class="tb-lab">Sin sesión</div><div class="tb-D-bar d-bar"><span class="tb-D-logo">H</span><span class="d-title">HEAT Manager</span><span class="tb-D-r"><button class="tb-D-btn">Entrar</button></span></div></div>
+        <div><div class="tb-lab">Jugador</div><div class="tb-D-bar d-bar"><span class="tb-D-logo">H</span><span class="d-title">HEAT Manager</span><span class="tb-D-r"><span class="tb-D-chip"><i>N</i>Nuvolari</span></span></div></div>
+        <div><div class="tb-lab">Admin</div><div class="tb-D-bar d-bar"><span class="tb-D-logo">H</span><span class="d-title">HEAT Manager</span><span class="tb-D-r"><span class="tb-D-chip"><i>L</i>Lauda <b>ADMIN</b></span></span></div></div>
+      </div></div></div>
+    </article>
+  </div>
+</section>
