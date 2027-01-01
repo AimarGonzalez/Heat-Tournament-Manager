@@ -36,4 +36,3 @@ Process to follow (and to resume in a new session): see `PROCESS.md`.
 
 ## Pending outside the components
 - Decide what to do with commit `a784947` (~320 MB of reference captures, may contain personal data) before any `git push`. Nothing is pushed yet.
-- `02-top-bar/02-top-bar.html` is untracked: commit it once a top-bar option is chosen.
