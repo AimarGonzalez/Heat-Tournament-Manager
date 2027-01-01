@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Paleta · marca activa</title><link rel="stylesheet" href="shared.css"><style>
+.wrap{max-width:none}.g{display:grid;grid-template-columns:repeat(8,150px);gap:12px 12px;margin:8px 0 20px}
+.c{background:#fff;border-radius:10px;padding:8px 0 4px;display:flex;flex-direction:column;align-items:center;gap:5px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.pill{width:110px;height:44px;position:relative;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 12px var(--f-label);letter-spacing:.05em;text-transform:uppercase}
+.pill .tr{position:absolute;inset:0;background:url("assets/tyre-bar-dark.png") -404px center/auto 100% no-repeat}
+.pill .fd{position:absolute;inset:0;background:var(--fade);image-rendering:pixelated}
+.pill .ol{position:absolute;inset:0;background:var(--svg) 0 0/110px 44px no-repeat}
+.pill>*:not(.tr):not(.fd):not(.ol){position:relative;z-index:1}.pill svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.n{font:800 13px var(--f-display)}.h{font:600 10.5px ui-monospace,monospace;color:#555;text-align:center;line-height:1.3}
+h2.t{font:900 italic 20px var(--f-display);margin:14px 0 0;border-bottom:4px solid var(--orange);display:inline-block}
+</style></head><body><svg width="0" height="0" style="position:absolute" id="defs"></svg><div class="wrap"><h1 id="ti">01 · Menú inferior: paleta de la marca activa · gradiente del neumático ${G}</h1><div id="r"></div></div><script>
+const P=[{"name": "dark-1", "tag": "dark", "fill": "#E72323", "tread": "#680808", "text": "#FFFFFF", "hue": 0}, {"name": "dark-2", "tag": "dark", "fill": "#E76423", "tread": "#682808", "text": "#FFFFFF", "hue": 20}, {"name": "dark-3", "tag": "dark", "fill": "#E9AF01", "tread": "#87680D", "text": "#FFFFFF", "hue": 45}, {"name": "dark-4", "tag": "dark", "fill": "#1A9931", "tread": "#0B4616", "text": "#FFFFFF", "hue": 131}, {"name": "dark-5", "tag": "dark", "fill": "#2385B3", "tread": "#0D4F6E", "text": "#FFFFFF", "hue": 199}, {"name": "dark-6", "tag": "dark", "fill": "#6A80E2", "tread": "#163CE3", "text": "#FFFFFF", "hue": 229}, {"name": "dark-7", "tag": "dark", "fill": "#B86AE2", "tread": "#6F12A1", "text": "#FFFFFF", "hue": 279}, {"name": "dark-8", "tag": "dark", "fill": "#474747", "tread": "#0F0F0F", "text": "#FFFFFF", "hue": null}, {"name": "medium-1", "tag": "medium", "fill": "#FEB9B9", "tread": "#E58080", "text": "#1A1919", "hue": 0}, {"name": "medium-2", "tag": "medium", "fill": "#FED8B4", "tread": "#EEA968", "text": "#1A1919", "hue": 29}, {"name": "medium-3", "tag": "medium", "fill": "#FEEBB4", "tread": "#EECD68", "text": "#1A1919", "hue": 45}, {"name": "medium-4", "tag": "medium", "fill": "#D7F3C4", "tread": "#8BC266", "text": "#1A1919", "hue": 96}, {"name": "medium-5", "tag": "medium", "fill": "#D5EBF6", "tread": "#9EC4D6", "text": "#1A1919", "hue": 200}, {"name": "medium-6", "tag": "medium", "fill": "#C4CCF3", "tread": "#6677C2", "text": "#1A1919", "hue": 229}, {"name": "medium-7", "tag": "medium", "fill": "#EBD5F6", "tread": "#C49ED6", "text": "#1A1919", "hue": 280}, {"name": "medium-8", "tag": "medium", "fill": "#C4C4C4", "tread": "#8A8A8A", "text": "#1A1919", "hue": null}, {"name": "light-1", "tag": "light", "fill": "#FFA8A8", "tread": "#FEF6F6", "text": "#1A1919", "hue": 0}, {"name": "light-2", "tag": "light", "fill": "#FFCEA8", "tread": "#FEF9F6", "text": "#1A1919", "hue": 26}, {"name": "light-3", "tag": "light", "fill": "#FFE9A8", "tread": "#FEFCF6", "text": "#1A1919", "hue": 45}, {"name": "light-4", "tag": "light", "fill": "#9EE6A0", "tread": "#F6FEF7", "text": "#1A1919", "hue": 122}, {"name": "light-5", "tag": "light", "fill": "#9EE1E6", "tread": "#F6FDFE", "text": "#1A1919", "hue": 184}, {"name": "light-6", "tag": "light", "fill": "#9EBCE6", "tread": "#F6F9FE", "text": "#1A1919", "hue": 215}, {"name": "light-7", "tag": "light", "fill": "#C49EE6", "tread": "#FAF6FE", "text": "#1A1919", "hue": 272}, {"name": "light-8", "tag": "light", "fill": "#C4C4C4", "tread": "#FAFAFA", "text": "#1A1919", "hue": null}];
+const flag='<svg viewBox="0 0 24 24"><path d="M5 21V3"/><path d="M5 4h14v9H5"/><path d="M5 4h3.5v3H5zM12 4h3.5v3H12zM8.5 7H12v3H8.5zM15.5 7H19v3h-3.5zM5 10h3.5v3H5zM12 10h3.5v3H12z" fill="currentColor" stroke="none"/></svg>';
+const pts='7.62,1.5 102.38,1.5 108.5,7.62 108.5,36.38 102.38,42.5 7.62,42.5 1.5,36.38 1.5,7.62';
+const svg=c=>"url('data:image/svg+xml;base64,"+btoa(`<svg xmlns='http://www.w3.org/2000/svg' width='110' height='44'><polygon points='${pts}' fill='none' stroke='${c}' stroke-width='3'/></svg>`)+"')";
+const rgba=(h,a)=>`rgba(${[1,3,5].map(i=>parseInt(h.substr(i,2),16))},${a})`;
+const ST=[[0,.5],[10,0],[80,0],[100,.8]];
+const cov=x=>{for(let k=1;k<ST.length;k++)if(x<=ST[k][0]){const[a,b]=[ST[k-1],ST[k]];return a[1]+(b[1]-a[1])*(x-a[0])/((b[0]-a[0])||1)}return ST[ST.length-1][1]};
+const W=440,H=176,S=4;
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const mkNoise=(sx,sy,oct)=>{const g=[];for(let o=0;o<oct;o++){const gw=Math.ceil(W/(sx/(1<<o)))+2,gh=Math.ceil(H/(sy/(1<<o)))+2,a=[];for(let k=0;k<gw*gh;k++)a.push(rnd());g.push({gw,gh,a,fx:sx/(1<<o),fy:sy/(1<<o)})}
+ const sm=t=>t*t*(3-2*t);return (x,y)=>{let v=0,w=0,amp=1;for(const o of g){const gx=x/o.fx,gy=y/o.fy,ix=Math.floor(gx),iy=Math.floor(gy),tx=sm(gx-ix),ty=sm(gy-iy),A=(a,b)=>o.a[(iy+b)*o.gw+ix+a];v+=amp*((A(0,0)*(1-tx)+A(1,0)*tx)*(1-ty)+(A(0,1)*(1-tx)+A(1,1)*tx)*ty);w+=amp;amp*=.5}return v/w}};
+const nWx=mkNoise(28,28,2),nWy=mkNoise(28,28,2),nFine=mkNoise(7,7,2),nEdge=mkNoise(10,10,2),nRow=mkNoise(60,60,2),nTh=mkNoise(40,6,2),nBrk=mkNoise(14,5,2);
+const hh=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)};
+const dots=(cell,warp,vr,edge)=>(x,y,a)=>{const c=cell*S,X=x+(nWx(x,y)-.5)*warp*S*2,Y=y+(nWy(x,y)-.5)*warp*S*2,u=(X+Y)/Math.SQRT2,v=(X-Y)/Math.SQRT2,ci=Math.round(u/c),cj=Math.round(v/c),d=Math.hypot(u-ci*c,v-cj*c),k=1+(hh(ci,cj)-.5)*2*vr,r=c*Math.sqrt(a/Math.PI)*k*(1+(nEdge(x,y)-.5)*2*edge);return d<r};
+const lines=(cell,wob,tv,brk,grain)=>(x,y,a)=>{const c=cell*S,Y=y+(nRow(x,y)-.5)*wob*S*2,m=((Y%c)+c)%c,row=Math.floor(Y/c),th=c*a*(1+(nTh(x,row*c)-.5)*2*tv);if(brk>0&&nBrk(x,y)<brk*a*1.2+0)return false;return m<th||(grain>0&&rnd()<grain*a*(m<th*1.6?1:.2))};
+const V=[
+ {l:'D1a · puntos redondos → manchas, irregularidad suave',f:dots(5,1.2,.2,.15)},
+ {l:'D1b · manchas irregulares, intermedio',f:dots(5,2.4,.35,.3)},
+ {l:'D1c · manchas muy irregulares (casi tinta)',f:dots(5,4,.5,.5)},
+ {l:'D6a · líneas con ruido suave (ondulación + grosor)',f:lines(4,.8,.3,0,0)},
+ {l:'D6b · líneas irregulares con grano',f:lines(4,1.6,.5,0,.5)},
+ {l:'D6c · líneas rotas y muy irregulares',f:lines(4,2.4,.6,.35,.6)}
+];
+const mk=(h,f)=>{seed=7;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),d=x.createImageData(W,H),r=[1,3,5].map(i=>parseInt(h.substr(i,2),16));for(let j=0;j<H;j++)for(let i=0;i<W;i++){const a=cov(i/(W-1)*100),o=(j*W+i)*4;const on=a>0&&f(i,j,a);d.data[o]=r[0];d.data[o+1]=r[1];d.data[o+2]=r[2];d.data[o+3]=on?255:0}x.putImageData(d,0,0);return "url("+c.toDataURL()+") 0 0/110px 44px no-repeat"};
+const refGrad='linear-gradient(to right,'+ST.map(([x,a])=>'@'+x+'|'+a).join(',')+')';
+const grad=h=>'linear-gradient(to right,'+ST.map(([x,a])=>rgba(h,a)+' '+x+'%').join(',')+')';
+const rgb=h=>[1,3,5].map(i=>(parseInt(h.substr(i,2),16)/255).toFixed(3));
+document.getElementById('ti').textContent='01 · Menú inferior: opción 5 (referencia) y dither: manchas irregulares y líneas con ruido';
+document.getElementById('defs').innerHTML=P.map(p=>{const m=rgb(p.tread);return `<filter id="f-${p.name}" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 ${m[0]}  0 0 0 0 ${m[1]}  0 0 0 0 ${m[2]}  0 0 0 1 0"/></filter>`}).join('');
+const blocks=[{l:'5 · gradiente (referencia, favorito): 50/100/100/20 (0/10/80/100%)'}].concat(V);
+document.getElementById('r').innerHTML=blocks.map((b,i)=>`<h2 class="t">${b.l}</h2><div class="g">${P.map(p=>`<div class="c"><div class="pill" style="background:${p.fill};color:${p.text};--svg:${svg(p.fill)};--fade:${i==0?grad(p.fill):mk(p.fill,b.f)}"><div class="tr" style="filter:url(#f-${p.name})"></div><div class="fd"></div><div class="ol"></div>${flag}<span>Liga</span></div><div class="n">${p.name}</div></div>`).join('')}</div>`).join('');
+</script></body></html>

@@ -56,6 +56,14 @@
   "hue": 279
  },
  {
+  "name": "dark-8",
+  "tag": "dark",
+  "fill": "#474747",
+  "tread": "#0F0F0F",
+  "text": "#FFFFFF",
+  "hue": null
+ },
+ {
   "name": "medium-1",
   "tag": "medium",
   "fill": "#FEB9B9",
@@ -112,6 +120,14 @@
   "hue": 280
  },
  {
+  "name": "medium-8",
+  "tag": "medium",
+  "fill": "#C4C4C4",
+  "tread": "#8A8A8A",
+  "text": "#1A1919",
+  "hue": null
+ },
+ {
   "name": "light-1",
   "tag": "light",
   "fill": "#FFA8A8",
@@ -166,5 +182,13 @@
   "tread": "#FAF6FE",
   "text": "#1A1919",
   "hue": 272
+ },
+ {
+  "name": "light-8",
+  "tag": "light",
+  "fill": "#C4C4C4",
+  "tread": "#FAFAFA",
+  "text": "#1A1919",
+  "hue": null
  }
 ]
