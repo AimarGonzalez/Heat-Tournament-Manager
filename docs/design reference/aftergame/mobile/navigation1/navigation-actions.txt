@@ -1,0 +1,30 @@
+I have done a navigation on aftergame.app. This file describes the actions I used to navigate the page. Every action lead to a new page section/view which generated a capture with the SingleFile chrome extension.
+
+Recording resolution: iPhone 16, 393 x 852 px
+Captures are listed by time stamp (hh:mm:ss). [transition] = saved mid-load.
+Bottom nav: Home, Explore, (+) create, Collection, Profile. Top bar: hamburger, logo/title, search, messages, notifications.
+
+Actions:
+action: open app.aftergame.app logged in as Aimar Gonzalez -> "Home" feed, empty state "Your gaming feed" with buttons Add your collection / Join group / Find events (capture 15:27:47)
+action: click "Explore" in the bottom nav -> "Explore", tab "Groups" selected (Groups near, Get discovered, Publisher groups, Browse all groups) (capture 15:28:21)
+action: click tab "Events" -> "Explore > Events": Events happening near (Barcelona), Upcoming carousel, Get discovered (capture 15:28:44)
+action: remove the location filter (Barcelona) and capture manually -> "Explore > Events" with "Use my location / Choose city" and the carousel of Upcoming events (capture 15:29:31)
+action: click on event "Mystery Box Tuesdays" -> event details page: RSVP / Interested / "..." buttons, date, place, "8 going", description, All games / Joined games (capture 15:29:56)
+action: click back button -> "Explore > Events" (capture 15:30:10)
+action: click on event "Friday Night Games" -> event details page (capture 15:30:20)
+action: click back button -> "Explore > Events" (capture 15:31:02)
+action: click on "Upcoming events >" -> page "Upcoming events": list grouped by month with filter "Where: Anywhere", search and filter icons (capture 15:31:16)
+action: click on event "Lords of Waterdeep" in the "Upcoming events" list -> event details page of a game event: "Claim seat" / "Interested" buttons, "Players (1/5)" with empty seats, comment box at the bottom (capture 15:31:42)
+action: click "Claim seat" -> bottom sheet "Select an option to claim a seat": Can teach / Have played / Need a refresher / Haven't played, Guests stepper, "Claim 1 seat" disabled (capture 15:32:10)
+action: click option "Have played" -> option selected, button "Claim 1 seat" enabled (capture 15:32:27)
+action: click "Claim 1 seat" -> back to the event: toast "Updated attendance.", button "Going" + "Invite", player list shows me as "Going / Have played" (capture 15:32:39)
+action: click on button "Going" -> bottom sheet "Attendance options": Your check-in details / Update response (capture 15:33:07)
+action: click "Update response" -> bottom sheet "Update response": seat options + "Interested" and "Can't go" (capture 15:33:32)
+action: click "Can't go" and click "Release seat" -> event page with toast "Updated attendance.", button "Can't go" + "Add to calendar" (capture 15:33:47)
+action: click back button -> "Upcoming events" page [transition, list not loaded] (capture 15:51:55)
+action: click back button -> "Explore > Events" [transition] (capture 15:52:08)
+action: click "Profile" in the bottom nav -> my profile: stats (Games, Events, Plays, Friends), Find friends / Edit profile, empty "Nothing in your profile", Groups, Activity (capture 15:53:19)
+action: click "Home" in the bottom nav -> "Home" feed (capture 15:53:50)
+action: click hamburger icon in the top bar -> side drawer: Premium; My stuff: Groups, Events, Collection, Plays, Players, Locations; Settings; Feedback, Help (capture 15:54:05)
+
+Not covered by this navigation: Explore > Games tab, the (+) create button, Collection, notifications, messages, search, filters, Premium, Settings, and each item of the side drawer.

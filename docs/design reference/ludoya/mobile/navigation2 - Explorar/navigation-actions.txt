@@ -1,0 +1,21 @@
+I have done a navigation on app.ludoya.com. This file describes the actions I used to navigate the ludoya page. Every action lead to a new page section/view which generated a capture with the SingleFile chrome extension.
+
+Recording resolution was set as iPhone 16: 393 x 852 px (using chrome developer tools)
+Captures are listed by their time stamp (hh:mm:ss). Some captures are unstyled/transitional (SingleFile saved them mid-load); they are marked [transition].
+
+Actions:
+action: click "Explorar" in the bottom nav -> navigates to "Explorar", tab "Eventos" selected, list view (capture 15:12:49 [unstyled])
+action: click on event "Jocs de taula moderns a Sant Joan Despí" -> starts navigation to the event (captures 15:14:25 and 15:15:15, both [transition])
+                                                                   -> event details page "Jocs de taula moderns a Sant Joan Despí" (captures 15:15:38 [unstyled], 16:02 with bottom nav)
+action: click on button "Asistir" -> opens dialog "Asistiré / Traer a alguien / Cuándo estaré" with Cancelar / Unirse (capture 15:16:27)
+action: click on dropdown "Asistiré" inside the dialog -> shows options Asistiré / Quizás / No puedo asistir (capture 15:17:00)
+action: click "Unirse" -> shows confirmation dialog "¡Estás dentro!" (Añadir al calendario, Seguir, Descargar la app) (capture 15:17:20)
+action: click "Cerrar" and click back button -> navigates back to "Explorar > Eventos" list, now styled with the top tabs, filters and event cards (capture 15:19:24)
+action: click on event "Root" (Partida pública por Guibos) -> starts navigation (capture 15:19:35 [transition]) -> event details page "Root" (game event, with game info, BGG link and expansions)
+action: click on button "Unirse" -> opens dialog "Asistiré / Traer a alguien", "Quedan 2 plazas · te llevas 1", Cancelar / Unirse (capture 15:19:58)
+action: click "Unirse" -> shows confirmation dialog "¡Estás dentro!" (capture 15:20:31)
+action: click "Cerrar" -> event "Root" details page, now joined: buttons "Asistiré" + "Traer a alguien" (capture 15:20:47)
+action: click on the "Asistiré" dropdown -> shows menu Asistiré / Quizás / No puedo asistir / Salir de la partida (capture 15:21:02)
+action: click "Salir de la partida" -> shows confirm dialog "Salir de la partida programada" (capture 15:21:25)
+action: click "Confirmar" -> event "Root" details page, not joined again: button "Unirse" (capture 15:21:43)
+action: click back button -> navigates back to "Explorar > Eventos" list [transition, unstyled] (capture 15:22:02)

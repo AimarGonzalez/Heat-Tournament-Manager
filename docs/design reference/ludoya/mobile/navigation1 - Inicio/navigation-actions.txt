@@ -1,0 +1,14 @@
+I have done a navigation on app.ludoya.com. This file describes the actions I used to navigate the ludoya page. Every action lead to a new page section/view which generated a capture with the SingleFile chrome extension.
+
+Recording resolution was set as responsive: 502 x 866 px (using chrome developer tools)
+
+Actions:
+action: login into app.ludoya.com as Aimar Gonzalez -> navigates to "Inicio"
+action: click on "comunidades" section -> navigates to "Comunidades"
+action: click back button to "inicio" -> navigates to "Inicio"
+action: click on "eventos" section -> navigates to "Eventos de Aimar Gonzalez"
+action: click on tab "eventos pasados" -> shows "eventos pasados" tab
+action: click on event "Estados Unidos" -> navigates to event details page "Estados Unidos"
+action: click back button twice -> navigates back to "Inicio"
+action: click on "Partidas" sction -> navigates to "Partidas"
+
