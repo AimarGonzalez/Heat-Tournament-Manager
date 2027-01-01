@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>01 · Bottom nav · marca activa, 4 colores</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.wrap{max-width:none}
+.V{background:#fff;--nv-bg:#fff;border-top:0;padding:4px 6px 0}
+.V .tab{color:var(--ink-soft)}
+.V .tab.on,.V .tab.on svg.i{color:var(--txt)}
+.V .tab>*{position:relative;z-index:1}
+.V .tab.on::before,.V .tab.on::after{content:"";position:absolute;inset:2px 8px;z-index:0;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
+.V .tab.on::before{background:var(--tread) -404px center/auto 100% no-repeat var(--fill)}
+.V .tab.on::after{background:var(--svg) 0 0/110px 44px no-repeat,linear-gradient(to right,transparent 0%,transparent 20%,transparent 80%,var(--fade) 100%)}
+.grid{display:grid;grid-template-columns:repeat(2,420px);gap:22px 40px;margin:14px 0}
+.cell .l{font:800 16px var(--f-display);margin:0 0 6px}
+.cell .bar{width:390px;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18);background:#fff}
+.lg{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.lg span{display:flex;align-items:center;gap:6px;font:600 12px var(--f-body)}
+.lg i{width:22px;height:22px;border-radius:5px;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.lg code{font-size:11px;color:#555}
+</style></head><body><div class="wrap">
+<h1>01 · Menú inferior: marca activa en 4 colores</h1>
+<div class="card">Outline de 3 px (el doble) y del mismo color que el fondo. Degradado solo en el neumático (100 / 100 / 100 / 80 %). Corte 45° de 7 px. Liga activa.</div>
+<div class="grid" id="g"></div></div>
+<script>
+const I={
+ cal:'<svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+ liga:'<svg class="i" viewBox="0 0 24 24"><path d="M5 21V3"/><path d="M5 4h14v9H5"/><path d="M5 4h3.5v3H5zM12 4h3.5v3H12zM8.5 7H12v3H8.5zM15.5 7H19v3h-3.5zM5 10h3.5v3H5zM12 10h3.5v3H12z" fill="currentColor" stroke="none"/></svg>',
+ tro:'<svg class="i" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0z"/><path d="M7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3M12 14v4M8 21h8M10 18h4"/></svg>'};
+const T=[['cal','Calendario'],['liga','Liga'],['tro','Trofeos']];
+const nav=()=>`<nav class="nv V">${T.map((t,i)=>`<a class="tab ${i==1?'on':''}">${I[t[0]]}<span class="t">${t[1]}</span></a>`).join('')}</nav>`;
+const pts="7.62,1.5 102.38,1.5 108.5,7.62 108.5,36.38 102.38,42.5 7.62,42.5 1.5,36.38 1.5,7.62";
+const svg=c=>"url('data:image/svg+xml;base64,"+btoa(`<svg xmlns='http://www.w3.org/2000/svg' width='110' height='44'><polygon points='${pts}' fill='none' stroke='${c}' stroke-width='3'/></svg>`)+"')";
+const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)).join(',');
+const opts=[
+ ['Negro','dark','#1A1B1F','#45474F','#FFFFFF'],
+ ['Naranja','orange','#A83F06','#E8781A','#FFFFFF'],
+ ['Marrón rojizo','brown','#4A1B10','#A8503A','#FFFFFF'],
+ ['Azul','blue','#101F47','#3E5C9A','#FFFFFF']];
+document.getElementById('g').innerHTML=opts.map(o=>`<div class="cell" style="--tread:url('assets/tyre-bar-${o[1]}.png');--fill:${o[3]};--txt:${o[4]};--svg:${svg(o[3])};--fade:rgba(${hex(o[3])},.2)"><div class="l">${o[0]}</div><div class="bar">${nav()}</div><div class="lg"><span><i style="background:${o[2]}"></i>Neumático <code>${o[2]}</code></span><span><i style="background:${o[3]}"></i>Fondo y outline <code>${o[3]}</code></span><span><i style="background:${o[4]}"></i>Texto/icono <code>${o[4]}</code></span></div></div>`).join('');
+</script></body></html>

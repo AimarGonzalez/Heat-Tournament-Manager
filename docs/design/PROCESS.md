@@ -27,8 +27,9 @@ Round 1 (archived in `docs/archive/design-proposals-v1/`) designed 37 components
    - Per option: pros/cons and the data it would need.
    - Verify in the Browser pane (no overflow, styled), do not commit.
 3. **Decide**: the owner picks style and content and gives notes. Notes are binding; combinations ("A structure + C look") are allowed.
-4. **Record**: update `components/NN-name.md` (Style, Content shown, States, References, Open questions; set `Status: decided`), update the table in `README.md`, and add data needs to `DATA_REQUIREMENTS.md`.
-5. **Next component**: apply already decided components to the new mock screens, so consistency is checked in context.
+4. **Show the accepted version (mandatory gate)**: whenever the owner's answer changes content or structure (even partially), BEFORE asking anything else or recording it as decided, render the result as ONE option with the new content, in context, and save PNG images in `accepted/NN-name-*.png` (headless Chrome: `'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --screenshot=OUT.png --window-size=W,H --force-device-scale-factor=2 file://...`). Show the images to the owner. Repeat 3-4 until the owner approves the image.
+5. **Record**: only after the owner approves the image, update `components/NN-name.md` (Style, Content shown, States, References, Open questions; set `Status: decided` and link the approved PNGs), update the table in `README.md`, and add data needs to `DATA_REQUIREMENTS.md`. Never mark a component decided from text alone.
+6. **Next component**: apply already decided components to the new mock screens, so consistency is checked in context.
 
 ## Data requirements (never touch the model)
 Append one row per need to `DATA_REQUIREMENTS.md`: `DR-NNN | requirement | origin component | status`. Statuses: `proposed` (Claude suggested), `confirmed` (owner agreed), `applied` (already in the model). Applying them to `DATA_MODEL.md` is a separate task the owner triggers later.

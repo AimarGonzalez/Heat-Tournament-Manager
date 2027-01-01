@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>01 · Bottom nav · propuesta aceptada</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.pending{display:inline-block;background:var(--orange);color:#fff;font:700 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.topbar .user{position:absolute;right:4px;top:3px;width:44px;height:44px;display:grid;place-items:center}
+.topbar .user svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font:600 13px var(--f-body)}
+.cal .h{font:700 12px var(--f-label);color:var(--ink-soft);letter-spacing:.06em}
+.cal .d{padding:7px 0;border-radius:8px}
+.cal .d.m{color:#aab2bf}
+.cal .d.r{background:var(--orange);color:#fff;font-weight:700}
+.cal .d.t{box-shadow:inset 0 0 0 2px var(--slate)}
+.row2{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #e3e7ed;font:500 14px var(--f-body)}
+.row2:first-of-type{border-top:0}
+.row2 b{flex:1}.row2 i{font-style:normal;color:var(--ink-soft);font:600 13px var(--f-label)}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:8px;height:120px;margin:4px 0 2px}
+.pod div{flex:1;border-radius:8px 8px 0 0;text-align:center;color:#000;font:700 13px var(--f-label);padding-top:6px}
+.only .wrap{padding:0}
+</style></head><body><div class="wrap">
+<span class="pending">Propuesta aceptada pendiente de tu OK</span>
+<h1>01 · Navegación inferior (aceptada)</h1>
+<div class="card">Una sola opción (A): 3 pestañas <b>Calendario · Liga · Trofeos</b>, icono + etiqueta, pastilla activa redondeada, modo claro, padding vertical pequeño, tap ≥ 44 px. Liga es la pestaña por defecto (detalle del campeonato activo). El perfil NO es pestaña (icono de usuario de la barra superior y menú lateral). La barra superior es un marcador de posición (aún no decidida).</div>
+<div class="row" id="phones"></div>
+<h2 class="opt">Estados del nav (idénticos para todos los roles)</h2>
+<div class="strip" id="states"></div>
+</div>
+<script>
+const I={
+ cal:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+ liga:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3"/><path d="M5 4h14v9H5"/><path d="M5 4h3.5v3H5zM12 4h3.5v3H12zM8.5 7H12v3H8.5zM15.5 7H19v3h-3.5zM5 10h3.5v3H5zM12 10h3.5v3H12z" fill="currentColor" stroke="none"/></svg>',
+ tro:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 01-10 0z"/><path d="M7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3M12 14v4M8 21h8M10 18h4"/></svg>'};
+const T=[['cal','Calendario'],['liga','Liga'],['tro','Trofeos']];
+const nav=a=>`<div class="navwrap A"><nav class="nv A">${T.map((t,i)=>`<a class="tab ${i==a?'on':''}">${I[t[0]]}<span class="t">${t[1]}</span></a>`).join('')}</nav><div class="safe"></div></div>`;
+const tb=t=>`<div class="status"><span>9:41</span><span>5G ▮▮▮</span></div><div class="topbar"><span class="burger"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><h3>${t}</h3><span class="user"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span></div>`;
+const ph=(id,cap,title,body,a)=>`<figure class="fig" id="${id}"><figcaption>${cap}</figcaption><div class="phone">${tb(title)}<div class="screen">${body}</div>${nav(a)}</div></figure>`;
+const liga=`<div class="hero"><span class="live">EN CURSO</span><div class="big">Campeonato Monza 2027</div><small>Carrera 2 de 4 · 8 jugadores</small><div class="tr"></div></div>
+<div class="bx"><h4>Clasificación</h4><div class="ln"><span class="pos g">1</span><b>Nuvolari</b><i>24 pts</i></div><div class="ln"><span class="pos s">2</span><b>Ayrton</b><i>21 pts</i></div><div class="ln"><span class="pos b">3</span><b>Lauda</b><i>15 pts</i></div></div>
+<div class="bx"><h4>Próxima carrera</h4><div class="big">Carrera 3 · Suzuka</div><span>Sábado 18 ene · 19:30 · Mesa 2</span></div>
+<div class="bx"><h4>Mesas</h4>Mesa 1: Ayrton, Clark, Senna, Prost<br>Mesa 2: Nuvolari, Lauda, Hill, Piquet</div>`;
+const d=[];['L','M','X','J','V','S','D'].forEach(x=>d.push(`<div class="h">${x}</div>`));
+const race={4:1,18:1,25:1};
+for(let i=0;i<2;i++)d.push('<div class="d m">'+(30+i)+'</div>');
+for(let n=1;n<=31;n++)d.push(`<div class="d ${race[n]?'r':''} ${n==11?'t':''}">${n}</div>`);
+const calen=`<div class="bx"><h4>Enero 2027</h4><div class="cal">${d.join('')}</div></div>
+<div class="bx"><h4>Próximas carreras</h4><div class="row2"><b>Carrera 3 · Suzuka</b><i>18 ene · 19:30</i></div><div class="row2"><b>Carrera 4 · Interlagos</b><i>25 ene · 19:30</i></div><div class="row2"><b>Final · Monza</b><i>1 feb · 19:30</i></div></div>`;
+const tro=`<div class="bx"><h4>Campeón 2026</h4><div class="pod"><div style="background:var(--silver);height:70%">2<br>Ayrton</div><div style="background:var(--gold);height:100%">1<br>Nuvolari</div><div style="background:var(--bronze);height:50%;color:#fff">3<br>Lauda</div></div></div>
+<div class="bx"><h4>Palmarés</h4><div class="row2"><b>Nuvolari</b><i>3 títulos</i></div><div class="row2"><b>Ayrton</b><i>2 títulos</i></div><div class="row2"><b>Lauda</b><i>1 título</i></div><div class="row2"><b>Clark</b><i>1 título</i></div><div class="row2"><b>Senna</b><i>1 título</i></div></div>`;
+document.getElementById('phones').innerHTML=
+ ph('liga','Liga activa (por defecto)','Liga',liga,1)+ph('calendario','Calendario activo','Calendario',calen,0)+ph('trofeos','Trofeos activo','Trofeos',tro,2);
+document.getElementById('states').innerHTML=['Anónimo','Jugador','Admin'].map(r=>[0,1,2].map(a=>`<div><div class="lbl">${r} · ${T[a][1]} activa</div><div class="bar">${nav(a)}</div></div>`).join('')).join('');
+const o=(new URLSearchParams(location.search).get('only')||location.hash.slice(1));
+if(o){document.body.style.background='#fff';document.querySelector('.wrap').style.cssText='padding:12px;max-width:none';
+ document.querySelectorAll('.wrap>:not(#phones):not(#states)').forEach(e=>e.style.display='none');
+ if(o=='states'){document.getElementById('phones').style.display='none';document.getElementById('states').style.cssText='display:grid;grid-template-columns:repeat(3,390px);gap:14px 22px';}
+ else{document.getElementById('states').style.display='none';document.querySelectorAll('#phones>figure').forEach(f=>{if(f.id!=o)f.style.display='none';else f.querySelector('figcaption').style.display='none'});document.getElementById('phones').style.padding='10px'}}
+</script></body></html>

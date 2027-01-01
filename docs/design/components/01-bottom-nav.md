@@ -1,6 +1,6 @@
 # Bottom navigation
 
-Status: decided (content: 3 tabs; style: option A). Reference drawing: `proposals/01-bottom-nav.html` (drawn with the old 4-5 tab set; only the style applies).
+Status: decided (owner approved the accepted image, 2027-01-01; `../accepted/01-bottom-nav-*.png`). Content 3 tabs; style option A. PENDING: active-tab marker (paper or tyre track, intensity 1-3): see `../accepted/01-bottom-nav-selected-variants.png` and `proposals/01-bottom-nav-selected.html`. Reference drawing: `proposals/01-bottom-nav.html` (drawn with the old 4-5 tab set; only the style applies).
 
 ## Content shown (decided by owner, 2027-01-01)
 Three tabs, left to right:
@@ -15,6 +15,14 @@ Three tabs, left to right:
 
 ## Style
 Option A: icon + label on every tab, light background, rounded active pill (Ludoya-like). Light mode only; reduced vertical padding; tap targets >= 44px.
+
+## Active-tab marker (approved look, 2027-01-01)
+Worn tyre-track mark on a flat coloured button. Owner liked the four colourways (`accepted/01-bottom-nav-selected-v15.png`, source `proposals/01-bottom-nav-selected-15.html`):
+- Shape: pill 110x44 inside the tab, corners cut at 45 degrees, 7px. Outline 3px, same colour as the button fill (so it only frames the tread).
+- Tread: single-colour PNG with transparent background, centred crop (offset -404px at 100% height). Opacity fade applies ONLY to the tread: 100/100/100/80 % at 0/20/80/100 % of the width. The fill is flat.
+- Text and icon of the active tab: white (ink on light fills).
+- Colourways: Negro tread #1A1B1F on fill #45474F; Naranja tread #A83F06 on #E8781A; Marron rojizo tread #4A1B10 on #A8503A; Azul tread #101F47 on #3E5C9A.
+- Assets: `proposals/assets/tyre-bar-{dark,orange,brown,blue}.png` (1059x71). Light variants of blue/orange/brown requested next; colourway still to choose.
 
 ## States
 - Active tab highlight; badge support still to decide (e.g. pending result to enter).
