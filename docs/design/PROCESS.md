@@ -1,0 +1,43 @@
+# Component design process
+
+Purpose: let any session continue the UI design without context. This is requirements gathering: no app code and no `docs/DATA_MODEL.md` changes.
+
+## Why this process
+Round 1 (archived in `docs/archive/design-proposals-v1/`) designed 37 components in isolation. Picked components made no sense on real screens. Rule: **never show a component alone; always inside full phone screens.**
+
+## Inputs
+- Owner references (open saved captures with `python3 -m http.server` + Browser pane, viewport 393x852 iPhone 16):
+  - `docs/design reference/ludoya/mobile/navigation1|navigation2/` + `navigation-actions.txt` (what each capture shows, in time order).
+  - `docs/design reference/aftergame/mobile/navigation1/` + `navigation-actions.txt`.
+  - `docs/design reference/heat-manuals/` (HEAT look) and `toornament/` (tables/brackets).
+- App facts: `src/app/AppRoutes.tsx`, `src/app/Navigation.tsx`, `docs/USER_STORIES.md`, `docs/REQUIREMENTS.md`, `docs/DATA_MODEL.md` (read only).
+- Round-1 kit to reuse: `docs/archive/design-proposals-v1/base.css` and `assets/` (copy what is needed into `docs/design/proposals/`; never edit the archive).
+- Valid global decisions: `README.md` section "Global decisions".
+
+## Component order (owner)
+1 bottom navigation, 2 top bar, 3 side drawer, 4 background, 5 event list, 6 event detail, 7 footer (privacy policy, etc.). Status table in `README.md`. More components are added only when the owner says so.
+
+## Loop for each component
+1. **Prepare**: read the component file `components/NN-name.md`, the references that show it (Ludoya / aftergame), and what the app needs (routes, roles: anónimo / jugador / admin, states: championship live or not).
+2. **Propose**: build `proposals/NN-name.html` (static HTML/CSS, Spanish UI text, fake data such as Nuvolari, Ayrton, Lauda; Monza, Suzuka; 2027).
+   - 3-4 options (A-D) that differ in STRUCTURE and content, not only colour.
+   - Each option on full 390x844 phone frames with the surrounding screen (top bar, real-looking content, other decided components applied).
+   - Light mode only (no dark backgrounds or dark bars).
+   - Include the relevant states (roles, live/not live, empty, badge...).
+   - Per option: pros/cons and the data it would need.
+   - Verify in the Browser pane (no overflow, styled), do not commit.
+3. **Decide**: the owner picks style and content and gives notes. Notes are binding; combinations ("A structure + C look") are allowed.
+4. **Record**: update `components/NN-name.md` (Style, Content shown, States, References, Open questions; set `Status: decided`), update the table in `README.md`, and add data needs to `DATA_REQUIREMENTS.md`.
+5. **Next component**: apply already decided components to the new mock screens, so consistency is checked in context.
+
+## Data requirements (never touch the model)
+Append one row per need to `DATA_REQUIREMENTS.md`: `DR-NNN | requirement | origin component | status`. Statuses: `proposed` (Claude suggested), `confirmed` (owner agreed), `applied` (already in the model). Applying them to `DATA_MODEL.md` is a separate task the owner triggers later.
+
+## Working rules
+- Follow the project task workflow: Claude plans, a Sonnet subagent builds the proposal file, Claude reviews it in the Browser pane before showing it to the owner.
+- Reply to the owner in Spanish, concise, technical terms in English (italics); suggest answers when asking.
+- Commit per finished step only when the owner asks; push to main is allowed in this personal repo.
+- Documentation and code comments in English.
+
+## Later (after components are validated)
+Iterate the navigation structure with a navigable static HTML prototype (same screens linked together, options selectable in one file). It is cheaper in tokens than screenshots and lets the owner click through. Then apply decisions to the real app as normal user stories.

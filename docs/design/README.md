@@ -1,0 +1,35 @@
+# UI design (round 2: screen-first, one component at a time)
+
+Requirements gathering only. Nothing here changes code or `DATA_MODEL.md`.
+
+Process to follow (and to resume in a new session): see `PROCESS.md`.
+
+## Where things live
+- `components/NN-name.md`: one file per component with the final decisions (style + content + states + open questions). Source of truth.
+- `proposals/NN-name.html`: the visual proposals shown to the owner for that component, in a full-screen context (never isolated).
+- `DATA_REQUIREMENTS.md`: requirements that would change the data model (`DR-NNN`). Recorded only; `DATA_MODEL.md` stays untouched until the owner approves applying them.
+- References: `docs/design reference/` (Ludoya, aftergame, HEAT manuals, Toornament). Round 1 is archived in `docs/archive/design-proposals-v1/` (reference only).
+
+## Process per component
+1. Show proposals in context (real screens, several states).
+2. Owner picks style and content; notes are binding.
+3. Update `components/NN-name.md`; add `DR-NNN` entries if data is needed.
+4. Mark the component decided in the table below.
+
+## Components (order set by the owner)
+| # | Component | Status |
+|---|---|---|
+| 01 | Bottom navigation | pending |
+| 02 | Top bar | pending |
+| 03 | Side drawer | pending |
+| 04 | Background | pending |
+| 05 | Event list | pending |
+| 06 | Event detail | pending |
+| 07 | Footer (privacy policy, etc.) | pending |
+
+## Global decisions (still valid unless revised)
+- All proposals are LIGHT MODE only: no dark themes (owner decision, 2027-01-01).
+- Page title lives in the top bar ("HEAT" on Inicio); some pages have no top bar (profile edit).
+- Top bar: clear color, centered text, room for a burger button, square top corners, no icon.
+- Bottom nav: reduced vertical padding.
+- Heading text: white (black on light tyre tracks), bigger; gradient text only for special titles.
