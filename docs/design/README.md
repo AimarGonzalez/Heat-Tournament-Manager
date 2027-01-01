@@ -19,7 +19,7 @@ Process to follow (and to resume in a new session): see `PROCESS.md`.
 ## Components (order set by the owner)
 | # | Component | Status |
 |---|---|---|
-| 01 | Bottom navigation | pending |
+| 01 | Bottom navigation | decided (3 tabs, style A) |
 | 02 | Top bar | pending |
 | 03 | Side drawer | pending |
 | 04 | Background | pending |
