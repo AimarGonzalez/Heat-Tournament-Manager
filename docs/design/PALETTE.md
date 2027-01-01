@@ -1,6 +1,6 @@
 # Bottom nav active-tab palette
 
-Owner-picked colour combinations, 24 in total (2027-01-01; the three `*-8` entries are the neutral/black ones) for the active-tab marker (worn tyre track on a flat fill). Reference them by name, e.g. `medium-3`. Source data: `palette.json`; render: `accepted/01-bottom-nav-palette.png`.
+Owner-picked colour combinations, 24 in total (2027-01-01; the three `*-8` entries are the neutral/black ones) for the active-tab marker (worn tyre track on a flat fill). Reference them by name, e.g. `medium-3`. Source data: `palette.json`; render: `01-bottom-nav/accepted/01-bottom-nav-palette.png`.
 
 Rule: `dark` uses white text/icon, `medium` and `light` use near-black (`#1A1919`). Outline = fill colour (3px). Tread fade: see the dither chosen in `components/01-bottom-nav.md` (tread only).
 

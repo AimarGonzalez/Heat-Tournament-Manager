@@ -1,5 +1,4 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Marca activa · dither elegido</title><link rel="stylesheet" href="shared.css"><style>
-
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Editor de dither · neumático</title><link rel="stylesheet" href="../shared.css"><style>
 body{background:#EEF1F6}.wrap{max-width:1100px;margin:0 auto;padding:18px;display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
 h1{grid-column:1/-1;font:900 italic 24px var(--f-display);margin:0}
 .card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
@@ -16,25 +15,19 @@ button.p{background:#E8781A;color:#fff;border-color:#E8781A}
 .pill>*:not(.tr):not(.fd):not(.ol){position:relative;z-index:1}.pill svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .real{display:flex;gap:14px;align-items:center;justify-content:center;margin-top:14px;padding:14px;background:#fff;border-radius:8px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.note{font:500 12px var(--f-label);color:#666;margin-top:10px}
-
-body{background:#EEF1F6}.wrap{display:block;max-width:1240px}
-.g{display:grid;grid-template-columns:repeat(8,150px);gap:12px;margin:8px 0 24px}
-.c{background:#fff;border-radius:10px;padding:8px 0 4px;display:flex;flex-direction:column;align-items:center;gap:5px;box-shadow:0 1px 4px rgba(0,0,0,.12)}.n{font:800 13px var(--f-display)}
-h2.t{font:900 italic 20px var(--f-display);margin:14px 0 6px;border-bottom:4px solid var(--orange);display:inline-block}
-.nav{width:390px;height:72px;background:#fff;border-top:1px solid #ddd;display:flex;align-items:center;justify-content:space-around;box-shadow:0 1px 4px rgba(0,0,0,.12);margin:8px 0 18px}
-.tab{width:126px;display:flex;justify-content:center;color:#6b6b6b;font:700 12px var(--f-label);letter-spacing:.05em;text-transform:uppercase}.tab .i{display:flex;flex-direction:column;align-items:center;gap:2px}
-.tab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.pill .tr{filter:none}
-</style></head><body><svg width="0" height="0" style="position:absolute" id="defs"></svg><div class="wrap"><h1 style="font:900 italic 24px var(--f-display);margin:12px 0">01 · Menú inferior: marca activa con el dither elegido</h1>
-<div id="navs"></div><div id="r"></div></div>
+</style></head><body><svg width="0" height="0" style="position:absolute"><filter id="tf" color-interpolation-filters="sRGB"><feColorMatrix id="tm" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter></svg>
+<div class="wrap"><h1>Editor de dither del neumático</h1>
+<div class="card" id="ctl"></div>
+<div><div class="card"><div class="big"><div class="zoom" id="zm"></div></div><div class="real"><span style="font:600 12px var(--f-label);color:#666">Tamaño real:</span><div id="rl"></div></div></div></div></div>
 <script>
 const P=[{"name": "dark-1", "tag": "dark", "fill": "#E72323", "tread": "#680808", "text": "#FFFFFF", "hue": 0}, {"name": "dark-2", "tag": "dark", "fill": "#E76423", "tread": "#682808", "text": "#FFFFFF", "hue": 20}, {"name": "dark-3", "tag": "dark", "fill": "#E9AF01", "tread": "#87680D", "text": "#FFFFFF", "hue": 45}, {"name": "dark-4", "tag": "dark", "fill": "#1A9931", "tread": "#0B4616", "text": "#FFFFFF", "hue": 131}, {"name": "dark-5", "tag": "dark", "fill": "#2385B3", "tread": "#0D4F6E", "text": "#FFFFFF", "hue": 199}, {"name": "dark-6", "tag": "dark", "fill": "#6A80E2", "tread": "#163CE3", "text": "#FFFFFF", "hue": 229}, {"name": "dark-7", "tag": "dark", "fill": "#B86AE2", "tread": "#6F12A1", "text": "#FFFFFF", "hue": 279}, {"name": "dark-8", "tag": "dark", "fill": "#474747", "tread": "#0F0F0F", "text": "#FFFFFF", "hue": null}, {"name": "medium-1", "tag": "medium", "fill": "#FEB9B9", "tread": "#E58080", "text": "#1A1919", "hue": 0}, {"name": "medium-2", "tag": "medium", "fill": "#FED8B4", "tread": "#EEA968", "text": "#1A1919", "hue": 29}, {"name": "medium-3", "tag": "medium", "fill": "#FEEBB4", "tread": "#EECD68", "text": "#1A1919", "hue": 45}, {"name": "medium-4", "tag": "medium", "fill": "#D7F3C4", "tread": "#8BC266", "text": "#1A1919", "hue": 96}, {"name": "medium-5", "tag": "medium", "fill": "#D5EBF6", "tread": "#9EC4D6", "text": "#1A1919", "hue": 200}, {"name": "medium-6", "tag": "medium", "fill": "#C4CCF3", "tread": "#6677C2", "text": "#1A1919", "hue": 229}, {"name": "medium-7", "tag": "medium", "fill": "#EBD5F6", "tread": "#C49ED6", "text": "#1A1919", "hue": 280}, {"name": "medium-8", "tag": "medium", "fill": "#C4C4C4", "tread": "#8A8A8A", "text": "#1A1919", "hue": null}, {"name": "light-1", "tag": "light", "fill": "#FFA8A8", "tread": "#FEF6F6", "text": "#1A1919", "hue": 0}, {"name": "light-2", "tag": "light", "fill": "#FFCEA8", "tread": "#FEF9F6", "text": "#1A1919", "hue": 26}, {"name": "light-3", "tag": "light", "fill": "#FFE9A8", "tread": "#FEFCF6", "text": "#1A1919", "hue": 45}, {"name": "light-4", "tag": "light", "fill": "#9EE6A0", "tread": "#F6FEF7", "text": "#1A1919", "hue": 122}, {"name": "light-5", "tag": "light", "fill": "#9EE1E6", "tread": "#F6FDFE", "text": "#1A1919", "hue": 184}, {"name": "light-6", "tag": "light", "fill": "#9EBCE6", "tread": "#F6F9FE", "text": "#1A1919", "hue": 215}, {"name": "light-7", "tag": "light", "fill": "#C49EE6", "tread": "#FAF6FE", "text": "#1A1919", "hue": 272}, {"name": "light-8", "tag": "light", "fill": "#C4C4C4", "tread": "#FAFAFA", "text": "#1A1919", "hue": null}];
-const st={color:'dark-1',cell:3,size:110,stretch:1,warp:4,vr:10,edge:25,seed:32,a0:0,x1:6,x2:80,x3:100,a1:0};
-
 const flag='<svg viewBox="0 0 24 24"><path d="M5 21V3"/><path d="M5 4h14v9H5"/><path d="M5 4h3.5v3H5zM12 4h3.5v3H12zM8.5 7H12v3H8.5zM15.5 7H19v3h-3.5zM5 10h3.5v3H5zM12 10h3.5v3H12z" fill="currentColor" stroke="none"/></svg>';
 const pts='7.62,1.5 102.38,1.5 108.5,7.62 108.5,36.38 102.38,42.5 7.62,42.5 1.5,36.38 1.5,7.62';
 const svg=c=>"url('data:image/svg+xml;base64,"+btoa(`<svg xmlns='http://www.w3.org/2000/svg' width='110' height='44'><polygon points='${pts}' fill='none' stroke='${c}' stroke-width='3'/></svg>`)+"')";
-const DEF0={color:'light-7',cell:5.5,size:145,stretch:1,warp:0,vr:50,edge:100,seed:23,a0:55,x1:7,x2:83,x3:100,a1:0};
+const DEF={color:'light-7',cell:5.5,size:145,stretch:1,warp:0,vr:50,edge:100,seed:23,a0:55,x1:7,x2:83,x3:100,a1:0};
+const SL=[['Forma','h'],['cell','Distancia entre manchas (px)',2,14,.5],['size','Grosor de las manchas (%)',40,250,5],['stretch','Alargamiento horizontal (×)',1,8,.1],['Irregularidad','h'],['warp','Deformación de la trama',0,8,.2],['vr','Variación de tamaño (%)',0,100,5],['edge','Borde rugoso (%)',0,100,5],['seed','Semilla (cambia el patrón)',1,99,1],['Degradado del neumático','h'],['a0','Opacidad neumático al inicio (%)',0,100,5],['x1','Llega a 100 % en (% del ancho)',0,50,1],['x2','Empieza a caer en (% del ancho)',50,100,1],['x3','Llega a la opacidad final en (% del ancho)',50,100,1],['a1','Opacidad neumático al final (%)',0,100,5]];
+let st=Object.assign({},DEF);try{Object.assign(st,JSON.parse(localStorage.getItem('dith2')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('dith2',JSON.stringify(st))}catch(e){}};
 const W=440,H=176,S=4;
 let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const mkNoise=(sx,sy,oct)=>{const g=[];for(let o=0;o<oct;o++){const gw=Math.ceil(W/(sx/(1<<o)))+2,gh=Math.ceil(H/(sy/(1<<o)))+2,a=[];for(let k=0;k<gw*gh;k++)a.push(rnd());g.push({gw,gh,a,fx:sx/(1<<o),fy:sy/(1<<o)})}
@@ -42,18 +35,25 @@ const mkNoise=(sx,sy,oct)=>{const g=[];for(let o=0;o<oct;o++){const gw=Math.ceil
 let nWx,nWy,nEdge,nSeed=-1;
 const hh=(a,b,s)=>{const v=Math.sin(a*127.1+b*311.7+s*17.3)*43758.5453;return v-Math.floor(v)};
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
-
-const imgFor=p=>{if(nSeed!=st.seed){seed=st.seed*9973%2147483646+1;nWx=mkNoise(28,28,2);nWy=mkNoise(28,28,2);nEdge=mkNoise(10,10,2);nSeed=st.seed}
- const r=hex(p.fill);const stops=[[0,1-st.a0/100],[st.x1,0],[st.x2,0],[Math.max(st.x3,st.x2+.5),1-st.a1/100],[100,1-st.a1/100]],cov=x=>{for(let k=1;k<5;k++)if(x<=stops[k][0]){const[a,b]=[stops[k-1],stops[k]];return a[1]+(b[1]-a[1])*(x-a[0])/((b[0]-a[0])||1)}return stops[4][1]};
+const render=()=>{
+ if(nSeed!=st.seed){seed=st.seed*9973%2147483646+1;nWx=mkNoise(28,28,2);nWy=mkNoise(28,28,2);nEdge=mkNoise(10,10,2);nSeed=st.seed}
+ const p=P.find(q=>q.name==st.color),r=hex(p.fill),t=hex(p.tread);
+ const x3=Math.max(st.x3,st.x2+.5),stops=[[0,1-st.a0/100],[st.x1,0],[st.x2,0],[x3,1-st.a1/100],[100,1-st.a1/100]],cov=x=>{for(let k=1;k<5;k++)if(x<=stops[k][0]){const[a,b]=[stops[k-1],stops[k]];return a[1]+(b[1]-a[1])*(x-a[0])/((b[0]-a[0])||1)}return stops[4][1]};
  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),d=x.createImageData(W,H),cs=st.cell*S,warp=st.warp*S*2;
- for(let j=0;j<H;j++)for(let i=0;i<W;i++){const a=cov(i/(W-1)*100),o=(j*W+i)*4;let on=false;if(a>0){const X=(i+(nWx(i,j)-.5)*warp)/st.stretch,Y=j+(nWy(i,j)-.5)*warp,u=(X+Y)/Math.SQRT2,v=(X-Y)/Math.SQRT2,ci=Math.round(u/cs),cj=Math.round(v/cs),dd=Math.hypot(u-ci*cs,v-cj*cs),k=1+(hh(ci,cj,st.seed)-.5)*2*st.vr/100,rr=cs*Math.sqrt(a/Math.PI)*k*(st.size/100)*(1+(nEdge(i,j)-.5)*2*st.edge/100);on=dd<rr}
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){const a=cov(i/(W-1)*100),o=(j*W+i)*4;let on=false;
+  if(a>0){const X=(i+(nWx(i,j)-.5)*warp)/st.stretch,Y=j+(nWy(i,j)-.5)*warp,u=(X+Y)/Math.SQRT2,v=(X-Y)/Math.SQRT2,ci=Math.round(u/cs),cj=Math.round(v/cs),dd=Math.hypot(u-ci*cs,v-cj*cs),k=1+(hh(ci,cj,st.seed)-.5)*2*st.vr/100,rr=cs*Math.sqrt(a/Math.PI)*k*(st.size/100)*(1+(nEdge(i,j)-.5)*2*st.edge/100);on=dd<rr}
   d.data[o]=r[0];d.data[o+1]=r[1];d.data[o+2]=r[2];d.data[o+3]=on?255:0}
- x.putImageData(d,0,0);return "url("+c.toDataURL()+") 0 0/110px 44px no-repeat"};
-const rgb=h=>hex(h).map(v=>(v/255).toFixed(3));
-document.getElementById('defs').innerHTML=P.map(p=>{const m=rgb(p.tread);return `<filter id="f-${p.name}" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 ${m[0]}  0 0 0 0 ${m[1]}  0 0 0 0 ${m[2]}  0 0 0 1 0"/></filter>`}).join('');
-const pill=(p,t)=>`<div class="pill" style="background:${p.fill};color:${p.text}"><div class="tr" style="filter:url(#f-${p.name})"></div><div class="fd" style="background:${imgFor(p)}"></div><div class="ol" style="background:${svg(p.fill)} 0 0/110px 44px no-repeat"></div>${flag}<span>${t}</span></div>`;
-const cal='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',tro='<svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>';
-const dark1=P.find(p=>p.name=='dark-1'),l7=P.find(p=>p.name=='light-7'),m3=P.find(p=>p.name=='medium-3');
-document.getElementById('navs').innerHTML=[dark1,m3,l7].map(p=>`<div class="nav"><div class="tab"><div class="i">${cal}<span>Calendario</span></div></div><div class="tab">${pill(p,'Liga')}</div><div class="tab"><div class="i">${tro}<span>Trofeos</span></div></div></div>`).join('');
-document.getElementById('r').innerHTML=['dark','medium','light'].map(t=>`<h2 class="t">${t}</h2><div class="g">${P.filter(p=>p.tag==t).map(p=>`<div class="c">${pill(p,'Liga')}<div class="n">${p.name}</div></div>`).join('')}</div>`).join('');
+ x.putImageData(d,0,0);const img="url("+c.toDataURL()+") 0 0/110px 44px no-repeat";
+ document.getElementById('tm').setAttribute('values',`0 0 0 0 ${t[0]/255}  0 0 0 0 ${t[1]/255}  0 0 0 0 ${t[2]/255}  0 0 0 1 0`);
+ const pill=`<div class="pill" style="background:${p.fill};color:${p.text}"><div class="tr"></div><div class="fd" style="background:${img}"></div><div class="ol" style="background:${svg(p.fill)} 0 0/110px 44px no-repeat"></div>${flag}<span>Liga</span></div>`;
+ document.getElementById('zm').innerHTML=pill;document.getElementById('rl').innerHTML=pill;
+ document.querySelectorAll('[data-k]').forEach(e=>{e.nextElementSibling.textContent=st[e.dataset.k]})};
+let pend=0;const sched=()=>{save();if(!pend){pend=1;requestAnimationFrame(()=>{pend=0;render()})}};
+const ctl=document.getElementById('ctl');
+ctl.innerHTML='<h3 style="margin-top:0">Combinación de color</h3><select id="col" style="width:100%">'+P.map(p=>`<option>${p.name}</option>`).join('')+'</select>'+SL.map(s=>s[1]=='h'?`<h3>${s[0]}</h3>`:`<div class="row"><span>${s[1]}</span><input type="range" data-k="${s[0]}" min="${s[2]}" max="${s[3]}" step="${s[4]}"><b></b></div>`).join('')+'<div class="btns"><button class="p" id="cp">Copiar valores</button><button id="rs">Restablecer</button></div><div class="note">Los valores se guardan al refrescar. Pégame lo copiado en el chat.</div>';
+document.getElementById('col').value=st.color;document.getElementById('col').onchange=e=>{st.color=e.target.value;sched()};
+ctl.querySelectorAll('input[data-k]').forEach(e=>{e.value=st[e.dataset.k];e.oninput=()=>{st[e.dataset.k]=+e.value;sched()}});
+document.getElementById('rs').onclick=()=>{Object.assign(st,DEF,{color:st.color});ctl.querySelectorAll('input[data-k]').forEach(e=>e.value=st[e.dataset.k]);sched()};
+document.getElementById('cp').onclick=async e=>{const t='dither: '+Object.entries(st).map(([k,v])=>k+'='+v).join(', ');try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}e.target.textContent='¡Copiado!';setTimeout(()=>e.target.textContent='Copiar valores',1200)};
+render();
 </script></body></html>

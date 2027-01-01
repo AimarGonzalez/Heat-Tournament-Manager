@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Paleta · marca activa</title><link rel="stylesheet" href="shared.css"><style>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Paleta · marca activa</title><link rel="stylesheet" href="../shared.css"><style>
 .wrap{max-width:none}.g{display:grid;grid-template-columns:repeat(8,150px);gap:12px 12px;margin:8px 0 20px}
 .c{background:#fff;border-radius:10px;padding:8px 0 4px;display:flex;flex-direction:column;align-items:center;gap:5px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .pill{width:110px;height:44px;position:relative;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 12px var(--f-label);letter-spacing:.05em;text-transform:uppercase}
@@ -13,31 +13,15 @@ const P=[{"name": "dark-1", "tag": "dark", "fill": "#E72323", "tread": "#680808"
 const flag='<svg viewBox="0 0 24 24"><path d="M5 21V3"/><path d="M5 4h14v9H5"/><path d="M5 4h3.5v3H5zM12 4h3.5v3H12zM8.5 7H12v3H8.5zM15.5 7H19v3h-3.5zM5 10h3.5v3H5zM12 10h3.5v3H12z" fill="currentColor" stroke="none"/></svg>';
 const pts='7.62,1.5 102.38,1.5 108.5,7.62 108.5,36.38 102.38,42.5 7.62,42.5 1.5,36.38 1.5,7.62';
 const svg=c=>"url('data:image/svg+xml;base64,"+btoa(`<svg xmlns='http://www.w3.org/2000/svg' width='110' height='44'><polygon points='${pts}' fill='none' stroke='${c}' stroke-width='3'/></svg>`)+"')";
+const GR=[[[0,.3],[10,0],[70,0],[100,.6]],[[0,.5],[15,0],[70,0],[100,.6]],[[0,.5],[15,0],[70,0],[100,.8]],[[0,.5],[15,0],[70,0],[100,1]],[[0,.5],[10,0],[80,0],[100,.8]],[[0,.5],[10,0],[80,0],[100,.8]]];
+const LB=['1 · 70/100/100/40 (0/10/70/100%)','2 · 50/100/100/40 (0/15/70/100%)','3 · 50/100/100/20 (0/15/70/100%)','4 · 50/100/100/0 (0/15/70/100%)','5 · 50/100/100/20 (0/10/80/100%)','6 · dither, mismo perfil que 5 (50/100/100/20)'];
+const BAY=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+const cov=(st,x)=>{for(let k=1;k<st.length;k++)if(x<=st[k][0]){const[a,b]=[st[k-1],st[k]];return a[1]+(b[1]-a[1])*(x-a[0])/((b[0]-a[0])||1)}return st[st.length-1][1]};
+const dith=h=>{const W=55,H=22,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),d=x.createImageData(W,H),r=[1,3,5].map(i=>parseInt(h.substr(i,2),16));for(let j=0;j<H;j++)for(let i=0;i<W;i++){const a=cov(GR[5],i/(W-1)*100),on=a>(BAY[j%4][i%4]+.5)/16,o=(j*W+i)*4;d.data[o]=r[0];d.data[o+1]=r[1];d.data[o+2]=r[2];d.data[o+3]=on?255:0}x.putImageData(d,0,0);return "url("+c.toDataURL()+") 0 0/110px 44px no-repeat"};
+const grad=(h,i)=>'linear-gradient(to right,'+GR[i].map(([x,a])=>rgba(h,a)+' '+x+'%').join(',')+')';
 const rgba=(h,a)=>`rgba(${[1,3,5].map(i=>parseInt(h.substr(i,2),16))},${a})`;
-const ST=[[0,.5],[10,0],[80,0],[100,.8]];
-const cov=x=>{for(let k=1;k<ST.length;k++)if(x<=ST[k][0]){const[a,b]=[ST[k-1],ST[k]];return a[1]+(b[1]-a[1])*(x-a[0])/((b[0]-a[0])||1)}return ST[ST.length-1][1]};
-const W=440,H=176,S=4;
-let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
-const mkNoise=(sx,sy,oct)=>{const g=[];for(let o=0;o<oct;o++){const gw=Math.ceil(W/(sx/(1<<o)))+2,gh=Math.ceil(H/(sy/(1<<o)))+2,a=[];for(let k=0;k<gw*gh;k++)a.push(rnd());g.push({gw,gh,a,fx:sx/(1<<o),fy:sy/(1<<o)})}
- const sm=t=>t*t*(3-2*t);return (x,y)=>{let v=0,w=0,amp=1;for(const o of g){const gx=x/o.fx,gy=y/o.fy,ix=Math.floor(gx),iy=Math.floor(gy),tx=sm(gx-ix),ty=sm(gy-iy),A=(a,b)=>o.a[(iy+b)*o.gw+ix+a];v+=amp*((A(0,0)*(1-tx)+A(1,0)*tx)*(1-ty)+(A(0,1)*(1-tx)+A(1,1)*tx)*ty);w+=amp;amp*=.5}return v/w}};
-const nWx=mkNoise(28,28,2),nWy=mkNoise(28,28,2),nFine=mkNoise(7,7,2),nEdge=mkNoise(10,10,2),nRow=mkNoise(60,60,2),nTh=mkNoise(40,6,2),nBrk=mkNoise(14,5,2);
-const hh=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)};
-const dots=(cell,warp,vr,edge)=>(x,y,a)=>{const c=cell*S,X=x+(nWx(x,y)-.5)*warp*S*2,Y=y+(nWy(x,y)-.5)*warp*S*2,u=(X+Y)/Math.SQRT2,v=(X-Y)/Math.SQRT2,ci=Math.round(u/c),cj=Math.round(v/c),d=Math.hypot(u-ci*c,v-cj*c),k=1+(hh(ci,cj)-.5)*2*vr,r=c*Math.sqrt(a/Math.PI)*k*(1+(nEdge(x,y)-.5)*2*edge);return d<r};
-const lines=(cell,wob,tv,brk,grain)=>(x,y,a)=>{const c=cell*S,Y=y+(nRow(x,y)-.5)*wob*S*2,m=((Y%c)+c)%c,row=Math.floor(Y/c),th=c*a*(1+(nTh(x,row*c)-.5)*2*tv);if(brk>0&&nBrk(x,y)<brk*a*1.2+0)return false;return m<th||(grain>0&&rnd()<grain*a*(m<th*1.6?1:.2))};
-const V=[
- {l:'D1a · puntos redondos → manchas, irregularidad suave',f:dots(5,1.2,.2,.15)},
- {l:'D1b · manchas irregulares, intermedio',f:dots(5,2.4,.35,.3)},
- {l:'D1c · manchas muy irregulares (casi tinta)',f:dots(5,4,.5,.5)},
- {l:'D6a · líneas con ruido suave (ondulación + grosor)',f:lines(4,.8,.3,0,0)},
- {l:'D6b · líneas irregulares con grano',f:lines(4,1.6,.5,0,.5)},
- {l:'D6c · líneas rotas y muy irregulares',f:lines(4,2.4,.6,.35,.6)}
-];
-const mk=(h,f)=>{seed=7;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),d=x.createImageData(W,H),r=[1,3,5].map(i=>parseInt(h.substr(i,2),16));for(let j=0;j<H;j++)for(let i=0;i<W;i++){const a=cov(i/(W-1)*100),o=(j*W+i)*4;const on=a>0&&f(i,j,a);d.data[o]=r[0];d.data[o+1]=r[1];d.data[o+2]=r[2];d.data[o+3]=on?255:0}x.putImageData(d,0,0);return "url("+c.toDataURL()+") 0 0/110px 44px no-repeat"};
-const refGrad='linear-gradient(to right,'+ST.map(([x,a])=>'@'+x+'|'+a).join(',')+')';
-const grad=h=>'linear-gradient(to right,'+ST.map(([x,a])=>rgba(h,a)+' '+x+'%').join(',')+')';
 const rgb=h=>[1,3,5].map(i=>(parseInt(h.substr(i,2),16)/255).toFixed(3));
-document.getElementById('ti').textContent='01 · Menú inferior: opción 5 (referencia) y dither: manchas irregulares y líneas con ruido';
+document.getElementById('ti').textContent='01 · Menú inferior: paleta (24) · 6 opciones de degradado del neumático';
 document.getElementById('defs').innerHTML=P.map(p=>{const m=rgb(p.tread);return `<filter id="f-${p.name}" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 ${m[0]}  0 0 0 0 ${m[1]}  0 0 0 0 ${m[2]}  0 0 0 1 0"/></filter>`}).join('');
-const blocks=[{l:'5 · gradiente (referencia, favorito): 50/100/100/20 (0/10/80/100%)'}].concat(V);
-document.getElementById('r').innerHTML=blocks.map((b,i)=>`<h2 class="t">${b.l}</h2><div class="g">${P.map(p=>`<div class="c"><div class="pill" style="background:${p.fill};color:${p.text};--svg:${svg(p.fill)};--fade:${i==0?grad(p.fill):mk(p.fill,b.f)}"><div class="tr" style="filter:url(#f-${p.name})"></div><div class="fd"></div><div class="ol"></div>${flag}<span>Liga</span></div><div class="n">${p.name}</div></div>`).join('')}</div>`).join('');
+document.getElementById('r').innerHTML=GR.map((_,i)=>`<h2 class="t">${i==5?'Dither':'Gradiente'} ${LB[i]}</h2><div class="g">${P.map(p=>`<div class="c"><div class="pill" style="background:${p.fill};color:${p.text};--svg:${svg(p.fill)};--fade:${i==5?dith(p.fill):grad(p.fill,i)}"><div class="tr" style="filter:url(#f-${p.name})"></div><div class="fd"></div><div class="ol"></div>${flag}<span>Liga</span></div><div class="n">${p.name}</div></div>`).join('')}</div>`).join('');
 </script></body></html>

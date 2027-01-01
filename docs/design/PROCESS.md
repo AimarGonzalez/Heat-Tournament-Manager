@@ -11,7 +11,7 @@ Round 1 (archived in `docs/archive/design-proposals-v1/`) designed 37 components
   - `docs/design reference/aftergame/mobile/navigation1/` + `navigation-actions.txt`.
   - `docs/design reference/heat-manuals/` (HEAT look) and `toornament/` (tables/brackets).
 - App facts: `src/app/AppRoutes.tsx`, `src/app/Navigation.tsx`, `docs/USER_STORIES.md`, `docs/REQUIREMENTS.md`, `docs/DATA_MODEL.md` (read only).
-- Round-1 kit to reuse: `docs/archive/design-proposals-v1/base.css` and the extracted assets in `docs/design reference/heat-manuals/assets/` (copy what is needed into `docs/design/proposals/`; never edit the archive).
+- Round-1 kit to reuse: `docs/archive/design-proposals-v1/base.css` and the extracted assets in `docs/design reference/heat-manuals/assets/` (copy what is needed into the component folder (`docs/design/NN-name/assets/`); never edit the archive).
 - Valid global decisions: `README.md` section "Global decisions".
 
 ## Component order (owner)
@@ -19,7 +19,7 @@ Round 1 (archived in `docs/archive/design-proposals-v1/`) designed 37 components
 
 ## Loop for each component
 1. **Prepare**: read the component file `components/NN-name.md`, the references that show it (Ludoya / aftergame), and what the app needs (routes, roles: anónimo / jugador / admin, states: championship live or not).
-2. **Propose**: build `proposals/NN-name.html` (static HTML/CSS, Spanish UI text, fake data such as Nuvolari, Ayrton, Lauda; Monza, Suzuka; 2027).
+2. **Propose**: build `NN-name/NN-name.html`; ALL files generated for a component (proposal pages, helper tools, assets, accepted PNGs) live in its own folder `docs/design/NN-name/` (`accepted/` and `assets/` subfolders); only `shared.css` is shared at `docs/design/` (static HTML/CSS, Spanish UI text, fake data such as Nuvolari, Ayrton, Lauda; Monza, Suzuka; 2027).
    - 3-4 options (A-D) that differ in STRUCTURE and content, not only colour.
    - Each option on full 390x844 phone frames with the surrounding screen (top bar, real-looking content, other decided components applied).
    - Light mode only (no dark backgrounds or dark bars).
@@ -27,7 +27,7 @@ Round 1 (archived in `docs/archive/design-proposals-v1/`) designed 37 components
    - Per option: pros/cons and the data it would need.
    - Verify in the Browser pane (no overflow, styled), do not commit.
 3. **Decide**: the owner picks style and content and gives notes. Notes are binding; combinations ("A structure + C look") are allowed.
-4. **Show the accepted version (mandatory gate)**: whenever the owner's answer changes content or structure (even partially), BEFORE asking anything else or recording it as decided, render the result as ONE option with the new content, in context, and save PNG images in `accepted/NN-name-*.png` (headless Chrome: `'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --screenshot=OUT.png --window-size=W,H --force-device-scale-factor=2 file://...`). Show the images to the owner. Repeat 3-4 until the owner approves the image.
+4. **Show the accepted version (mandatory gate)**: whenever the owner's answer changes content or structure (even partially), BEFORE asking anything else or recording it as decided, render the result as ONE option with the new content, in context, and save PNG images in `NN-name/accepted/NN-name-*.png` (headless Chrome: `'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --screenshot=OUT.png --window-size=W,H --force-device-scale-factor=2 file://...`). Show the images to the owner. Repeat 3-4 until the owner approves the image.
 5. **Record**: only after the owner approves the image, update `components/NN-name.md` (Style, Content shown, States, References, Open questions; set `Status: decided` and link the approved PNGs), update the table in `README.md`, and add data needs to `DATA_REQUIREMENTS.md`. Never mark a component decided from text alone.
 6. **Next component**: apply already decided components to the new mock screens, so consistency is checked in context.
 

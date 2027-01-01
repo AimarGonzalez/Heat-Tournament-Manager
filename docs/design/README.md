@@ -6,7 +6,7 @@ Process to follow (and to resume in a new session): see `PROCESS.md`.
 
 ## Where things live
 - `components/NN-name.md`: one file per component with the final decisions (style + content + states + open questions). Source of truth.
-- `proposals/NN-name.html`: the visual proposals shown to the owner for that component, in a full-screen context (never isolated).
+- `NN-name/`: one folder per component with everything generated for it: `NN-name.html` (visual proposals in a full-screen context, never isolated), helper tools, `assets/`, `accepted/` (approved PNGs). `shared.css` is the only shared file.
 - `DATA_REQUIREMENTS.md`: requirements that would change the data model (`DR-NNN`). Recorded only; `DATA_MODEL.md` stays untouched until the owner approves applying them.
 - References: `docs/design reference/` (Ludoya, aftergame, HEAT manuals, Toornament). Round 1 is archived in `docs/archive/design-proposals-v1/` (reference only).
 
@@ -36,4 +36,4 @@ Process to follow (and to resume in a new session): see `PROCESS.md`.
 
 ## Pending outside the components
 - Decide what to do with commit `a784947` (~320 MB of reference captures, may contain personal data) before any `git push`. Nothing is pushed yet.
-- `proposals/02-top-bar.html` is untracked: commit it once a top-bar option is chosen.
+- `02-top-bar/02-top-bar.html` is untracked: commit it once a top-bar option is chosen.
