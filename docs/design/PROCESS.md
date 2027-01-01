@@ -11,7 +11,7 @@ Round 1 (archived in `docs/archive/design-proposals-v1/`) designed 37 components
   - `docs/design reference/aftergame/mobile/navigation1/` + `navigation-actions.txt`.
   - `docs/design reference/heat-manuals/` (HEAT look) and `toornament/` (tables/brackets).
 - App facts: `src/app/AppRoutes.tsx`, `src/app/Navigation.tsx`, `docs/USER_STORIES.md`, `docs/REQUIREMENTS.md`, `docs/DATA_MODEL.md` (read only).
-- Round-1 kit to reuse: `docs/archive/design-proposals-v1/base.css` and `assets/` (copy what is needed into `docs/design/proposals/`; never edit the archive).
+- Round-1 kit to reuse: `docs/archive/design-proposals-v1/base.css` and the extracted assets in `docs/design reference/heat-manuals/assets/` (copy what is needed into `docs/design/proposals/`; never edit the archive).
 - Valid global decisions: `README.md` section "Global decisions".
 
 ## Component order (owner)
