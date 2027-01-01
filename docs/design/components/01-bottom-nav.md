@@ -1,6 +1,6 @@
 # Bottom navigation
 
-Status: decided (owner approved the accepted image, 2027-01-01; `../accepted/01-bottom-nav-*.png`). Content 3 tabs; style option A. Active-tab marker: tyre track with dither fade, approved 2027-01-01 (see the marker sections below). Colour for now: `dark-8`. Reference drawing: `proposals/01-bottom-nav.html` (drawn with the old 4-5 tab set; only the style applies).
+Status: decided (owner approved the accepted image, 2027-01-01; `../accepted/01-bottom-nav-*.png`). Content 3 tabs; style option A. Active-tab marker: tyre track with dither fade, approved 2027-01-01 (see the marker sections below). Colour: `dark-8` (final). Reference drawing: `proposals/01-bottom-nav.html` (drawn with the old 4-5 tab set; only the style applies).
 
 ## Content shown (decided by owner, 2027-01-01)
 Three tabs, left to right:
@@ -22,7 +22,7 @@ Worn tyre-track mark on a flat coloured button. Owner liked the four colourways 
 - Tread: single-colour PNG with transparent background, centred crop (offset -404px at 100% height). Opacity fade applies ONLY to the tread: 100/100/100/80 % at 0/20/80/100 % of the width. The fill is flat.
 - Text and icon of the active tab: white (ink on light fills).
 - Colourways: Negro tread #1A1B1F on fill #45474F; Naranja tread #A83F06 on #E8781A; Marron rojizo tread #4A1B10 on #A8503A; Azul tread #101F47 on #3E5C9A.
-- Assets: `proposals/assets/tyre-bar-{dark,orange,brown,blue}.png` (1059x71). Owner-picked palette of 21 combinations (dark/medium/light x 7): see `../PALETTE.md`, `../palette.json` and `../accepted/01-bottom-nav-palette.png`. Which one ships is still to decide.
+- Assets: `proposals/assets/tyre-bar-{dark,orange,brown,blue}.png` (1059x71). Owner-picked palette of 21 combinations (dark/medium/light x 7): see `../PALETTE.md`, `../palette.json` and `../accepted/01-bottom-nav-palette.png`. Which one ships: `dark-8` (decided 2027-01-01).
 
 ## States
 - Active tab highlight; badge support still to decide (e.g. pending result to enter).
@@ -34,10 +34,8 @@ Worn tyre-track mark on a flat coloured button. Owner liked the four colourways 
 - DR-001 (proposed, see `../DATA_REQUIREMENTS.md`).
 
 ## Open questions
-- Calendario month view: which events get a mark (races only, or championship start/end too)? Tap on a day shows what?
-- What does "Liga" show when there is no active championship?
-- Where does Resultados go (decide with Liga).
-- Badge on tabs (e.g. pending result): not decided.
+- Calendario month view: marks on days with a race only (decided 2027-01-01). Tap on a day opens the list of races of that day.
+- Deferred to the Liga design (not a bottom-nav matter): what Liga shows with no active championship; where Resultados goes; badge on tabs (e.g. pending result).
 
 ### Tread fade: dither (approved 2027-01-01)
 
@@ -49,4 +47,4 @@ dither: color=dark-1, cell=3, size=110, stretch=1, warp=4, vr=10, edge=25, seed=
 
 - Round-ish irregular blots on a 45° grid: `cell` 3 px spacing, `size` 110 %, `stretch` 1 (no horizontal elongation), `warp` 4, size variation 10 %, rough edge 25 %, seed 32.
 - Tread opacity profile: 0 % at the left edge, 100 % at 6 % of the width, 100 % until 80 %, 0 % at the right end (`x3` = 100).
-- Colour (for now): `dark-8` (fill `#474747`, tread `#0F0F0F`, text/icon `#FFFFFF`). Single colour for the whole app; may become context-dependent later (the other palette entries stay available).
+- Colour (final): `dark-8` (fill `#474747`, tread `#0F0F0F`, text/icon `#FFFFFF`). Single colour for the whole app; may become context-dependent later (the other palette entries stay available).

@@ -19,7 +19,7 @@ Process to follow (and to resume in a new session): see `PROCESS.md`.
 ## Components (order set by the owner)
 | # | Component | Status |
 |---|---|---|
-| 01 | Bottom navigation | decided; active-tab marker approved (tyre track + dither fade); colour for now `dark-8` (palette in `PALETTE.md`) |
+| 01 | Bottom navigation | decided; active-tab marker approved (tyre track + dither fade); colour `dark-8` (final) (palette in `PALETTE.md`) |
 | 02 | Top bar | pending |
 | 03 | Side drawer | pending |
 | 04 | Background | pending |
