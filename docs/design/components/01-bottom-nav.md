@@ -22,7 +22,7 @@ Worn tyre-track mark on a flat coloured button. Owner liked the four colourways 
 - Tread: single-colour PNG with transparent background, centred crop (offset -404px at 100% height). Opacity fade applies ONLY to the tread: 100/100/100/80 % at 0/20/80/100 % of the width. The fill is flat.
 - Text and icon of the active tab: white (ink on light fills).
 - Colourways: Negro tread #1A1B1F on fill #45474F; Naranja tread #A83F06 on #E8781A; Marron rojizo tread #4A1B10 on #A8503A; Azul tread #101F47 on #3E5C9A.
-- Assets: `proposals/assets/tyre-bar-{dark,orange,brown,blue}.png` (1059x71). Light variants of blue/orange/brown requested next; colourway still to choose.
+- Assets: `proposals/assets/tyre-bar-{dark,orange,brown,blue}.png` (1059x71). Owner-picked palette of 21 combinations (dark/medium/light x 7): see `../PALETTE.md`, `../palette.json` and `../accepted/01-bottom-nav-palette.png`. Which one ships is still to decide.
 
 ## States
 - Active tab highlight; badge support still to decide (e.g. pending result to enter).

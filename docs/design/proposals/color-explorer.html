@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Selector de color · marca activa del menú inferior</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 system-ui,sans-serif;background:#EEF1F5;color:#1A1919}
+header{padding:16px 24px 4px}
+h1{font:900 italic 26px system-ui;margin:0 0 4px}
+.wrap{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;padding:10px 24px 50px;align-items:start}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.12);padding:16px}
+.card h2{margin:0 0 10px;font-size:15px}
+#hue{-webkit-appearance:none;appearance:none;width:100%;height:22px;border-radius:11px;outline:0;margin:4px 0 14px;background:linear-gradient(to right,hsl(0,100%,50%),hsl(60,100%,50%),hsl(120,100%,50%),hsl(180,100%,50%),hsl(240,100%,50%),hsl(300,100%,50%),hsl(360,100%,50%))}
+#hue::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:30px;border-radius:5px;background:#fff;border:2px solid #222;cursor:pointer}
+#pick{position:relative;width:368px;height:368px;border-radius:10px;cursor:crosshair;touch-action:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.mk.act{width:32px;height:32px;margin:-16px 0 0 -16px;box-shadow:0 0 0 3px #E47404,0 2px 8px rgba(0,0,0,.5)}
+.mk{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #000,0 2px 6px rgba(0,0,0,.5);display:grid;place-items:center;font:800 11px system-ui;color:#fff;pointer-events:none}
+.axes{display:flex;justify-content:space-between;font:600 11px ui-monospace,monospace;color:#777;margin-top:4px}
+.seg{display:flex;gap:6px;margin:0 0 10px}
+.seg button{flex:1;padding:9px 6px;border-radius:9px;border:2px solid #d0d6de;background:#fff;font:700 13px system-ui;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.seg button.on{border-color:#E47404;background:#FFF3E6}
+.seg .sw{width:18px;height:18px}
+.sw{display:inline-block;width:22px;height:22px;border-radius:5px;border:1px solid rgba(0,0,0,.25)}
+.nav{display:flex;width:390px;background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.2);padding:4px 6px;margin:8px 0 14px}
+.nav .t{flex:1;display:flex;align-items:center;justify-content:center;font:700 12px "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#4A4F5C;flex-direction:column;gap:1px;height:44px;margin:2px 0}
+.nav svg,.pill svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pill{width:110px;height:44px;position:relative;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 12px "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.pill .tr{position:absolute;inset:3px;background:url("assets/tyre-bar-dark.png") -404px center/auto 100% no-repeat;filter:url(#tread)}
+.pill .fd{position:absolute;inset:3px;background:linear-gradient(to right,transparent 0,transparent 20%,transparent 80%,var(--f) 100%);opacity:.2}
+.pill>*:not(.tr):not(.fd){position:relative;z-index:1}
+.vals{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin:6px 0 12px}
+.vals code{font:600 13px ui-monospace,monospace}
+.vals small{color:#777;font-size:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+button.b{font:600 13px system-ui;border:0;border-radius:8px;padding:8px 12px;background:#E47404;color:#fff;cursor:pointer}
+button.b.g{background:#E4E8EE;color:#222}
+label{font-size:12px;color:#555}
+select{font:13px system-ui;margin-left:6px}
+#favs{max-height:340px;overflow-y:auto;padding-right:6px}
+#flt button{padding:5px 10px}
+#flt button.on{background:#E47404;color:#fff}
+.tg{font:700 11px system-ui;border-radius:6px;padding:3px 4px;border:1px solid #ccc}
+#favs .f{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #eee}
+#favs .f .b{padding:6px 9px}
+#favs .f code{flex:1;font:600 12px ui-monospace,monospace}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="tread" color-interpolation-filters="sRGB"><feColorMatrix id="tm" values="0 0 0 0 .1  0 0 0 0 .1  0 0 0 0 .12  0 0 0 1 0"/></filter></svg>
+<header><h1>Selector de color · marca activa del menú inferior</h1><div>1) Elige el tono con la barra. 2) Haz clic sobre el punto <b>F</b> (fondo) o <b>N</b> (neumático) para seleccionarlo y arrástralo; un clic en un hueco mueve el seleccionado. Si están solapados, el 1.er clic elige el de arriba y el 2.º el de abajo. Saturación → derecha, luz ↑ arriba.</div></header>
+<div class="wrap">
+<div class="card"><h2>Tono</h2>
+<input type="range" id="hue" min="0" max="360" value="20">
+<div class="seg" id="seg"><button data-t="fill" class="on"><span class="sw" id="sf"></span>Fondo</button><button data-t="tread"><span class="sw" id="st"></span>Neumático</button></div>
+<div id="pick"><div class="mk" id="mf" style="background:#888">F</div><div class="mk" id="mt" style="background:#888">N</div></div>
+<div class="axes"><span>← menos saturado</span><span>más saturado →</span></div>
+</div>
+<div>
+<div class="card"><h2>Vista previa</h2>
+<div class="nav" id="navp"></div>
+<div class="vals" id="vals"></div>
+<div class="row"><label>Texto<select id="tx"><option value="auto">Según etiqueta (dark = blanco, resto = negro)</option><option value="#FFFFFF">Blanco</option><option value="#1A1919">Oscuro</option></select></label></div>
+<div class="row"><button class="b" id="cp">Copiar los dos colores</button><button class="b g" id="cf">Copiar fondo</button><button class="b g" id="ct">Copiar neumático</button><select id="tag" title="Etiqueta"><option value="dark">dark</option><option value="medium" selected>medium</option><option value="light">light</option></select><button class="b g" id="fv">★ Guardar combinación</button></div>
+</div>
+<div class="card" style="margin-top:16px"><h2>Combinaciones guardadas</h2><div class="row" id="flt"></div><div id="favs"></div><div class="row"><button class="b g" id="cpall">Copiar las del filtro</button><button class="b" id="exp">Copiar todo para pegar en el chat</button><button class="b g" id="clr">Vaciar</button></div></div>
+</div></div><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const hsl2hex=(h,s,l)=>{s/=100;l/=100;const a=s*Math.min(l,1-l);const f=n=>{const k=(n+h/30)%12;const c=l-a*Math.max(-1,Math.min(k-3,9-k,1));return Math.round(255*c).toString(16).padStart(2,'0')};return('#'+f(0)+f(8)+f(4)).toUpperCase()};
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+let st={h:20,fill:{s:80,l:52},tread:{s:85,l:22},target:'fill'};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let favs=ls.get('favs2',[]);
+{const sv=ls.get('state2',null);if(sv){st.h=sv.h;st.fill=sv.fill;st.tread=sv.tread;st.target=sv.target||'fill';st.filter=sv.filter||'all';$('tag').value=sv.tagSel||'medium';$('hue').value=st.h;$('tx').value=sv.tx||'auto'}}
+const cur=()=>{const fill=hsl2hex(st.h,st.fill.s,st.fill.l),tread=hsl2hex(st.h,st.tread.s,st.tread.l);const tx=$('tx').value=='auto'?($('tag').value=='dark'?'#FFFFFF':'#1A1919'):$('tx').value;return{h:st.h,fill,tread,tx,fs:st.fill.s,fl:st.fill.l,ts:st.tread.s,tl:st.tread.l}};
+const flag='<svg viewBox="0 0 24 24"><path d="M5 21V3"/><path d="M5 4h14v9H5"/><path d="M5 4h3.5v3H5zM12 4h3.5v3H12zM8.5 7H12v3H8.5zM15.5 7H19v3h-3.5zM5 10h3.5v3H5zM12 10h3.5v3H12z" fill="currentColor" stroke="none"/></svg>';
+const cal='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+const tro='<svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0z"/><path d="M7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3M12 14v4M8 21h8M10 18h4"/></svg>';
+const txt=c=>c.tag?(c.tag=='dark'?'#FFFFFF':'#1A1919'):c.tx;
+const names=()=>{const n={};return favs.map(f=>{const t=f.tag||'medium';n[t]=(n[t]||0)+1;return t+'-'+n[t]})};
+const line=c=>`${c.tag?'['+c.tag+'] ':''}Fondo ${c.fill} · Neumático ${c.tread} · Texto ${txt(c)}  (tono ${c.h}°; fondo S${c.fs} L${c.fl}; neumático S${c.ts} L${c.tl})`;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1400)}
+function copy(txt){const done=()=>toast('Copiado: '+txt.split('\n')[0].slice(0,60));const fb=()=>{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();done()};if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(done,fb);else fb()}
+function render(){const c=cur();
+ $('pick').style.background=`linear-gradient(to top,#000 0%,rgba(0,0,0,0) 50%,rgba(255,255,255,0) 50%,#fff 100%),linear-gradient(to right,hsl(${st.h},0%,50%),hsl(${st.h},100%,50%))`;
+ for(const [id,k] of [['mf','fill'],['mt','tread']]){const e=$(id);e.style.left=(st[k].s/100*P)+'px';e.style.top=((1-st[k].l/100)*P)+'px';e.style.background=k=='fill'?c.fill:c.tread;e.style.zIndex=st.target==k?3:2;e.classList.toggle('act',st.target==k)}
+ $('sf').style.background=c.fill;$('st').style.background=c.tread;
+ document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.t==st.target));
+ const m=[1,3,5].map(i=>(parseInt(c.tread.substr(i,2),16)/255).toFixed(3));$('tm').setAttribute('values',`0 0 0 0 ${m[0]}  0 0 0 0 ${m[1]}  0 0 0 0 ${m[2]}  0 0 0 1 0`);
+ $('navp').innerHTML=`<div class="t">${cal}<span>Calendario</span></div><div class="t"><div class="pill" style="background:${c.fill};color:${c.tx};--f:${c.fill}"><div class="tr"></div><div class="fd"></div>${flag}<span>Liga</span></div></div><div class="t">${tro}<span>Trofeos</span></div>`;
+ $('vals').innerHTML=`<span><span class="sw" style="background:${c.fill}"></span> Fondo</span><span><code>${c.fill}</code> <small>tono ${c.h}° · sat ${c.fs}% · luz ${c.fl}%</small></span><span><span class="sw" style="background:${c.tread}"></span> Neumático</span><span><code>${c.tread}</code> <small>tono ${c.h}° · sat ${c.ts}% · luz ${c.tl}%</small></span><span><span class="sw" style="background:${c.tx}"></span> Texto</span><span><code>${c.tx}</code></span>`;
+ const F=st.filter||'all';
+ $('flt').innerHTML=['all','dark','medium','light'].map(t=>`<button class="b g ${F==t?'on':''}" data-f="${t}">${t=='all'?'Todas':t} (${t=='all'?favs.length:favs.filter(f=>(f.tag||'medium')==t).length})</button>`).join('');
+ const nm=names();const vis=favs.map((f,i)=>[f,i]).filter(([f])=>F=='all'||(f.tag||'medium')==F);
+ $('favs').innerHTML=vis.length?vis.map(([f,i])=>`<div class="f"><span class="sw" style="background:${f.fill}"></span><span class="sw" style="background:${f.tread}"></span><b style="min-width:66px">${nm[i]}</b><code>${f.fill} / ${f.tread}</code><select class="tg" data-i="${i}" data-a="tag">${['dark','medium','light'].map(t=>`<option ${((f.tag||'medium')==t)?'selected':''}>${t}</option>`).join('')}</select><button class="b g" data-i="${i}" data-a="up" title="Subir">▲</button><button class="b g" data-i="${i}" data-a="dn" title="Bajar">▼</button><button class="b g" data-i="${i}" data-a="use">Usar</button><button class="b g" data-i="${i}" data-a="cp">Copiar</button><button class="b g" data-i="${i}" data-a="rm">✕</button></div>`).join(''):'<div style="color:#888;font-size:13px">No hay combinaciones en este filtro.</div>';
+ ls.set('favs2',favs);ls.set('state2',{filter:st.filter,tagSel:$('tag').value,h:st.h,fill:st.fill,tread:st.tread,target:st.target,tx:$('tx').value})}
+function setFromEvent(e){const r=$('pick').getBoundingClientRect();const s=Math.max(0,Math.min(100,Math.round((e.clientX-r.left)/r.width*100)));const l=Math.max(0,Math.min(100,Math.round((1-(e.clientY-r.top)/r.height)*100)));st[st.target]={s,l};render()}
+let drag=false;
+const P=368;
+function hits(e){const r=$('pick').getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;
+ return ['fill','tread'].filter(k=>Math.hypot(x-st[k].s/100*P,y-(1-st[k].l/100)*P)<=16)}
+$('pick').addEventListener('pointerdown',e=>{$('pick').setPointerCapture(e.pointerId);drag=true;
+ const h=hits(e);const r=$('pick').getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;
+ if(h.length==2){
+  const L=st.last,same=L&&Math.hypot(L.x-x,L.y-y)<20;
+  const other=st.target=='fill'?'tread':'fill';
+  if(same)st.target=other;
+  st.last={x,y};
+  render();
+ }else if(h.length==1){st.target=h[0];st.last=null;render()}
+ else{st.last=null;setFromEvent(e)}});
+$('pick').addEventListener('pointermove',e=>{if(drag&&(e.buttons||e.pointerType=='touch'))setFromEvent(e)});
+$('pick').addEventListener('pointerup',()=>drag=false);
+$('hue').oninput=e=>{st.h=+e.target.value;render()};
+$('seg').onclick=e=>{const b=e.target.closest('button');if(b){st.target=b.dataset.t;render()}};
+$('tx').onchange=render;$('tag').onchange=render;
+$('cp').onclick=()=>copy(line(cur()));$('cf').onclick=()=>copy(cur().fill);$('ct').onclick=()=>copy(cur().tread);
+$('fv').onclick=()=>{favs.push(Object.assign(cur(),{tag:$('tag').value}));render();toast('Guardado como '+$('tag').value)};
+$('favs').onclick=e=>{const b=e.target.closest('button');if(!b||!b.dataset.a)return;const i=+b.dataset.i,f=favs[i];
+ if(b.dataset.a=='up'||b.dataset.a=='dn'){const F=st.filter||'all';const idx=favs.map((x,k)=>k).filter(k=>F=='all'||(favs[k].tag||'medium')==F);const pos=idx.indexOf(i);const j=idx[pos+(b.dataset.a=='up'?-1:1)];if(j!=null){[favs[i],favs[j]]=[favs[j],favs[i]];render()}return}
+ if(b.dataset.a=='rm')favs.splice(i,1);else if(b.dataset.a=='cp'){copy(line(f));return}else{st.h=f.h;st.fill={s:f.fs,l:f.fl};st.tread={s:f.ts,l:f.tl};$('hue').value=f.h}render()};
+$('favs').addEventListener('change',e=>{const t=e.target.closest('select.tg');if(t){favs[+t.dataset.i].tag=t.value;render()}});
+$('flt').onclick=e=>{const b=e.target.closest('button');if(b){st.filter=b.dataset.f;render()}};
+$('cpall').onclick=()=>{const v=favs.filter(f=>(st.filter||'all')=='all'||(f.tag||'medium')==st.filter);v.length&&copy(v.map(line).join('\n'))};$('exp').onclick=()=>{if(!favs.length)return;const nm=names();copy(favs.map((f,i)=>`${nm[i]}: fondo ${f.fill}, neumático ${f.tread}, texto ${txt(f)}`).join('\n'))};
+$('clr').onclick=()=>{favs=[];render()};
+render();
+</script></body></html>
