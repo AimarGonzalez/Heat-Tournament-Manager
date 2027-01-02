@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>02 · Top bar · color</title><link rel="stylesheet" href="../shared.css"><style>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>02 · Top bar · color</title><link rel="stylesheet" href="../../shared.css"><style>
 .hd{background:var(--paper);background-image:var(--tex-paper);background-size:200px 200px;flex:none}
 .hd .status{background:transparent}
 .tb{height:52px;display:flex;align-items:center;justify-content:space-between;gap:0;position:relative;border-radius:0;border-bottom:1px solid #d9d2c0;padding:0 4px;color:var(--ink);background:transparent}
@@ -50,14 +50,15 @@
 .note{max-width:1250px}.tbL .ib:has(.av),.tbL .ib:has(.login){width:auto;margin-right:4px}.tbL .login{flex:none;margin:0;min-width:0;padding:0 14px;white-space:nowrap}.tbL .ib{flex:none}.tbL h3{min-width:0}
 .v1{--bar:#FFFFFF;--ln:#E4E4E4}.v2{--bar:#FAF8F3;--ln:#E6E3DA}.v3{--bar:#F3F0E8;--ln:#DEDACE}
 .fig .hd{background:var(--bar)!important;background-image:none!important}
-.fig .navwrap.A{background:var(--bar);border-top:1px solid var(--ln)}
+.fig .navwrap.A{background:var(--bar)}
 .fig .tb{border-bottom:1px solid var(--ln)}.fig nav.nv,.fig .safe{background:transparent!important}.fig nav.nv.A{background:transparent!important}
 .A .tab{color:#6b6b6b;min-height:52px}.A .tab.on::before{display:none}.A .tab.on{color:#fff}
-.A{padding:2px 6px 0}
+.A{padding:2px 6px 0;border-top:0}
+.hd{position:relative;z-index:2;box-shadow:0 3px 10px rgba(0,0,0,.14)}.navwrap{position:relative;z-index:2;box-shadow:0 -3px 10px rgba(0,0,0,.14)}.hd:has(+ .sub){box-shadow:none}.sub{position:relative;z-index:2;background:#fff;border-bottom:0;box-shadow:0 3px 10px rgba(0,0,0,.14)}.scrim{z-index:10}.drawer{z-index:11;background:#fff}.fig .tb{border-bottom:0}
 .pill{width:110px;height:44px;position:relative;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 12px var(--f-label);letter-spacing:.05em;text-transform:uppercase;background:#474747;color:#fff}
-.pill .tr{position:absolute;inset:0;background:url("../01-bottom-nav/assets/tyre-bar-dark.png") -404px center/auto 100% no-repeat;filter:url(#f-dark-8)}
+.pill .tr{position:absolute;inset:0;background:url("../../01-bottom-nav/assets/tyre-bar-dark.png") -404px center/auto 100% no-repeat;filter:url(#f-dark-8)}
 .pill .fd,.pill .ol{position:absolute;inset:0}
-.pill .fd{background:url("../01-bottom-nav/assets/marker-dither-dark-8.png") 0 0/110px 44px no-repeat}
+.pill .fd{background:url("../../01-bottom-nav/assets/marker-dither-dark-8.png") 0 0/110px 44px no-repeat}
 .pill .ol{background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='44'%3E%3Cpolygon points='7.62,1.5 102.38,1.5 108.5,7.62 108.5,36.38 102.38,42.5 7.62,42.5 1.5,36.38 1.5,7.62' fill='none' stroke='%23474747' stroke-width='3'/%3E%3C/svg%3E") 0 0/110px 44px no-repeat}
 .pill>*:not(.tr):not(.fd):not(.ol){position:relative;z-index:1}
 .pill svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
