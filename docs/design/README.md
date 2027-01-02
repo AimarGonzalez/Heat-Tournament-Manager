@@ -8,7 +8,8 @@ Process to follow (and to resume in a new session): see `PROCESS.md`.
 - `components/NN-name.md`: one file per component with the final decisions (style + content + states + open questions). Source of truth.
 - `NN-name/`: one folder per component with everything generated for it: `NN-name.html` (visual proposals in a full-screen context, never isolated), helper tools, `assets/`, `accepted/` (approved PNGs). `shared.css` is the only shared file.
 - `DATA_REQUIREMENTS.md`: requirements that would change the data model (`DR-NNN`). Recorded only; `DATA_MODEL.md` stays untouched until the owner approves applying them.
-- References: `docs/design reference/` (Ludoya, aftergame, HEAT manuals, Toornament). Round 1 is archived in `docs/archive/design-proposals-v1/` (reference only).
+- Visual references: start at `docs/design reference/README.md` (index by component / use case: listings, detail pages, selectors, dialogs, drawer, tables). Sources: Ludoya, aftergame, HEAT manuals, Toornament.
+- Own assets: `assets/icons/` (UI icons, SVG), plus each component's `assets/`. Round 1 is archived in `docs/archive/design-proposals-v1/` (reference only).
 
 ## Process per component
 1. Show proposals in context (real screens, several states).

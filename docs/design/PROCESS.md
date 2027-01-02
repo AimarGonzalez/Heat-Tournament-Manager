@@ -6,6 +6,7 @@ Purpose: let any session continue the UI design without context. This is require
 Round 1 (archived in `docs/archive/design-proposals-v1/`) designed 37 components in isolation. Picked components made no sense on real screens. Rule: **never show a component alone; always inside full phone screens.**
 
 ## Inputs
+- Find references by use case in `docs/design reference/README.md` first; icons to reuse are in `docs/design/assets/icons/`.
 - Owner references (open saved captures with `python3 -m http.server` + Browser pane, viewport 393x852 iPhone 16):
   - `docs/design reference/ludoya/mobile/navigation1|navigation2/` + `navigation-actions.txt` (what each capture shows, in time order).
   - `docs/design reference/aftergame/mobile/navigation1/` + `navigation-actions.txt`.
