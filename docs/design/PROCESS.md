@@ -16,19 +16,20 @@ Round 1 (archived in `docs/archive/design-proposals-v1/`) designed 37 components
 - Valid global decisions: `README.md` section "Global decisions".
 
 ## Component order (owner)
-1 bottom navigation, 2 top bar, 3 side drawer, 4 background, 5 event list, 6 event detail, 7 footer (privacy policy, etc.). Status table in `README.md`. More components are added only when the owner says so.
+1 bottom navigation, 2 top bar, 3 side drawer, 4 background + 5 championship list (designed together in one step), 6 event detail, 7 footer (privacy policy, etc.). Status table in `README.md`. More components are added only when the owner says so.
 
 ## Loop for each component
 1. **Prepare**: read the component file `components/NN-name.md`, the references that show it (Ludoya / aftergame), and what the app needs (routes, roles: anónimo / jugador / admin, states: championship live or not).
-2. **Propose**: build `NN-name/proposed/NN-name.html`; ALL files generated for a component live in its own folder `docs/design/NN-name/`, laid out as in "Expected output per component" below; only `shared.css` is shared at `docs/design/` (static HTML/CSS, Spanish UI text, fake data such as Nuvolari, Ayrton, Lauda; Monza, Suzuka; 2027).
-   - 3-4 options (A-D) that differ in STRUCTURE and content, not only colour.
-   - Each option on full 390x844 phone frames with the surrounding screen (top bar, real-looking content, other decided components applied).
-   - Light mode only (no dark backgrounds or dark bars).
-   - Include the relevant states (roles, live/not live, empty, badge...).
-   - Per option: pros/cons and the data it would need.
-   - Verify in the Browser pane (no overflow, styled), do not commit.
-3. **Decide** in two passes: first content, then style. The owner gives notes each time; notes are binding; combinations ("A structure + C look") are allowed.
-4. **Show the accepted version (mandatory gate)**: whenever the owner's answer changes content or structure (even partially), BEFORE asking anything else or recording it as decided, render the result as ONE option with the new content, in context, and save the page as `NN-name/accepted/NN-name-accepted.html` and PNG images as `NN-name/accepted/NN-name-*.png`, plus the overview `NN-name/NN-name-accepted.png` (headless Chrome: `'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --screenshot=OUT.png --window-size=W,H --force-device-scale-factor=2 file://...`). Show the images to the owner. Repeat 3-4 until the owner approves the image (content first, then style).
+2. **Propose CONTENT (phase 1: visual, but ONE fixed style)**: show the options (A-D) as phone frames in context, per role state (anónimo / jugador / admin, plus live / not live when it matters). All options use the SAME neutral style (same fonts, colours, spacing, component look); they differ ONLY in WHAT information or navigation entries appear and in what order. No style variations between options. Each option is listed in the page with its entries as plain bullets next to the frames. Example of the content difference:
+   ```
+   Opción A  Anónimo: LOGIN, Historial, Protección de datos, Versión
+   Opción B  Anónimo: LOGIN, Historial
+   ```
+   Iterate with the owner until the content (what is shown and what is not) is approved. Notes are binding; combinations are allowed.
+3. **Propose STYLE (phase 2, only after the content is approved)**: build `NN-name/proposed/NN-name-style.html` with exactly 3 visual proposals of the APPROVED content (same entries in all three, they differ only in look/layout). Each on full 390x844 phone frames with the surrounding screen (top bar, real-looking content, other decided components applied), light mode only, the relevant states (roles, live/not live, empty, badge...), fake data (Nuvolari, Ayrton, Lauda; Monza, Suzuka; 2027), Spanish UI text. Per proposal: pros/cons. Verify in the Browser pane (no overflow, styled), do not commit. Iterate until the style is approved.
+   - All files generated for a component live in its own folder `docs/design/NN-name/` (layout in "Expected output per component"); only `shared.css` is shared at `docs/design/`.
+   - Never show a visual before the content is approved.
+4. **Show the accepted version (mandatory gate)**: once the owner picks a style (or changes it, even partially), BEFORE asking anything else or recording it as decided, render the result as ONE option with the approved content and style, in context, and save the page as `NN-name/accepted/NN-name-accepted.html` and PNG images as `NN-name/accepted/NN-name-*.png`, plus the overview `NN-name/NN-name-accepted.png` (headless Chrome: `'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --screenshot=OUT.png --window-size=W,H --force-device-scale-factor=2 file://...`). Show the images to the owner. Repeat 3 and 4 until the owner approves the image (content is already approved; this gate is about style).
 5. **Record**: only after the owner approves the image, update `components/NN-name.md` (Style, Content shown, States, References, Open questions; set `Status: decided` and link the approved PNGs), update the table in `README.md`, and add data needs to `DATA_REQUIREMENTS.md`. Never mark a component decided from text alone.
 6. **Next component**: apply already decided components to the new mock screens, so consistency is checked in context.
 

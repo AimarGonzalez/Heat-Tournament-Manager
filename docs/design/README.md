@@ -24,10 +24,10 @@ Process to follow (and to resume in a new session): see `PROCESS.md`.
 |---|---|---|
 | 01 | Bottom navigation | decided; active-tab marker approved (tyre track + dither fade); colour `dark-8` (final) (palette in `PALETTE.md`) |
 | 02 | Top bar | decided; white, title left, avatar + burger on the right, shadow instead of lines (2027-01-02) |
-| 03 | Side drawer | pending |
-| 04 | Background | pending |
-| 05 | Event list | pending |
-| 06 | Event detail | pending |
+| 03 | Side drawer | decided; style B (category labels + orange left bar), content option A (2027-01-02) |
+| 04 | Background | pending; designed together with 05 (one step, owner 2027-01-02) |
+| 05 | Championship list | pending; designed together with 04 |
+| 06 | Championship detail | pending |
 | 07 | Footer (privacy policy, etc.) | pending |
 
 ## Global decisions (still valid unless revised)
