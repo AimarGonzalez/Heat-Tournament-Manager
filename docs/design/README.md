@@ -9,19 +9,21 @@ Process to follow (and to resume in a new session): see `PROCESS.md`.
 - `NN-name/`: one folder per component with everything generated for it: `NN-name.html` (visual proposals in a full-screen context, never isolated), helper tools, `assets/`, `accepted/` (approved PNGs). `shared.css` is the only shared file.
 - `DATA_REQUIREMENTS.md`: requirements that would change the data model (`DR-NNN`). Recorded only; `DATA_MODEL.md` stays untouched until the owner approves applying them.
 - Visual references: start at `docs/design reference/README.md` (index by component / use case: listings, detail pages, selectors, dialogs, drawer, tables). Sources: Ludoya, aftergame, HEAT manuals, Toornament.
-- Own assets: `assets/icons/` (UI icons, SVG), plus each component's `assets/`. Round 1 is archived in `docs/archive/design-proposals-v1/` (reference only).
+- Own assets: `assets/icons/` (UI icons, SVG), plus each component's `assets/`.
+- Round 1 is archived in `docs/archive/design-proposals-v1/` (reference only).
 
 ## Process per component
 1. Show proposals in context (real screens, several states).
-2. Owner picks style and content; notes are binding.
-3. Update `components/NN-name.md`; add `DR-NNN` entries if data is needed.
-4. Mark the component decided in the table below.
+2. Iterate content until accepted; notes are binding.
+3. Iterate style until accepted; notes are binding.
+4. Update `components/NN-name.md`; add `DR-NNN` entries if data is needed.
+5. Mark the component decided in the table below.
 
 ## Components (order set by the owner)
 | # | Component | Status |
 |---|---|---|
 | 01 | Bottom navigation | decided; active-tab marker approved (tyre track + dither fade); colour `dark-8` (final) (palette in `PALETTE.md`) |
-| 02 | Top bar | pending |
+| 02 | Top bar | decided; white, title left, avatar + burger on the right, shadow instead of lines (2027-01-02) |
 | 03 | Side drawer | pending |
 | 04 | Background | pending |
 | 05 | Event list | pending |
@@ -31,6 +33,7 @@ Process to follow (and to resume in a new session): see `PROCESS.md`.
 ## Global decisions (still valid unless revised)
 - All proposals are LIGHT MODE only: no dark themes (owner decision, 2027-01-01).
 - Page title lives in the top bar ("HEAT" on Inicio); some pages have no top bar (profile edit).
-- Top bar: clear color, centered text, room for a burger button, square top corners, no icon.
+- Top bar, bottom nav and side drawer: pure white (`#FFFFFF`); no hairlines, a shadow shows they sit above the body (with a sub-header the top shadow moves to it). The drawer and its scrim sit above both bars.
+- Top bar: title left-aligned, avatar and burger on the right (burger opens the drawer from the right), no notifications bell.
 - Bottom nav: reduced vertical padding.
 - Heading text: white (black on light tyre tracks), bigger; gradient text only for special titles.
