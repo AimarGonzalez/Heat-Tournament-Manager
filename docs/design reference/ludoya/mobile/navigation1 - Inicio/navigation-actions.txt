@@ -1,14 +1,19 @@
 I have done a navigation on app.ludoya.com. This file describes the actions I used to navigate the ludoya page. Every action lead to a new page section/view which generated a capture with the SingleFile chrome extension.
 
 Recording resolution was set as responsive: 502 x 866 px (using chrome developer tools)
+Each image is named A<NN>_hh-mm-ss.png, where A<NN> is the id of the action that produced it. Actions without an image have no file.
+Format: A<NN> = action id. "image A<NN>" = the PNG file A<NN>_*.png in this folder. The original SingleFile .html captures are not in the repo.
+Images A06 and A08 were captured again on 2 Jan 2027 (00:46:50 and 00:47:55) because the first captures were saved before the event page finished loading; their hh-mm-ss differ from the rest for that reason.
+[inferred] = action not described in the original notes; deduced from the capture title and order.
 
 Actions:
-action: login into app.ludoya.com as Aimar Gonzalez -> navigates to "Inicio"
-action: click on "comunidades" section -> navigates to "Comunidades"
-action: click back button to "inicio" -> navigates to "Inicio"
-action: click on "eventos" section -> navigates to "Eventos de Aimar Gonzalez"
-action: click on tab "eventos pasados" -> shows "eventos pasados" tab
-action: click on event "Estados Unidos" -> navigates to event details page "Estados Unidos"
-action: click back button twice -> navigates back to "Inicio"
-action: click on "Partidas" sction -> navigates to "Partidas"
-
+A01 login into app.ludoya.com as Aimar Gonzalez -> navigates to "Inicio" (image A01)
+A02 click on "comunidades" section -> navigates to "Comunidades" (image A02)
+A03 click back button to "inicio" -> navigates to "Inicio" (image A03)
+A04 click on "eventos" section -> navigates to "Eventos de Aimar Gonzalez" (image A04)
+A05 click on tab "eventos pasados" -> shows "eventos pasados" tab (image A05)
+A06 click on event "Estados Unidos" -> navigates to event details page "Estados Unidos" (image A06)
+A07 [inferred] click back button -> navigates back to "Eventos de Aimar Gonzalez" (image A07)
+A08 [inferred] click on event "15è Festival del Joc DAU Barcelona" -> navigates to its event details page (image A08)
+A09 click back button twice -> navigates back to "Inicio" (image A09)
+A10 click on "Partidas" section -> navigates to "Partidas" (image A10)

@@ -9,3 +9,7 @@ coverage
 .DS_Store
 *.tsbuildinfo
 .idea/
+
+# raw SingleFile captures of reference apps (local only; numbered PNGs are committed)
+docs/design reference/ludoya/mobile/**/*.html
+docs/design reference/aftergame/mobile/**/*.html
