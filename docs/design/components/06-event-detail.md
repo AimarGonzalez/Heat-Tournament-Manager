@@ -1,6 +1,6 @@
 # Championship detail ("Propuesta de detalle de campeonato")
 
-Status: decided for the detail screen (owner approved the accepted image, 2027-01-02; `../06-championship-detail/accepted/06-championship-detail-*.png` (9 frames, 2x), overview `../06-championship-detail/06-championship-detail-accepted.png`, source `../06-championship-detail/accepted/06-championship-detail-accepted.html`). The "evento empezado" screens (carreras and mesas) have their CONTENT approved (option A) but are not yet styled/accepted: see "Evento empezado" below. Explorations are in `../06-championship-detail/proposed/` (content options A-D, 2 style proposals, tables content, races content).
+Status: decided for the detail screen (owner approved the accepted image, 2027-01-02; `../06-championship-detail/accepted/06-championship-detail-*.png` (9 frames, 2x), overview `../06-championship-detail/06-championship-detail-accepted.png`, source `../06-championship-detail/accepted/06-championship-detail-accepted.html`). The "evento empezado" screens (carreras and mesas) are also decided (owner approved the accepted image, 2027-01-02; 8 frames `../06-championship-detail/accepted/06-championship-detail-races-*.png`, overview `../06-championship-detail/06-championship-detail-races-accepted.png`, source `../06-championship-detail/accepted/06-championship-detail-races-accepted.html`). Explorations are in `../06-championship-detail/proposed/` (content options A-D, 2 style proposals, tables content, races content).
 
 Naming: call it "Propuesta de detalle de campeonato" (not "Detalle 06"). Championship + event: the started championship is called "evento empezado".
 
@@ -25,7 +25,7 @@ Naming: call it "Propuesta de detalle de campeonato" (not "Detalle 06"). Champio
 - En curso: user bar with VER CARRERAS (everyone, admin included); siguiente carrera (with "Tu mesa") and clasificación; admin bar: CERRAR CAMPEONATO + FORZAR CIERRE.
 - Terminado: VER CARRERAS; podio and clasificación final; admin bar: CORREGIR RESULTADOS.
 
-## Evento empezado (content approved, option A "Mesas apiladas"; style not yet applied)
+## Evento empezado (decided: option A "Mesas apiladas", decided style applied)
 Pages: `../06-championship-detail/proposed/06-championship-detail-tables-content.html` (mesa preparation options) and `06-championship-detail-races-content.html` (chosen option A).
 - VER CARRERAS opens the list of carreras (created from the spreadsheet, probably 4) with the clasificación below.
 - Carrera labels: sin empezar (no label), CONFIGURANDO, ACTIVA, TERMINADA n/m (n = mesas with verified result, m = number of mesas).
@@ -49,6 +49,5 @@ See DR-003…DR-013 in `../DATA_REQUIREMENTS.md`.
 ## Open questions
 - Verification of a mesa result: must the 2 verifiers sit in that mesa (VAL-01) or can any logged-in player verify?
 - Tones of blue, yellow and green (provisional); contrast between the pending-payment yellow INSCRITO and the QUIZÁS yellow was not compared side by side.
-- Style of the evento empezado screens (apply the decided style to the carreras and mesas pages and run the accepted-image gate).
 - Whether the background is reused for the championship list (05) and the rest of the app (04).
 - Where the compromiso aviso, Inscritos and Formato blocks appear after "Continúa" (not drawn in the accepted frames).

@@ -27,7 +27,7 @@ Process to follow (and to resume in a new session): see `PROCESS.md`.
 | 03 | Side drawer | decided; style B (category labels + orange left bar), content option A (2027-01-02) |
 | 04 | Background | pending; designed together with 05 (one step, owner 2027-01-02) |
 | 05 | Championship list | pending; designed together with 04 |
-| 06 | Championship detail ("Propuesta de detalle de campeonato") | detail screen decided (style 2: bleached HEAT paper, grey user bar, striped admin bar; 2027-01-02); evento empezado (carreras and mesas) content approved, style pending |
+| 06 | Championship detail ("Propuesta de detalle de campeonato") | detail screen decided (style 2: bleached HEAT paper, grey user bar, striped admin bar; 2027-01-02); evento empezado (carreras and mesas) decided too (content option A + decided style, 2027-01-02) |
 | 07 | Footer (privacy policy, etc.) | pending |
 
 ## Global decisions (still valid unless revised)
@@ -40,6 +40,5 @@ Process to follow (and to resume in a new session): see `PROCESS.md`.
 - Heading text: white (black on light tyre tracks), bigger; gradient text only for special titles.
 
 ## Pending (next steps)
-- **06 evento empezado (carreras list + mesas):** content option A approved (`06-championship-detail/proposed/06-championship-detail-races-content.html`, rules in `components/06-event-detail.md`). Next: apply the decided style (bleached HEAT paper, grey user bar, striped admin bar, forzar publicación striped) and run the accepted-image gate (PROCESS.md step 4), then record it.
 - **Open questions:** who verifies a mesa result (same mesa per VAL-01, or any logged-in player); final tones of blue / yellow / green; whether the 06 background is reused for the list (04/05) and the app.
 - **Next components:** 04 background + 05 championship list (together), 07 footer.
