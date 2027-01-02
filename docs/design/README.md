@@ -27,7 +27,7 @@ Process to follow (and to resume in a new session): see `PROCESS.md`.
 | 03 | Side drawer | decided; style B (category labels + orange left bar), content option A (2027-01-02) |
 | 04 | Background | pending; designed together with 05 (one step, owner 2027-01-02) |
 | 05 | Championship list | pending; designed together with 04 |
-| 06 | Championship detail | pending |
+| 06 | Championship detail ("Propuesta de detalle de campeonato") | detail screen decided (style 2: bleached HEAT paper, grey user bar, striped admin bar; 2027-01-02); evento empezado (carreras and mesas) content approved, style pending |
 | 07 | Footer (privacy policy, etc.) | pending |
 
 ## Global decisions (still valid unless revised)
@@ -36,4 +36,10 @@ Process to follow (and to resume in a new session): see `PROCESS.md`.
 - Top bar, bottom nav and side drawer: pure white (`#FFFFFF`); no hairlines, a shadow shows they sit above the body (with a sub-header the top shadow moves to it). The drawer and its scrim sit above both bars.
 - Top bar: title left-aligned, avatar and burger on the right (burger opens the drawer from the right), no notifications bell.
 - Bottom nav: reduced vertical padding.
+- Fixed action bars have their own solid background: user actions in a light grey bar under the top bar; admin-only actions in a yellow/black striped bar above the bottom nav (06).
 - Heading text: white (black on light tyre tracks), bigger; gradient text only for special titles.
+
+## Pending (next steps)
+- **06 evento empezado (carreras list + mesas):** content option A approved (`06-championship-detail/proposed/06-championship-detail-races-content.html`, rules in `components/06-event-detail.md`). Next: apply the decided style (bleached HEAT paper, grey user bar, striped admin bar, forzar publicación striped) and run the accepted-image gate (PROCESS.md step 4), then record it.
+- **Open questions:** who verifies a mesa result (same mesa per VAL-01, or any logged-in player); final tones of blue / yellow / green; whether the 06 background is reused for the list (04/05) and the app.
+- **Next components:** 04 background + 05 championship list (together), 07 footer.
