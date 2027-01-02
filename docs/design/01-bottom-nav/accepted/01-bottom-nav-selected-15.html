@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>01 · Bottom nav · marca activa, 4 colores</title>
-<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="../../shared.css">
 <style>
 .wrap{max-width:none}
 .V{background:#fff;--nv-bg:#fff;border-top:0;padding:4px 6px 0}
@@ -35,5 +35,5 @@ const opts=[
  ['Naranja','orange','#A83F06','#E8781A','#FFFFFF'],
  ['Marrón rojizo','brown','#4A1B10','#A8503A','#FFFFFF'],
  ['Azul','blue','#101F47','#3E5C9A','#FFFFFF']];
-document.getElementById('g').innerHTML=opts.map(o=>`<div class="cell" style="--tread:url('assets/tyre-bar-${o[1]}.png');--fill:${o[3]};--txt:${o[4]};--svg:${svg(o[3])};--fade:rgba(${hex(o[3])},.2)"><div class="l">${o[0]}</div><div class="bar">${nav()}</div><div class="lg"><span><i style="background:${o[2]}"></i>Neumático <code>${o[2]}</code></span><span><i style="background:${o[3]}"></i>Fondo y outline <code>${o[3]}</code></span><span><i style="background:${o[4]}"></i>Texto/icono <code>${o[4]}</code></span></div></div>`).join('');
+document.getElementById('g').innerHTML=opts.map(o=>`<div class="cell" style="--tread:url('../assets/tyre-bar-${o[1]}.png');--fill:${o[3]};--txt:${o[4]};--svg:${svg(o[3])};--fade:rgba(${hex(o[3])},.2)"><div class="l">${o[0]}</div><div class="bar">${nav()}</div><div class="lg"><span><i style="background:${o[2]}"></i>Neumático <code>${o[2]}</code></span><span><i style="background:${o[3]}"></i>Fondo y outline <code>${o[3]}</code></span><span><i style="background:${o[4]}"></i>Texto/icono <code>${o[4]}</code></span></div></div>`).join('');
 </script></body></html>

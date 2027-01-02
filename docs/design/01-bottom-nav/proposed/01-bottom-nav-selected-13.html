@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>01 · Bottom nav · comparativa de marca activa</title>
-<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="../../shared.css">
 <style>
 .V{background:#fff;--nv-bg:#fff;border-top:0;padding:4px 6px 0}
 .V .tab{color:var(--ink-soft)}.V .tab.on{color:var(--ink)}.V .tab.on svg.i{color:var(--ink)}
@@ -7,9 +7,9 @@
 .V .tab.on::before,.V .tab.on::after{content:"";position:absolute;inset:2px 8px;z-index:0}
 /* K1: old rounded cut, thin rounded outline */
 .K1 .tab.on::before{border-radius:12px;background:var(--wash);box-shadow:inset 0 0 0 1px var(--line)}
-.K1 .tab.on::after{border-radius:12px;background:url("assets/tyre-bar-2.png") 0 center/auto 100% repeat-x;filter:var(--f-old);opacity:var(--ot)}
+.K1 .tab.on::after{border-radius:12px;background:url("../assets/tyre-bar-2.png") 0 center/auto 100% repeat-x;filter:var(--f-old);opacity:var(--ot)}
 /* K2-K4: new worn tread, chamfer 7px, fade overlay */
-.K2 .tab.on::before,.K3 .tab.on::before,.K4 .tab.on::before{filter:var(--f-new);background:url("assets/tyre-bar-dark.png") -404px center/auto 100% no-repeat var(--fill)}
+.K2 .tab.on::before,.K3 .tab.on::before,.K4 .tab.on::before{filter:var(--f-new);background:url("../assets/tyre-bar-dark.png") -556px 100%/auto 133% no-repeat var(--fill)}
 .K2 .tab.on::before,.K2 .tab.on::after,.K3 .tab.on::before,.K3 .tab.on::after,.K4 .tab.on::before,.K4 .tab.on::after{clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
 .K2 .tab.on::after{background:var(--fade)}
 .K3 .tab.on::after{background:var(--svg-solid) 0 0/110px 44px no-repeat,var(--fade)}

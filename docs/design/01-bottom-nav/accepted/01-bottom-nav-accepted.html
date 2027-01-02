@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>01 · Bottom nav · propuesta aceptada</title>
-<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="../../shared.css">
 <style>
 .pending{display:inline-block;background:var(--orange);color:#fff;font:700 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 12px;margin-bottom:8px}
 .topbar .user{position:absolute;right:4px;top:3px;width:44px;height:44px;display:grid;place-items:center}
@@ -15,11 +15,21 @@
 .row2 b{flex:1}.row2 i{font-style:normal;color:var(--ink-soft);font:600 13px var(--f-label)}
 .pod{display:flex;align-items:flex-end;justify-content:center;gap:8px;height:120px;margin:4px 0 2px}
 .pod div{flex:1;border-radius:8px 8px 0 0;text-align:center;color:#000;font:700 13px var(--f-label);padding-top:6px}
+.A .tab{color:#6b6b6b;min-height:52px}.A .tab.on::before{display:none}.A .tab.on{color:#fff}
+.A{padding:2px 6px 0;border-top:0}
+.navwrap{position:relative;z-index:2;box-shadow:0 -3px 10px rgba(0,0,0,.14)}
+.pill{width:110px;height:44px;position:relative;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 12px var(--f-label);letter-spacing:.05em;text-transform:uppercase;background:#474747;color:#fff}
+.pill .tr{position:absolute;inset:0;background:url("../assets/tyre-bar-dark.png") -404px center/auto 100% no-repeat;filter:url(#f-dark-8)}
+.pill .fd,.pill .ol{position:absolute;inset:0}
+.pill .fd{background:url("../assets/marker-dither-dark-8.png") 0 0/110px 44px no-repeat}
+.pill .ol{background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='44'%3E%3Cpolygon points='7.62,1.5 102.38,1.5 108.5,7.62 108.5,36.38 102.38,42.5 7.62,42.5 1.5,36.38 1.5,7.62' fill='none' stroke='%23474747' stroke-width='3'/%3E%3C/svg%3E") 0 0/110px 44px no-repeat}
+.pill>*:not(.tr):not(.fd):not(.ol){position:relative;z-index:1}
+.pill svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .only .wrap{padding:0}
-</style></head><body><div class="wrap">
-<span class="pending">Propuesta aceptada pendiente de tu OK</span>
+</style></head><body><svg width="0" height="0" style="position:absolute"><filter id="f-dark-8" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 0.059  0 0 0 0 0.059  0 0 0 0 0.059  0 0 0 1 0"/></filter></svg><div class="wrap">
+<span class="pending">Aceptada</span>
 <h1>01 · Navegación inferior (aceptada)</h1>
-<div class="card">Una sola opción (A): 3 pestañas <b>Calendario · Liga · Trofeos</b>, icono + etiqueta, pastilla activa redondeada, modo claro, padding vertical pequeño, tap ≥ 44 px. Liga es la pestaña por defecto (detalle del campeonato activo). El perfil NO es pestaña (icono de usuario de la barra superior y menú lateral). La barra superior es un marcador de posición (aún no decidida).</div>
+<div class="card">Una sola opción (A): 3 pestañas <b>Calendario · Liga · Trofeos</b>, icono + etiqueta, marcador activo de rodera con dither (color <b>dark-8</b>), barra blanca con sombra, modo claro, padding vertical pequeño, tap ≥ 44 px. Liga es la pestaña por defecto (detalle del campeonato activo). El perfil NO es pestaña (icono de usuario de la barra superior y menú lateral). La barra superior es un marcador de posición (aún no decidida).</div>
 <div class="row" id="phones"></div>
 <h2 class="opt">Estados del nav (idénticos para todos los roles)</h2>
 <div class="strip" id="states"></div>
@@ -30,7 +40,7 @@ const I={
  liga:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3"/><path d="M5 4h14v9H5"/><path d="M5 4h3.5v3H5zM12 4h3.5v3H12zM8.5 7H12v3H8.5zM15.5 7H19v3h-3.5zM5 10h3.5v3H5zM12 10h3.5v3H12z" fill="currentColor" stroke="none"/></svg>',
  tro:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 01-10 0z"/><path d="M7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3M12 14v4M8 21h8M10 18h4"/></svg>'};
 const T=[['cal','Calendario'],['liga','Liga'],['tro','Trofeos']];
-const nav=a=>`<div class="navwrap A"><nav class="nv A">${T.map((t,i)=>`<a class="tab ${i==a?'on':''}">${I[t[0]]}<span class="t">${t[1]}</span></a>`).join('')}</nav><div class="safe"></div></div>`;
+const nav=a=>`<div class="navwrap A"><nav class="nv A">${T.map((t,i)=>i==a?`<a class="tab on"><div class="pill"><div class="tr"></div><div class="fd"></div><div class="ol"></div>${I[t[0]]}<span>${t[1]}</span></div></a>`:`<a class="tab">${I[t[0]]}<span class="t">${t[1]}</span></a>`).join('')}</nav><div class="safe"></div></div>`;
 const tb=t=>`<div class="status"><span>9:41</span><span>5G ▮▮▮</span></div><div class="topbar"><span class="burger"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><h3>${t}</h3><span class="user"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span></div>`;
 const ph=(id,cap,title,body,a)=>`<figure class="fig" id="${id}"><figcaption>${cap}</figcaption><div class="phone">${tb(title)}<div class="screen">${body}</div>${nav(a)}</div></figure>`;
 const liga=`<div class="hero"><span class="live">EN CURSO</span><div class="big">Campeonato Monza 2027</div><small>Carrera 2 de 4 · 8 jugadores</small><div class="tr"></div></div>

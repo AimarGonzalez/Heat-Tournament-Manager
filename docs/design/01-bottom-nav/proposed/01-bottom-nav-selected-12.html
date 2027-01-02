@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>01 · Bottom nav · comparativa de marca activa</title>
-<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="../../shared.css">
 <style>
 .V{background:#fff;--nv-bg:#fff;border-top:0;padding:4px 6px 0}
 .V .tab{color:var(--ink-soft)}.V .tab.on{color:var(--ink)}.V .tab.on svg.i{color:var(--ink)}
@@ -7,15 +7,16 @@
 .V .tab.on::before,.V .tab.on::after{content:"";position:absolute;inset:2px 8px;z-index:0}
 /* K1: old rounded cut, thin rounded outline */
 .K1 .tab.on::before{border-radius:12px;background:var(--wash);box-shadow:inset 0 0 0 1px var(--line)}
-.K1 .tab.on::after{border-radius:12px;background:url("assets/tyre-bar-2.png") 0 center/auto 100% repeat-x;filter:var(--f-old);opacity:var(--ot)}
+.K1 .tab.on::after{border-radius:12px;background:url("../assets/tyre-bar-2.png") 0 center/auto 100% repeat-x;filter:var(--f-old);opacity:var(--ot)}
 /* K2-K4: new worn tread, chamfer 7px, fade overlay */
-.K2 .tab.on::before,.K3 .tab.on::before,.K4 .tab.on::before{filter:var(--f-new);background:url("assets/tyre-bar-2.png") -404px center/auto 100% no-repeat var(--fill)}
+.K2 .tab.on::before,.K3 .tab.on::before,.K4 .tab.on::before{filter:var(--f-new);background:url("../assets/tyre-bar-dark.png") -556px 100%/auto 133% no-repeat var(--fill)}
 .K2 .tab.on::before,.K2 .tab.on::after,.K3 .tab.on::before,.K3 .tab.on::after,.K4 .tab.on::before,.K4 .tab.on::after{clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
 .K2 .tab.on::after{background:var(--fade)}
 .K3 .tab.on::after{background:var(--svg-solid) 0 0/110px 44px no-repeat,var(--fade)}
 .K4 .tab.on::after{background:var(--svg-grad) 0 0/110px 44px no-repeat,var(--fade)}
 .wrap{max-width:none}
 .dk .tab.on,.dk .tab.on svg.i{color:#fff}
+.lg{display:flex;gap:22px;flex-wrap:wrap;margin-top:8px}.lg span{display:flex;align-items:center;gap:8px;font:600 14px var(--f-body)}.lg i{width:34px;height:34px;border-radius:6px;display:inline-block}.lg code{font-size:12px;color:#555}
 .grid{display:grid;grid-template-columns:repeat(4,390px);gap:10px 24px;margin:10px 0 26px}
 .cell .l{font:700 13px var(--f-display);margin:0 0 4px}
 .cell .bar{border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18);background:#fff}
@@ -26,12 +27,13 @@ h2.t{font:900 italic 22px var(--f-display);margin:22px 0 2px;border-bottom:4px s
 <filter id="oO"><feColorMatrix values="0 0 0 0 .93  0 0 0 0 .51  0 0 0 0 .12  0 0 0 1 0"/></filter>
 <filter id="nB"><feColorMatrix values="0 0 0 0 .58  0 0 0 0 .21  0 0 0 0 .11  0 0 0 1 0"/></filter>
 <filter id="oB"><feColorMatrix values="0 0 0 0 .62  0 0 0 0 .24  0 0 0 0 .13  0 0 0 1 0"/></filter>
-<filter id="nG" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 -.62 0 .33  0 0 -.62 0 .34  0 0 -.62 0 .37  0 0 0 1 0"/></filter>
+<filter id="nG" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 -.62 0 .27  0 0 -.62 0 .28  0 0 -.62 0 .31  0 0 0 1 0"/></filter>
 <filter id="oG"><feColorMatrix values="0 0 0 0 .40  0 0 0 0 .41  0 0 0 0 .45  0 0 0 1 0"/></filter>
 </svg>
 <div class="wrap">
-<h1>01 · Menú inferior: comparativa de la marca activa</h1>
-<div class="card">Liga activa. Columnas: <b>1</b> versión antigua (corte redondeado, outline fino redondeado) · <b>2</b> rodera degradada sin outline · <b>3</b> con outline sólido · <b>4</b> con outline degradado hasta el 50 % (relleno hasta el 30 %). Filas: naranja, marrón (barro) y gris oscuro (goma sobre asfalto). Corte 45° de 7 px.</div>
+<h1>01 · Menú inferior: marca activa negra, outline sólido</h1>
+<div class="card">Rodera negra sobre gris oscuro, outline sólido, corte 45° de 7 px. Opacidad 100 / 100 / 100 / 80 %. Outline casi igual que el fondo.</div>
+<div class="card legend"><b>Leyenda de colores</b><div class="lg"><span><i style="background:#1A1B1F"></i>Neumático (rodera) <code>#1A1B1F</code></span><span><i style="background:#45474F"></i>Fondo del botón <code>#45474F</code></span><span><i style="background:#3A3C43"></i>Outline <code>#3A3C43</code> (casi el fondo)</span><span><i style="background:#fff;border:1px solid #bbb"></i>Texto e icono activos <code>#FFFFFF</code></span></div><div style="font-size:13px;color:#555;margin-top:6px">La rodera es ahora un PNG de un solo color (casi negro) con fondo transparente: <code>assets/tyre-bar-dark.png</code>. El fondo gris lo pone el botón (CSS).</div></div>
 <div id="root"></div></div>
 <script>
 const I={
@@ -39,14 +41,15 @@ const I={
  liga:'<svg class="i" viewBox="0 0 24 24"><path d="M5 21V3"/><path d="M5 4h14v9H5"/><path d="M5 4h3.5v3H5zM12 4h3.5v3H12zM8.5 7H12v3H8.5zM15.5 7H19v3h-3.5zM5 10h3.5v3H5zM12 10h3.5v3H12z" fill="currentColor" stroke="none"/></svg>',
  tro:'<svg class="i" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0z"/><path d="M7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3M12 14v4M8 21h8M10 18h4"/></svg>'};
 const T=[['cal','Calendario'],['liga','Liga'],['tro','Trofeos']];
-const nav=k=>`<nav class="nv V ${k}">${T.map((t,i)=>`<a class="tab ${i==1?'on':''}">${I[t[0]]}<span class="t">${t[1]}</span></a>`).join('')}</nav>`;
+const nav=(k,a=1)=>`<nav class="nv V ${k}">${T.map((t,i)=>`<a class="tab ${i==a?'on':''}">${I[t[0]]}<span class="t">${t[1]}</span></a>`).join('')}</nav>`;
 const P='M0 0';
 const poly="7.5,.75 102.5,.75 109.25,7.5 109.25,36.5 102.5,43.25 7.5,43.25 .75,36.5 .75,7.5";
 const u=s=>"url('data:image/svg+xml;base64,"+btoa(s)+"')";
 const solid=c=>u(`<svg xmlns='http://www.w3.org/2000/svg' width='110' height='44'><polygon points='${poly}' fill='none' stroke='${c}' stroke-width='1.5'/></svg>`);
 const grad=c=>u(`<svg xmlns='http://www.w3.org/2000/svg' width='110' height='44'><defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='0'><stop offset='0' stop-color='${c}' stop-opacity='1'/><stop offset='1' stop-color='${c}' stop-opacity='.5'/></linearGradient></defs><polygon points='${poly}' fill='none' stroke='url(#g)' stroke-width='1.5'/></svg>`);
 const fade='linear-gradient(to right,rgba(255,255,255,0) 0%,rgba(255,255,255,.45) 20%,rgba(255,255,255,.56) 80%,rgba(255,255,255,.7) 100%)';
-const tones=[['Naranja','O','#D4905F','rgba(255,226,190,.35)','rgba(205,140,90,.8)','',.32,'rgba(0,0,0,.2)',fade],['Marrón rojizo (rodera de barro)','B','#86665A','rgba(205,120,95,.7)','rgba(150,90,75,.85)','',.55,'rgba(0,0,0,.5)',fade],['Negro sobre gris oscuro (goma sobre asfalto)','G','#22262D','rgba(16,18,22,.97)','rgba(34,38,45,.85)','dk',.5,'rgba(0,0,0,1)','linear-gradient(to right,rgba(255,255,255,0) 0%,rgba(255,255,255,.2) 20%,rgba(255,255,255,.2) 80%,rgba(255,255,255,.4) 100%)']];
+const tones=[['Naranja','O','#D4905F','rgba(255,226,190,.35)','rgba(205,140,90,.8)','',.32,'rgba(0,0,0,.2)',fade],['Marrón rojizo (rodera de barro)','B','#86665A','rgba(205,120,95,.7)','rgba(150,90,75,.85)','',.55,'rgba(0,0,0,.5)',fade],['Negro sobre gris oscuro (goma sobre asfalto)','G','#3A3C43','rgba(16,18,22,.97)','rgba(34,38,45,.85)','dk',.5,'#45474F','linear-gradient(to right,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 20%,rgba(255,255,255,0) 80%,rgba(255,255,255,.2) 100%)']];
 const names=['1 · Antigua, outline fino redondeado','2 · Degradada, sin outline','3 · Degradada, outline sólido','4 · Degradada, outline degradado (50 %)'];
-document.getElementById('root').innerHTML=tones.map(t=>`<h2 class="t">${t[0]}</h2><div class="grid">${[1,2,3,4].map(k=>`<div class="cell ${t[5]}" style="--ot:${t[6]};--fill:${t[7]};--f-new:url(#n${t[1]});--f-old:url(#o${t[1]});--wash:${t[3]};--line:${t[4]};--fade:${t[8]};--svg-solid:${solid(t[2])};--svg-grad:${grad(t[2])}"><div class="l">${names[k-1]}</div><div class="bar">${nav('K'+k)}</div></div>`).join('')}</div>`).join('');
+const t=tones[2];
+document.getElementById('root').innerHTML=`<div class="grid" style="grid-template-columns:390px 390px 390px"><style>.cell .l{display:block}</style>${[[0,'Calendario activo'],[1,'Liga activa'],[2,'Trofeos activo']].map(([a,n])=>`<div class="cell ${t[5]}" style="--ot:${t[6]};--fill:${t[7]};--f-new:none;--f-old:url(#o${t[1]});--wash:${t[3]};--line:${t[4]};--fade:${t[8]};--svg-solid:${solid(t[2])};--svg-grad:${grad(t[2])}"><div class="l">${n}</div><div class="bar">${nav('K3',a)}</div></div>`).join('')}</div>`;
 </script></body></html>

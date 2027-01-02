@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>01 · Bottom nav · marca activa (rodera, 2 variantes)</title>
-<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="../../shared.css">
 <style>
 /* Active-tab marker variants. Intensity level is the CSS var --k (0..1 scale of strength). */
 .V{background:#fff;--nv-bg:#fff;border-top:0;padding:4px 6px 0}
@@ -11,27 +11,31 @@
 /* Tyre track, intensity 1, orange tint via SVG filter */
 .V .tab.on svg.i{color:var(--ink)}
 .T .tab.on::before{background:rgba(255,226,190,.35)}
-.T .tab.on::after{content:"";position:absolute;inset:2px 8px;z-index:0;border-radius:12px;background:url("assets/tyre-bar-2.png") 0 center/auto 100% repeat-x;filter:url(#tint);opacity:.32}
+.T .tab.on::after{content:"";position:absolute;inset:2px 8px;z-index:0;border-radius:12px;background:url("../assets/tyre-bar-2.png") 0 center/auto 100% repeat-x;filter:url(#tint);opacity:.32}
 /* Variant 1: thin, more saturated border, same hue */
 .T.B1 .tab.on::before{box-shadow:inset 0 0 0 1px rgba(228,116,4,.75)}
 /* Variant 2: square corners, whole tread shown so the worn end is visible */
-.T.B2 .tab.on::before{border-radius:0;box-shadow:none;opacity:1;filter:url(#tint2);background:url("assets/tyre-bar-2.png") -404px center/auto 100% no-repeat rgba(0,0,0,.2)}
+.T.B2 .tab.on::before{border-radius:0;box-shadow:none;opacity:1;filter:url(#tint2);background:url("../assets/tyre-bar-2.png") -404px center/auto 100% no-repeat rgba(0,0,0,.2)}
 .T.B2 .tab.on::after{border-radius:0;filter:none;opacity:1}
+/* chamfered corners: 45deg cut, 7px */
+.T.B2 .tab.on::before,.T.B2 .tab.on::after{clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
+/* outline layer (SVG stroke, darker orange stroke, sits under the fade overlay) */
+.T.B2.O1 .tab.on::after{background-image:linear-gradient(to right,rgba(255,255,255,0) 0%,rgba(255,255,255,.45) 20%,rgba(255,255,255,.56) 80%,#fff 100%),url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMTAnIGhlaWdodD0nNDQnIHZpZXdCb3g9JzAgMCAxMTAgNDQnPjxwb2x5Z29uIHBvaW50cz0nNy41LC43NSAxMDIuNSwuNzUgMTA5LjI1LDcuNSAxMDkuMjUsMzYuNSAxMDIuNSw0My4yNSA3LjUsNDMuMjUgLjc1LDM2LjUgLjc1LDcuNScgZmlsbD0nbm9uZScgc3Ryb2tlPScjRTA1QTAwJyBzdHJva2Utd2lkdGg9JzEuNScvPjwvc3ZnPg==");background-size:100% 100%,110px 44px;background-repeat:no-repeat}
 /* white overlay alpha = 1 - opacity of the mark. Stops: 0% / 20% / 80% / 100% */
 .G1 .tab.on::after{background:linear-gradient(to right,rgba(255,255,255,0) 0%,rgba(255,255,255,.45) 20%,rgba(255,255,255,.56) 80%,#fff 100%)}
 .G2 .tab.on::after{background:linear-gradient(to right,rgba(255,255,255,0) 0%,rgba(255,255,255,.30) 20%,rgba(255,255,255,.42) 80%,#fff 100%)}
 .G3 .tab.on::after{background:linear-gradient(to right,rgba(255,255,255,0) 0%,rgba(255,255,255,.45) 20%,rgba(255,255,255,.56) 80%,rgba(255,255,255,.78) 90%,#fff 100%)}
 .cell{width:390px}
 .cell h3{font:800 16px var(--f-display);margin:0 0 6px}
-.cell .frag{background:var(--page);height:120px;overflow:hidden;border-radius:12px 12px 0 0;padding:10px;display:flex;flex-direction:column;gap:8px}
+.cell .frag{background:var(--page);height:120px;overflow:hidden;border-radius:12px 12px 0 0;padding:7px;display:flex;flex-direction:column;gap:8px}
 .cell .frag .hero{margin:0}
 .cell .bar{border-radius:0 0 12px 12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .cell .bar+.bar{margin-top:6px;border-radius:12px}
-.grid{display:grid;grid-template-columns:repeat(3,390px);gap:28px 30px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(2,390px);gap:28px 30px;margin:14px 0}
 .row-lbl{grid-column:1/-1;font:900 italic 22px var(--f-display);border-bottom:4px solid var(--orange);justify-self:start;margin-top:8px}
 </style></head><body><svg width="0" height="0" style="position:absolute"><filter id="tint"><feColorMatrix values="0 0 0 0 .93  0 0 0 0 .51  0 0 0 0 .12  0 0 0 1 0"/></filter><filter id="tint2"><feColorMatrix values="0 0 0 0 .97  0 0 0 0 .42  0 0 0 0 .02  0 0 0 .9 0"/></filter></svg><div class="wrap">
-<h1>01 · Menú inferior: 3 curvas de degradado (opacidad en 0 / 20 / 80 / 100 %)</h1>
-<div class="card">Rodera saturada, recorte al 70 %. Curvas de opacidad de la marca de izquierda a derecha. <b>A</b>: la pedida. <b>B</b>: plateau más alto (más presencia). <b>C</b>: como A pero con cola suave (22 % al 90 %).</div>
+<h1>01 · Menú inferior: esquinas cortadas a 45° (7 px), con y sin outline</h1>
+<div class="card">Curva A (100 / 55 / 44 / 0), rodera saturada, recorte al 70 %. Esquinas cortadas a 45° con radio 7 px.</div>
 <div class="grid" id="g"></div>
 </div>
 <script>
@@ -43,7 +47,7 @@ const T=[['cal','Calendario'],['liga','Liga'],['tro','Trofeos']];
 const nav=(a,c)=>`<div class="navwrap V ${c}" style="background:#fff"><nav class="nv V ${c}">${T.map((t,i)=>`<a class="tab ${i==a?'on':''}">${I[t[0]]}<span class="t">${t[1]}</span></a>`).join('')}</nav><div class="safe"></div></div>`;
 const frag=`<div class="frag"><div class="hero"><span class="live">EN CURSO</span><div class="big">Campeonato Monza 2027</div><small>Carrera 2 de 4 · 8 jugadores</small><div class="tr"></div></div></div>`;
 const cell=(title,c)=>`<div class="cell" id="${c}"><h3>${title}</h3>${frag}<div class="bar">${nav(1,c)}</div><div class="bar">${nav(0,c)}</div><div class="bar">${nav(2,c)}</div></div>`;
-document.getElementById('g').innerHTML=cell('A · pedida: 100 / 55 / 44 / 0','T B2 G1')+cell('B · plateau más alto: 100 / 70 / 58 / 0','T B2 G2')+cell('C · cola suave: 100 / 55 / 44 / 22 (90%) / 0','T B2 G3');
+document.getElementById('g').innerHTML=cell('Sin outline · radio 7','T B2 G1 O0')+cell('Con outline · radio 7','T B2 G1 O1');
 const o=location.hash.slice(1);
 if(o){document.body.style.background='#fff'}
 </script></body></html>

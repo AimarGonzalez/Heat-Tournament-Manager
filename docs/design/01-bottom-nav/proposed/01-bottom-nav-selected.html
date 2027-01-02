@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>01 · Bottom nav · marca de pestaña activa</title>
-<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="../../shared.css">
 <style>
 /* Active-tab marker variants. Intensity level is the CSS var --k (0..1 scale of strength). */
 .V{background:#fff;--nv-bg:#fff;border-top:1px solid #d3d9e1;padding:4px 6px 0}
@@ -9,11 +9,11 @@
 .V .tab>*{position:relative;z-index:1}
 .V .tab.on::before{content:"";position:absolute;inset:2px 8px;z-index:0;border-radius:12px}
 /* Paper: cream paper scan tinted orange (multiply) */
-.P .tab.on::before{background:linear-gradient(rgba(228,116,4,var(--a)),rgba(228,116,4,var(--a))),url("assets/paper-cream.jpg") center/cover;background-blend-mode:multiply;box-shadow:inset 0 0 0 1px rgba(228,116,4,calc(var(--a) + .15)),0 1px 2px rgba(0,0,0,.12)}
+.P .tab.on::before{background:linear-gradient(rgba(228,116,4,var(--a)),rgba(228,116,4,var(--a))),url("../assets/paper-cream.jpg") center/cover;background-blend-mode:multiply;box-shadow:inset 0 0 0 1px rgba(228,116,4,calc(var(--a) + .15)),0 1px 2px rgba(0,0,0,.12)}
 .P1{--a:.12}.P2{--a:.24}.P3{--a:.36}
 /* Tyre track: PNG tinted orange via SVG filter, so the tread is orange (not navy), over a faint wash */
 .T .tab.on::before{background:rgba(255,226,190,var(--w))}
-.T .tab.on::after{content:"";position:absolute;inset:2px 8px;z-index:0;border-radius:12px;background:url("assets/tyre-bar-2.png") 0 center/auto 100% repeat-x;filter:url(#tint);opacity:var(--o)}
+.T .tab.on::after{content:"";position:absolute;inset:2px 8px;z-index:0;border-radius:12px;background:url("../assets/tyre-bar-2.png") 0 center/auto 100% repeat-x;filter:url(#tint);opacity:var(--o)}
 .T1{--o:.32;--w:.35}.T2{--o:.55;--w:.5}.T3{--o:.8;--w:.65}
 .cell{width:390px}
 .cell h3{font:800 16px var(--f-display);margin:0 0 6px}
