@@ -34,6 +34,3 @@ Process to follow (and to resume in a new session): see `PROCESS.md`.
 - Top bar: clear color, centered text, room for a burger button, square top corners, no icon.
 - Bottom nav: reduced vertical padding.
 - Heading text: white (black on light tyre tracks), bigger; gradient text only for special titles.
-
-## Pending outside the components
-- Decide what to do with commit `a784947` (~320 MB of reference captures, may contain personal data) before any `git push`. Nothing is pushed yet.
